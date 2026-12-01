@@ -1,0 +1,276 @@
+/* Recursos (#recursos) e Sucatear o mapa (#sucatear): tools/build_salvage.py + assets/js/pages/resources.js, salvage.js */
+
+.res-grid,
+.salv-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  align-items: start;
+}
+
+.res-card,
+.salv-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 12px;
+}
+
+.res-card.is-target {
+  border-color: #c24a4e;
+  box-shadow: 0 0 0 1px #c24a4e;
+}
+
+.res-card > :not(.item-card-header),
+.salv-card > :not(.item-card-header) {
+  margin-left: 14px;
+  margin-right: 14px;
+}
+
+.res-desc {
+  margin-top: 0;
+}
+
+.res-h {
+  margin: 6px 14px 0;
+  color: #b6a993;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.res-p {
+  margin: 0;
+  color: #d9d2c5;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* fontes (blocos) do recurso */
+.res-src-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.res-src {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #141515;
+}
+
+.res-src-ico img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.res-src-body {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.res-src-body strong {
+  font-size: 0.88rem;
+}
+
+.res-src-body small {
+  color: #8f877a;
+  font-size: 0.75rem;
+}
+
+.res-src-n {
+  display: grid;
+  justify-items: end;
+  color: #ecd760;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.res-src-n small {
+  color: #8f877a;
+  font-size: 0.72rem;
+  font-weight: 400;
+}
+
+.res-biomes,
+.salv-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.res-biome {
+  padding: 1px 6px;
+  border: 1px solid var(--bio, #3a3d40);
+  color: var(--bio-text, #d9d2c5);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+.res-biome-pine_forest { --bio: #2f7a3c; --bio-text: #7fd08b; }
+.res-biome-burnt_forest { --bio: #7a4fa0; --bio-text: #c9a3ef; }
+.res-biome-desert { --bio: #a68a3a; --bio-text: #ecd78f; }
+.res-biome-snow { --bio: #7d8f99; --bio-text: #e4eef3; }
+.res-biome-wasteland { --bio: #a8662a; --bio-text: #f0b070; }
+
+/* Sucatear o mapa */
+.salv-intro {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border: 1px solid #3a3d40;
+  background: #111212;
+  color: #d9d2c5;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.salv-intro p {
+  margin: 0 0 8px;
+}
+
+.salv-legend {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.salv-legend li {
+  padding-left: 10px;
+  border-left: 3px solid var(--how, #3a3d40);
+}
+
+.salv-how-salvage { --how: #e5484d; }
+.salv-how-salvageEnd { --how: #c98a4b; }
+.salv-how-any { --how: #39d98a; }
+.salv-how-mine { --how: #4aa3ff; }
+.salv-how-destroy { --how: #8f877a; }
+.salv-how-perk { --how: #b974ff; }
+
+.salv-head {
+  cursor: default;
+}
+
+.salv-ico {
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.salv-drops {
+  display: grid;
+  gap: 8px;
+}
+
+.salv-how {
+  display: grid;
+  gap: 4px;
+  padding-left: 10px;
+  border-left: 3px solid var(--how, #3a3d40);
+}
+
+.salv-how-label {
+  color: #b6a993;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.salv-how-label small {
+  color: #8f877a;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.salv-how-drops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.salv-drop .ing-n small {
+  color: #8f877a;
+  font-size: 0.72rem;
+}
+
+/* com um recurso escolhido no filtro: ele fica em destaque */
+.salv-drops.has-res .salv-drop:not([data-hit]) {
+  opacity: 0.55;
+}
+
+.salv-drops.has-res .salv-drop[data-hit] {
+  border-color: #ecd760;
+}
+
+.salv-pois {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.85rem;
+}
+
+.salv-pois small {
+  color: #8f877a;
+}
+
+.salv-poi {
+  color: #d9d2c5;
+}
+
+.salv-poi:hover {
+  color: #e5484d;
+}
+
+/* reciclagem no cartão do item (Itens e Receitas) */
+.item-card-scrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.item-card-scrap .ing-chip {
+  padding-top: 1px;
+  padding-bottom: 1px;
+}
+
+@media (max-width: 600px) {
+  .res-src {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+
+  .res-src-ico img {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+/* "Mostrar no mapa" (Sucatear) e o aviso do filtro de construções no Mapa */
+.salv-map-btn {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.map-obj-note {
+  color: #ecd760 !important;
+}
+
+.map-obj-clear {
+  width: 100%;
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+}

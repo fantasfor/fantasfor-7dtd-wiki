@@ -1,0 +1,100 @@
+<section class="builder-maker-page">
+  <!-- mesma estrutura e classes do Builder Maker da Soulmask Fantasfor Wiki (CSS em assets/css/pages/builder.css) -->
+  <div class="builder-shell">
+    <div class="builder-main-grid">
+      <section class="builder-panel">
+        <div class="panel-block">
+          <div class="builder-title-wrap">
+            <h1 class="builder-title"><span id="builderHeaderName" data-i18n="bm.unnamedBuild">Build sem nome</span></h1>
+            <p class="builder-subtitle">
+              <span class="builder-meta-value" id="builderHeaderClass"></span>
+              <span class="builder-meta-tribe" id="builderHeaderTribe"></span>
+              <span class="builder-meta-value" id="builderHeaderTitle"></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="builder-character-area">
+          <div class="builder-left-slots">
+            <div class="slot-col">
+              <span class="slot-col-title" data-i18n="bm.armor">Armadura</span>
+              <div class="slot-col-grid" id="armorSlots"></div>
+              <button type="button" class="complete-armor-set-button" id="completeSet" data-i18n="bm.complete">Completar</button>
+            </div>
+          </div>
+          <div class="builder-picker armor-picker-inline" id="armorPicker" hidden></div>
+          <div class="builder-center">
+            <img class="builder-profile-image is-outfit" id="builderProfileImage" src="assets/img/outfits/none.webp" alt="" />
+            <div class="outfit-toggle" id="outfitToggle" hidden><span class="outfit-caption" id="outfitCaption"></span></div>
+            <div class="slot-row">
+              <span class="slot-col-title" data-i18n="bm.equipment">Equipamento</span>
+              <div class="slot-row-grid" id="gearRow"></div>
+            </div>
+            <div class="builder-picker gear-picker-center" id="gearPicker" hidden></div>
+          </div>
+          <div class="slot-col food-category-slots">
+            <span class="slot-col-title" data-i18n="bm.consumables">Consumíveis</span>
+            <div class="slot-col-grid" id="foodSlots"></div>
+          </div>
+          <div class="builder-picker food-picker-inline" id="foodPicker" hidden></div>
+          <div class="class-weapons-list" id="attRow"></div>
+        </div>
+
+        <!-- habilidades: a tela de atributos e perks fica aqui embaixo, sem janela -->
+        <div class="talents-header">
+          <h2 class="panel-section-title" data-i18n="bm.skills">Habilidades</h2>
+          <span class="bm-points-line" id="pointsLine"></span>
+        </div>
+        <div class="talent-selector-list">
+          <div id="skillsUi"></div>
+          <div class="bm-seq">
+            <div class="bm-seq-head">
+              <h3 class="panel-section-title" data-i18n="bm.order">Ordem dos pontos</h3>
+              <button type="button" class="build-action-btn" id="seqUndo" data-i18n="bm.undo">Desfazer último</button>
+            </div>
+            <ol class="bm-seq-list" id="seqList"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="builder-panel">
+        <div class="panel-block field-stack">
+          <h2 class="panel-section-title" data-i18n="bm.info">Informações da build</h2>
+          <div class="build-name-row">
+            <input id="buildName" class="builder-field" type="text" maxlength="50" placeholder="Nome da build" data-i18n-placeholder="bm.name" />
+            <div class="saved-builds-pick">
+              <select id="savedBuilds" class="builder-field" aria-label="Builds salvas" data-i18n-aria="bm.saved"></select>
+              <button type="button" class="build-action-btn saved-build-del" id="savedDelete" data-i18n="bm.delete">Excluir</button>
+            </div>
+          </div>
+          <label class="export-level-label" for="buildDescription" data-i18n="bm.notesTitle">Observação da build</label>
+          <textarea id="buildDescription" class="builder-field build-notes-field" rows="8" maxlength="2000" placeholder="Descrição (opcional)" data-i18n-placeholder="bm.desc"></textarea>
+          <div class="build-name-row">
+            <label class="bm-numfield"><span data-i18n="bm.level">Nível do personagem</span>
+              <input id="buildLevel" class="builder-field" type="number" min="1" max="300" /></label>
+            <label class="bm-numfield"><span data-i18n="bm.extra">Pontos extras</span>
+              <input id="buildExtra" class="builder-field" type="number" min="0" max="200" /></label>
+          </div>
+          <label class="export-level-label" for="gearQuality" data-i18n="bm.gearQuality">Qualidade do equipamento</label>
+          <select id="gearQuality" class="builder-field export-level-select"></select>
+          <div class="build-actions-row">
+            <button type="button" class="build-action-btn primary" id="actionSave" data-i18n="bm.saveBuild">Salvar build</button>
+            <button type="button" class="build-action-btn" id="actionNew" data-i18n="bm.newBuild">Nova build</button>
+          </div>
+          <div class="build-actions-row build-actions-row-3">
+            <button type="button" class="build-action-btn" id="actionShare" data-i18n="bm.share">Copiar link</button>
+            <button type="button" class="build-action-btn" id="actionExport" data-i18n="bm.export">Exportar</button>
+            <button type="button" class="build-action-btn" id="actionImport" data-i18n="bm.import">Importar</button>
+          </div>
+          <p class="build-status" id="buildStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="panel-block">
+          <h2 class="panel-section-title" data-i18n="bm.summary">Resumo da build</h2>
+          <div class="build-totals" id="buildTotals"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <input id="buildImportInput" type="file" accept="application/json,.json" hidden />
+</section>

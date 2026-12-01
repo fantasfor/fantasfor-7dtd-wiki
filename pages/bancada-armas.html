@@ -1,0 +1,59 @@
+<section class="items-page db-page gunsmith-page">
+  <div class="items-header">
+    <h1 data-i18n="gs.title">Bancada de armas</h1>
+    <p class="items-subtitle" data-i18n="gs.subtitle"></p>
+  </div>
+
+  <div class="gs-layout">
+    <aside class="gs-side">
+      <div class="gs-box">
+        <h2 class="map-side-title" data-i18n="gs.weapon">Arma</h2>
+        <div class="gs-pick">
+          <input type="search" id="gs-search" class="items-search-input" autocomplete="off" placeholder="Buscar arma..." data-i18n-placeholder="gs.searchPh" aria-label="Arma" data-i18n-aria="gs.weapon" />
+          <ul id="gs-suggest" class="wb-suggest" role="listbox" hidden></ul>
+        </div>
+        <div id="gs-weapon" class="gs-weapon"></div>
+      </div>
+      <div class="gs-box">
+        <h2 class="map-side-title" data-i18n="gs.quality">Qualidade da arma</h2>
+        <div class="gs-q" id="gs-q" role="group"></div>
+        <h2 class="map-side-title" data-i18n="gs.modQuality">Qualidade dos mods</h2>
+        <div class="gs-q" id="gs-mq" role="group"></div>
+        <div id="gs-ammo-box" hidden>
+          <h2 class="map-side-title" data-i18n="gs.ammo">Munição</h2>
+          <select id="gs-ammo" class="items-filter-select"></select>
+        </div>
+      </div>
+      <div class="gs-box">
+        <h2 class="map-side-title" data-i18n="gs.rules">Regras</h2>
+        <ul class="gs-rules">
+          <li data-i18n="gs.rule1"></li>
+          <li data-i18n="gs.rule2"></li>
+          <li data-i18n="gs.rule3"></li>
+          <li data-i18n="gs.rule4"></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="gs-main">
+      <div class="gs-box">
+        <div class="gs-slots-head">
+          <h2 class="map-side-title" id="gs-slots-title" data-i18n="gs.slots">Espaços de mod</h2>
+          <button type="button" class="map-btn map-btn-sm" id="gs-clear" data-i18n="gs.clear">Tirar todos</button>
+          <button type="button" class="map-btn map-btn-sm" id="gs-share" data-i18n="gs.share">Copiar link</button>
+        </div>
+        <div class="gs-slots" id="gs-slots"></div>
+        <p class="map-hint" id="gs-msg" aria-live="polite"></p>
+      </div>
+      <div class="gs-box gs-mods-box">
+        <h2 class="map-side-title" data-i18n="gs.available">Mods para esta arma</h2>
+        <div class="gs-mods" id="gs-mods"></div>
+      </div>
+      <div class="gs-box">
+        <h2 class="map-side-title" data-i18n="gs.stats">Atributos</h2>
+        <table class="q-table gs-stats" id="gs-stats"></table>
+        <div id="gs-other"></div>
+      </div>
+    </div>
+  </div>
+</section>

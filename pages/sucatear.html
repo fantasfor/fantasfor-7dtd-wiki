@@ -1,0 +1,34 @@
+<section class="items-page db-page salv-page">
+  <div class="items-header">
+    <h1 data-i18n="salv.title">Sucatear o mapa</h1>
+    <p class="items-subtitle" data-i18n="salv.subtitle"></p>
+  </div>
+  <div class="salv-intro">
+    <p data-i18n="salv.intro1"></p>
+    <div class="used-in" id="salv-tools"></div>
+    <ul class="salv-legend">
+      <li class="salv-how-salvage"><strong data-i18n="salv.how.salvage"></strong> <span data-i18n="salv.legend.salvage"></span></li>
+      <li class="salv-how-salvageEnd"><strong data-i18n="salv.how.salvageEnd"></strong> <span data-i18n="salv.legend.salvageEnd"></span></li>
+      <li class="salv-how-any"><strong data-i18n="salv.how.any"></strong> <span data-i18n="salv.legend.any"></span></li>
+      <li class="salv-how-mine"><strong data-i18n="salv.how.mine"></strong> <span data-i18n="salv.legend.mine"></span></li>
+      <li class="salv-how-destroy"><strong data-i18n="salv.how.destroy"></strong> <span data-i18n="salv.legend.destroy"></span></li>
+      <li class="salv-how-perk"><strong data-i18n="salv.legend.perkTitle"></strong> <span data-i18n="salv.legend.perk"></span></li>
+    </ul>
+  </div>
+  <div class="items-filters">
+    <input type="search" id="salv-search" class="items-search-input" placeholder="Buscar..." data-i18n-placeholder="salv.search" aria-label="Buscar" data-i18n-aria="salv.search" />
+    <select id="salv-res" class="items-filter-select" aria-label="Recurso" data-i18n-aria="salv.anyRes">
+      <option value="" data-i18n="salv.anyRes">Qualquer recurso</option>
+    </select>
+    <select id="salv-how" class="items-filter-select" aria-label="Forma de coleta" data-i18n-aria="salv.anyHow">
+      <option value="" data-i18n="salv.anyHow">Qualquer ferramenta</option>
+      <option value="tool" data-i18n="salv.howTool">Só ferramenta de desmontar</option>
+      <option value="free" data-i18n="salv.howFree">Sem ferramenta de desmontar</option>
+    </select>
+    <select id="salv-kind" class="items-filter-select" aria-label="Tipo de construção" data-i18n-aria="salv.anyKind">
+      <option value="" data-i18n="salv.anyKind">Qualquer construção</option>
+    </select>
+    <div class="items-stats"><span id="salv-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="salv-container" class="items-grid salv-grid"></div>
+</section>

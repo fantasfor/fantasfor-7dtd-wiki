@@ -1,0 +1,41 @@
+<section class="armaduras-page">
+  <header class="arm-header">
+    <div>
+      <h1 data-i18n="armors.title">Armaduras</h1>
+      <p class="arm-subtitle" data-i18n="armors.subtitle">Conjuntos de armadura, peças e bônus de conjunto.</p>
+    </div>
+    <div class="arm-controls">
+      <div class="arm-segmented" role="group" aria-label="Peso da armadura" data-i18n-aria="armors.weightGroup">
+        <button type="button" class="arm-seg-btn" data-weight="all" aria-pressed="true" data-i18n="armors.all">Todas</button>
+        <button type="button" class="arm-seg-btn" data-weight="light" aria-pressed="false" data-i18n="armors.w.light">Leve</button>
+        <button type="button" class="arm-seg-btn" data-weight="medium" aria-pressed="false" data-i18n="armors.w.medium">Média</button>
+        <button type="button" class="arm-seg-btn" data-weight="heavy" aria-pressed="false" data-i18n="armors.w.heavy">Pesada</button>
+      </div>
+      <button type="button" class="arm-compare-btn" id="armaduras-compare-toggle" aria-pressed="false">
+        <span data-i18n="armors.compare">Comparar armaduras</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="arm-layout">
+    <div class="arm-side">
+      <input type="search" id="armaduras-search" class="items-search-input arm-search" placeholder="Buscar..." data-i18n-placeholder="armors.search" aria-label="Buscar" data-i18n-aria="armors.search" />
+      <nav class="arm-list" id="armaduras-list" aria-label="Conjuntos de armadura" data-i18n-aria="armors.listLabel">
+        <div class="armaduras-loading" data-i18n="site.loading">Carregando...</div>
+      </nav>
+    </div>
+
+    <section class="arm-detail" id="armaduras-detail" aria-live="polite"></section>
+
+    <section class="arm-detail arm-comparison" id="armaduras-comparison" hidden>
+      <div class="arm-comparison-head">
+        <div>
+          <h2 data-i18n="armors.comparison">Comparação</h2>
+          <p class="arm-subtitle" data-i18n="armors.hint">Clique em até dois conjuntos para comparar.</p>
+        </div>
+        <button type="button" class="arm-small-btn" id="armaduras-comparison-clear" data-i18n="armors.clear">Limpar</button>
+      </div>
+      <div class="arm-comparison-grid" id="armaduras-comparison-grid"></div>
+    </section>
+  </div>
+</section>

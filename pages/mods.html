@@ -1,0 +1,16 @@
+<section class="items-page db-page">
+  <div class="items-header">
+    <h1 data-i18n="mods.title">Mods</h1>
+    <p class="items-subtitle" data-i18n="mods.subtitle"></p>
+  </div>
+  <div class="items-filters">
+    <input type="text" id="items-search" class="items-search-input" placeholder="Buscar..." data-i18n-placeholder="mods.search" aria-label="Buscar" data-i18n-aria="mods.search" />
+    <select id="items-bench-filter" class="items-filter-select" aria-label="Estação" data-i18n-aria="recipes.allBenches">
+      <option value="" data-i18n="recipes.allBenches">Todas as estações</option>
+    </select>
+    <label class="items-check"><input type="checkbox" id="items-craftable" /> <span data-i18n="items.onlyCraftable">Só fabricáveis</span></label>
+    <div class="items-stats"><span id="items-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="items-container" class="items-grid">
+    <div class="items-loading" data-i18n="items.loading">Carregando itens...</div>
+  </div></section>

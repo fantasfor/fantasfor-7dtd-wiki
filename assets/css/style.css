@@ -1,0 +1,28 @@
+@import url("./base/reset.css?v=soft9");
+@import url("./base/variables.css?v=soft9");
+@import url("./base/typography.css?v=soft9");
+@import url("./base/animations.css?v=soft9");
+
+@import url("./layout/grid.css?v=soft9");
+@import url("./layout/header.css?v=soft9");
+@import url("./layout/sidebar.css?v=soft9");
+@import url("./layout/main.css?v=soft9");
+
+@import url("./components/buttons.css?v=soft9");
+@import url("./components/cards.css?v=soft9");
+@import url("./components/search.css?v=soft9");
+
+@import url("./pages/home.css?v=soft9");
+@import url("./pages/items.css?v=soft9");
+@import url("./pages/foods.css?v=soft9");
+@import url("./pages/armaduras.css?v=soft9");
+@import url("./pages/talents.css?v=soft9");
+@import url("./pages/database.css?v=soft9");
+@import url("./pages/guides.css?v=soft9");
+@import url("./components/game-buttons.css?v=soft9");
+@import url("./pages/map.css?v=soft9");
+@import url("./pages/builder.css?v=soft9");
+@import url("./pages/sevendays.css?v=soft9");
+@import url("./pages/construcao.css?v=soft9");
+@import url("./pages/cooking.css?v=soft9");
+@import url("./pages/salvage.css?v=soft9");

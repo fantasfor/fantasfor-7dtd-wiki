@@ -1,0 +1,55 @@
+<section class="items-page db-page cook-page">
+  <div class="items-header">
+    <h1 data-ck="title">Cozinha</h1>
+    <p class="items-subtitle" data-ck="subtitle"></p>
+  </div>
+
+  <div class="cook-kitchen">
+    <section class="cook-panel" aria-labelledby="ckToolsTitle">
+      <h2 id="ckToolsTitle" data-ck="toolsTitle"></h2>
+      <p class="cook-hint" data-ck="toolsHint"></p>
+      <div class="cook-toggle-list" id="ckTools"></div>
+    </section>
+
+    <section class="cook-panel" aria-labelledby="ckHaveTitle">
+      <div class="cook-panel-head">
+        <h2 id="ckHaveTitle" data-ck="haveTitle"></h2>
+        <span class="cook-panel-count" id="ckHaveCount"></span>
+      </div>
+      <p class="cook-hint" data-ck="haveHint"></p>
+      <input type="search" id="ckHaveSearch" class="items-search-input cook-mini-search" autocomplete="off" />
+      <div id="ckHave"></div>
+      <div class="cook-panel-actions">
+        <button type="button" class="tier-btn" id="ckHaveAll" data-ck="markAll"></button>
+        <button type="button" class="tier-btn danger" id="ckHaveNone" data-ck="clear"></button>
+      </div>
+    </section>
+
+    <section class="cook-panel" aria-labelledby="ckLearnTitle">
+      <div class="cook-panel-head">
+        <h2 id="ckLearnTitle" data-ck="learnTitle"></h2>
+        <span class="cook-panel-count" id="ckLearnCount"></span>
+      </div>
+      <p class="cook-hint" data-ck="learnHint"></p>
+      <label class="cook-mag">
+        <img src="assets/img/ui/fork.webp" alt="" width="28" height="28" />
+        <span data-ck="magLabel"></span>
+        <input type="number" id="ckMag" min="0" max="100" step="1" inputmode="numeric" class="items-search-input" />
+      </label>
+      <div id="ckLearn"></div>
+      <div class="cook-panel-actions">
+        <button type="button" class="tier-btn danger" id="ckLearnNone" data-ck="clear"></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="items-filters cook-filters">
+    <input type="search" id="ckSearch" class="items-search-input" autocomplete="off" />
+    <select id="ckStation" class="items-filter-select"></select>
+    <select id="ckEffect" class="items-filter-select"></select>
+    <button type="button" class="guide-chip cook-now-btn" id="ckNow" aria-pressed="false" data-ck="nowBtn"></button>
+    <button type="button" class="guide-chip" id="ckInter" aria-pressed="false" data-ck="interBtn"></button>
+    <div class="items-stats"><span id="ckCount" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="ckGrid" class="items-grid cook-grid"></div>
+</section>

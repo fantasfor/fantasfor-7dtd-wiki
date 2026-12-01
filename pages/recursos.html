@@ -1,0 +1,17 @@
+<section class="items-page db-page res-page">
+  <div class="items-header">
+    <h1 data-i18n="res.title">Recursos</h1>
+    <p class="items-subtitle" data-i18n="res.subtitle"></p>
+  </div>
+  <div class="items-filters">
+    <input type="search" id="res-search" class="items-search-input" placeholder="Buscar..." data-i18n-placeholder="res.search" aria-label="Buscar" data-i18n-aria="res.search" />
+    <select id="res-filter" class="items-filter-select" aria-label="Filtro" data-i18n-aria="res.filterAll">
+      <option value="" data-i18n="res.filterAll">Todos os recursos</option>
+      <option value="nature" data-i18n="res.filterNature">Nascem na natureza</option>
+      <option value="objects" data-i18n="res.filterObjects">Saem de objetos do mapa</option>
+      <option value="forge" data-i18n="res.filterForge">Derretem na forja</option>
+    </select>
+    <div class="items-stats"><span id="res-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="res-container" class="items-grid res-grid"></div>
+</section>

@@ -1,0 +1,17 @@
+<section class="items-page db-page foods-page">
+  <div class="items-header">
+    <h1 data-i18n="foods.title"></h1>
+    <p class="items-subtitle" data-i18n="foods.subtitle"></p>
+  </div>
+  <div class="items-filters">
+    <input type="search" id="db-search" class="items-search-input" placeholder="Buscar..." data-i18n-placeholder="foods.search" aria-label="Buscar" data-i18n-aria="foods.search" />
+    <select id="db-filter" class="items-filter-select" aria-label="Filtro" data-i18n-aria="common.allCategories">
+      <option value="" data-i18n="common.allCategories"></option>
+    </select>
+    <select id="db-sort" class="items-filter-select" aria-label="Ordenar" data-i18n-aria="foods.sort">
+      <option value="" data-i18n="foods.sortName"></option>
+    </select>
+    <div class="items-stats"><span id="db-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="db-container" class="items-grid"></div>
+</section>
