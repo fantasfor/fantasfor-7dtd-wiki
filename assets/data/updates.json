@@ -9,7 +9,8 @@
         "Nova página Recursos: minérios e materiais básicos com onde nascem (bloco, bioma e quanto cada bloco dá), objetos do mapa que dão, forja e em que são usados.",
         "Nova página Sucatear o mapa: o que cai ao desmontar ou quebrar cada objeto (carros, ar-condicionado, geladeiras, pias, canos...) com cada ferramenta, e em quais POIs de Navezgane ele aparece; filtro por recurso (ex.: canos) e por tipo de construção.",
         "Reciclagem: a janela e o cartão de cada item mostram o que ele dá ao ser reciclado no inventário, com a mesma conta do jogo.",
-        "Sucatear o mapa: botão \"Mostrar no mapa\" em cada objeto abre o Mapa só com os POIs onde ele aparece, com aviso e botão para limpar o filtro."
+        "Sucatear o mapa: botão \"Mostrar no mapa\" em cada objeto abre o Mapa só com os POIs onde ele aparece, com aviso e botão para limpar o filtro.",
+        "Contador de visitas do site (Google Analytics), para saber quais páginas são mais usadas e melhorar o que importa"
       ],
       "changed": [
         "Armaduras reorganizada como na wiki do Soulmask: lista de conjuntos por peso à esquerda, com busca e abas Todas/Leve/Média/Pesada, e o conjunto aberto à direita; escolha a qualidade (1 a 6) e veja o bônus do conjunto completo em cada qualidade mínima, as peças com o efeito de cada uma, os mods que encaixam e onde conseguir. Novo \"Comparar armaduras\": dois conjuntos lado a lado, por peça ou completos."
@@ -22,7 +23,8 @@
         "New Resources page: ores and basic materials with where they spawn (block, biome and amount per block), which map objects give them, the forge and what uses them.",
         "New Salvaging the map page: what each object drops when salvaged or broken (cars, AC units, fridges, sinks, pipes...) with each tool, and which Navezgane POIs have it; filter by resource (e.g. pipes) and building type.",
         "Scrapping: every item window and card shows what it gives when scrapped in the inventory, using the game's own formula.",
-        "Salvaging the map: a \"Show on the map\" button on each object opens the Map with only the POIs where it shows up, with a notice and a button to clear the filter."
+        "Salvaging the map: a \"Show on the map\" button on each object opens the Map with only the POIs where it shows up, with a notice and a button to clear the filter.",
+        "Site visit counter (Google Analytics), to see which pages are used most and improve what matters"
       ],
       "changed": [
         "Armor reorganized like the Soulmask wiki: set list by weight on the left, with search and All/Light/Medium/Heavy tabs, and the open set on the right; pick the quality (1 to 6) and see the full set bonus at each lowest quality, the pieces with their own effect, the mods that fit and where to get them. New \"Compare armor\": two sets side by side, per piece or complete."
