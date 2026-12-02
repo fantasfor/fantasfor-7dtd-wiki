@@ -1,0 +1,31 @@
+<section class="items-page db-page commands-page">
+  <div class="items-header">
+    <h1 data-i18n="cmd.title">Comandos de console</h1>
+    <p class="items-subtitle" data-i18n="cmd.subtitle">Todos os comandos de console e de admin do jogo, lidos dos arquivos do jogo.</p>
+  </div>
+
+  <section class="cmd-how">
+    <h2 data-i18n="cmd.howTitle">Como usar</h2>
+    <ol>
+      <li data-i18n-html="cmd.how1">Aperte <strong>F1</strong> no jogo para abrir o console.</li>
+      <li data-i18n-html="cmd.how2">Digite o comando e os valores separados por espaço e aperte Enter. Ex.: <code>settime day</code>.</li>
+      <li data-i18n-html="cmd.how3">Jogando sozinho você pode usar todos. No servidor, os marcados <strong>Só admin</strong> precisam de permissão de admin (comando <code>admin</code> ou arquivo serveradmin.xml).</li>
+      <li data-i18n-html="cmd.how4"><code>help comando</code> mostra a ajuda do próprio jogo. Nomes de itens e criaturas: <code>listitems</code> e <code>se</code>.</li>
+    </ol>
+  </section>
+
+  <div class="cmd-search">
+    <input type="search" id="cmd-search" class="items-search-input" placeholder="Buscar comando..." data-i18n-placeholder="cmd.search" aria-label="Buscar comando" data-i18n-aria="cmd.search" autocomplete="off" />
+    <div class="cmd-examples" id="cmd-examples"></div>
+  </div>
+  <div class="guide-chips cmd-cats" id="cmd-cats" role="group"></div>
+  <div class="items-filters cmd-filters">
+    <select id="cmd-perm" class="items-filter-select" aria-label="Permissão" data-i18n-aria="cmd.permFilter">
+      <option value="" data-i18n="cmd.permAny">Qualquer permissão</option>
+      <option value="all" data-i18n="cmd.permAll">Todos podem usar</option>
+      <option value="admin" data-i18n="cmd.permAdmin">Só admin</option>
+    </select>
+    <div class="items-stats"><span id="cmd-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="cmd-list" class="cmd-list"></div>
+</section>

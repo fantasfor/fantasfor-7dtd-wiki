@@ -1,80 +1,48 @@
 [
   {
-    "version": "0.1.2",
-    "date": "2026-11-29",
+    "version": "1.0.0",
+    "date": "2026-12-02",
     "pt": {
       "added": [
-        "Nova página Cozinha: todas as comidas e bebidas com ingredientes, fogueira/panela/grelha, tempo, efeitos e como liberar; marque equipamentos, ingredientes e receitas numa grade de ícones (o nome e os detalhes aparecem na caixa ao passar o mouse ou tocar) e veja \"O que posso fazer agora\".",
-        "Novo Guia de construção (em Ferramentas): calculadora de vão numa tela só; escolha o material e veja na hora o vão máximo, o peso que aguenta, o HP, o custo do próximo upgrade e o desenho do vão em 3D (isométrico), em linha, anel, cruz, laje ou L, com os blocos que caem em vermelho. Ferramentas, dicas e tabelas completas ficam em \"Mostrar mais\".",
-        "Nova página Recursos: minérios e materiais básicos com onde nascem (bloco, bioma e quanto cada bloco dá), objetos do mapa que dão, forja e em que são usados.",
-        "Nova página Sucatear o mapa: o que cai ao desmontar ou quebrar cada objeto (carros, ar-condicionado, geladeiras, pias, canos...) com cada ferramenta, e em quais POIs de Navezgane ele aparece; filtro por recurso (ex.: canos) e por tipo de construção.",
-        "Reciclagem: a janela e o cartão de cada item mostram o que ele dá ao ser reciclado no inventário, com a mesma conta do jogo.",
-        "Sucatear o mapa: botão \"Mostrar no mapa\" em cada objeto abre o Mapa só com os POIs onde ele aparece, com aviso e botão para limpar o filtro.",
-        "Contador de visitas do site (Google Analytics), para saber quais páginas são mais usadas e melhorar o que importa"
+        "Primeira versão completa da 7 Days to Die Fantasfor Wiki, em português e inglês, com os dados e textos oficiais tirados direto dos arquivos do jogo",
+        "Mapa interativo de Navezgane com POIs, comerciantes e filtros",
+        "Builder Maker: monte sua build com itens, qualidade, mods, atributos e perks; dica decorada ao passar o mouse; observação grande; salve na sua conta e publique na Comunidade",
+        "Bancada de trabalho (árvore de fabricação) e Bancada de armas (qualidade e mods)",
+        "Cozinha: todas as comidas e bebidas; marque os equipamentos, ingredientes e receitas que você tem e veja o que dá para fazer agora",
+        "Guia de construção: calculadora de vão em 3D com 5 formatos (linha, anel, cruz, laje e L), sustentação, HP e custo de upgrade de cada material",
+        "Sucatear o mapa: o que cai ao desmontar ou quebrar cada objeto, com cada ferramenta, e \"Mostrar no mapa\" onde ele aparece",
+        "Recursos: minérios e materiais básicos, onde nascem, como processar e em que são usados; reciclagem de cada item",
+        "POIs: as 903 construções do mapa com dificuldade, tamanho, missões, zumbis e loot",
+        "Comerciantes e missões: onde fica cada comerciante, horário, estoque e preços; tipos e tiers de missões e recompensas",
+        "Horda / Lua de Sangue: quando vem, calculadora de gamestage, zumbis por dificuldade e dicas de base",
+        "Comandos de console: os 190 comandos do jogo, com sintaxe, exemplos e botão de copiar",
+        "Itens e receitas, Armas, Armaduras (conjuntos, bônus, mods e comparação), Comidas e remédios, Zumbis, Animais, Habilidades (perks), Livros, Revistas e Mods",
+        "Conta com Google, Comunidade (builds, tier lists e servidores publicados pelos jogadores, com estrelas e comentários), Tier List e Servidores com status ao vivo pela Steam",
+        "Favoritos na barra lateral, busca, atalho para a wiki do Soulmask, notas de atualização e imagem própria ao compartilhar o link"
       ],
-      "changed": [
-        "Armaduras reorganizada como na wiki do Soulmask: lista de conjuntos por peso à esquerda, com busca e abas Todas/Leve/Média/Pesada, e o conjunto aberto à direita; escolha a qualidade (1 a 6) e veja o bônus do conjunto completo em cada qualidade mínima, as peças com o efeito de cada uma, os mods que encaixam e onde conseguir. Novo \"Comparar armaduras\": dois conjuntos lado a lado, por peça ou completos."
-      ]
+      "changed": [],
+      "fixed": []
     },
     "en": {
       "added": [
-        "New Kitchen page: every food and drink with ingredients, campfire/pot/grill, time, effects and how to unlock it; mark equipment, ingredients and recipes on an icon grid (name and details show in the box on hover or tap) and see \"What can I make now\".",
-        "New Building guide (under Tools): a one-screen span calculator; pick a material and instantly see the max span, the weight it holds, HP, next upgrade cost and a 3D (isometric) drawing of the span as a line, ring, cross, slab or L, with the blocks that fall in red. Tools, tips and full tables are under \"Show more\".",
-        "New Resources page: ores and basic materials with where they spawn (block, biome and amount per block), which map objects give them, the forge and what uses them.",
-        "New Salvaging the map page: what each object drops when salvaged or broken (cars, AC units, fridges, sinks, pipes...) with each tool, and which Navezgane POIs have it; filter by resource (e.g. pipes) and building type.",
-        "Scrapping: every item window and card shows what it gives when scrapped in the inventory, using the game's own formula.",
-        "Salvaging the map: a \"Show on the map\" button on each object opens the Map with only the POIs where it shows up, with a notice and a button to clear the filter.",
-        "Site visit counter (Google Analytics), to see which pages are used most and improve what matters"
+        "First complete release of the 7 Days to Die Fantasfor Wiki, in Portuguese and English, with the official data and texts taken straight from the game files",
+        "Interactive Navezgane map with POIs, traders and filters",
+        "Build Maker: build with items, quality, mods, attributes and perks; styled tooltips on hover; large notes box; save to your account and publish to the Community",
+        "Workbench (crafting tree) and Weapon bench (quality and mods)",
+        "Kitchen: every food and drink; tick the equipment, ingredients and recipes you have and see what you can cook right now",
+        "Building guide: 3D span calculator with 5 shapes (line, ring, cross, slab and L), support, HP and upgrade cost of each material",
+        "Salvaging the map: what each object drops when taken apart or broken, with each tool, and \"Show on map\" where it appears",
+        "Resources: ores and basic materials, where they spawn, how to process them and what they are used for; scrapping of each item",
+        "POIs: the 903 map buildings with difficulty, size, quests, zombies and loot",
+        "Traders and quests: where each trader is, opening hours, stock and prices; quest types, tiers and rewards",
+        "Horde / Blood Moon: when it comes, gamestage calculator, zombies by difficulty and base tips",
+        "Console commands: the game's 190 commands, with syntax, examples and a copy button",
+        "Items and recipes, Weapons, Armor (sets, bonuses, mods and comparison), Food and medicine, Zombies, Animals, Skills (perks), Books, Magazines and Mods",
+        "Google account, Community (builds, tier lists and servers published by players, with stars and comments), Tier List and Servers with live Steam status",
+        "Sidebar favorites, search, shortcut to the Soulmask wiki, update notes and a custom image when sharing the link"
       ],
-      "changed": [
-        "Armor reorganized like the Soulmask wiki: set list by weight on the left, with search and All/Light/Medium/Heavy tabs, and the open set on the right; pick the quality (1 to 6) and see the full set bonus at each lowest quality, the pieces with their own effect, the mods that fit and where to get them. New \"Compare armor\": two sets side by side, per piece or complete."
-      ]
-    }
-  },
-  {
-    "version": "0.1.1",
-    "date": "2026-11-28",
-    "pt": {
-      "added": [
-        "Builder Maker: dica decorada e rápida ao passar o mouse (ou tocar, no celular) nos itens, atributos e perks escolhidos, no seletor e na ordem dos pontos.",
-        "Builder Maker: caixa de Observação da build maior (até 2000 letras), que cresce junto com o texto.",
-        "Imagem própria de 7 Days to Die ao compartilhar o site no Discord, WhatsApp e redes sociais."
-      ],
-      "changed": [
-        "Notas de atualização: só a versão mais nova fica à vista; as anteriores ficam em \"Mostrar mais\".",
-        "Botões de comprar/vender perks, de qualidade na Bancada de armas e de \"+\" nos mods compatíveis no mesmo padrão dos outros botões (borda fina, cor ao passar o mouse, sem barra embaixo).",
-        "Barra lateral com os endereços das páginas (dá para abrir em nova aba e o Google encontra todas as seções)."
-      ]
-    },
-    "en": {
-      "added": [
-        "Builder Maker: quick styled tooltip when hovering (or tapping, on mobile) the chosen items, attributes and perks, the picker and the point order.",
-        "Builder Maker: bigger Build notes box (up to 2000 characters) that grows with the text.",
-        "Own 7 Days to Die image when sharing the site on Discord, WhatsApp and social networks."
-      ],
-      "changed": [
-        "Update notes: only the newest version is shown; older ones are under \"Show more\".",
-        "Perk buy/sell buttons, quality buttons in the Weapon workbench and the \"+\" on compatible mods now follow the same style as the other buttons (thin border, color on hover, no bar underneath).",
-        "Sidebar links use the page addresses (open in a new tab, and Google finds every section)."
-      ]
-    }
-  },
-  {
-    "version": "0.1.0",
-    "date": "2026-11-20",
-    "pt": {
-      "added": [
-        "Primeira versão da wiki do 7 Days to Die, com o mesmo visual da Soulmask Fantasfor Wiki em vermelho.",
-        "Itens e Receitas, Bancada de trabalho (árvore de fabricação), Armas, Armaduras, Comidas e remédios, Zumbis, Animais, Habilidades (Perks), Revistas e Mods.",
-        "Textos oficiais do jogo em português e inglês."
-      ]
-    },
-    "en": {
-      "added": [
-        "First version of the 7 Days to Die wiki, with the same look as the Soulmask Fantasfor Wiki, in red.",
-        "Items & Recipes, Workbench (crafting tree), Weapons, Armor, Food & medicine, Zombies, Animals, Perks, Magazines and Mods.",
-        "Official game texts in Portuguese and English."
-      ]
+      "changed": [],
+      "fixed": []
     }
   }
 ]

@@ -1,0 +1,188 @@
+/* Comandos (#comandos): assets/js/pages/commands.js + assets/data/commands.json (tools/build_commands.py) */
+.cmd-how {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border: 1px solid #3a3d40;
+  background: #111212;
+  color: #d9d2c5;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.cmd-how h2 {
+  margin: 0 0 6px;
+  font-family: Cinzel, serif;
+  font-size: 1.05rem;
+}
+
+.cmd-how ol {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.cmd-search {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cmd-search .items-search-input {
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.cmd-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.cmd-examples .cmd-example {
+  padding: 3px 10px;
+  font-family: Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+.cmd-cats {
+  margin-bottom: 10px;
+}
+
+.cmd-cats small {
+  color: var(--muted);
+}
+
+.cmd-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+  align-items: start;
+}
+
+.cmd-card {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #3a3d40;
+  background: #141515;
+}
+
+.cmd-card header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.cmd-card code {
+  overflow-wrap: anywhere;
+}
+
+.cmd-name {
+  color: #ecd760;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cmd-alt,
+.cmd-cat,
+.cmd-perm,
+.cmd-client {
+  padding: 1px 6px;
+  border: 1px solid #3a3d40;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.cmd-alt {
+  color: #d9d2c5;
+}
+
+.cmd-perm.is-admin {
+  border-color: #c24a4e;
+  color: #e5484d;
+}
+
+.cmd-perm.is-all {
+  border-color: #2f7a3c;
+  color: #39d98a;
+}
+
+.cmd-client {
+  border-color: #4a6b8a;
+  color: #8fc1ef;
+}
+
+.cmd-card p {
+  margin: 0;
+  color: #d9d2c5;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+.cmd-syntax {
+  display: grid;
+  gap: 3px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.cmd-syntax code {
+  justify-self: start;
+  padding: 2px 6px;
+  background: #0d0d0d;
+  color: #d9d2c5;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.cmd-card footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.cmd-ex-label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.cmd-ex {
+  padding: 2px 6px;
+  background: #0d0d0d;
+  color: #39d98a;
+  font-size: 0.82rem;
+}
+
+.cmd-copy {
+  margin-left: auto;
+  padding: 5px 12px;
+  font-size: 0.8rem;
+}
+
+.cmd-help {
+  margin: 0;
+  padding: 8px;
+  overflow-x: auto;
+  background: #0d0d0d;
+  color: #d9d2c5;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cmd-help-note {
+  font-size: 0.76rem !important;
+  color: var(--muted) !important;
+}

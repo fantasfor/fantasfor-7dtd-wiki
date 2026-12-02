@@ -1,0 +1,98 @@
+/* Comerciantes e missões (pages/comerciantes.html, assets/js/pages/traders.js) */
+.trd-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+.trd-page .trd-tabs .tier-tab { padding: 10px 18px; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; }
+
+.trd-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.trd-rule {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #3a3d40;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.15));
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.trd-rule-wide { grid-column: 1 / -1; }
+.trd-rule h2 { margin: 0 0 6px; font-family: "Cinzel", serif; font-size: 1rem; letter-spacing: 0.04em; color: #ecd760; }
+.trd-rule p { margin: 0 0 6px; color: var(--text); }
+.trd-note { margin: 4px 0; color: var(--muted); font-size: 0.82rem; line-height: 1.45; }
+
+.trd-table { width: 100%; margin-top: 8px; border-collapse: collapse; font-size: 0.82rem; }
+.trd-table th, .trd-table td { padding: 5px 8px; border: 1px solid #3a3d40; text-align: center; }
+.trd-table th { color: var(--muted); font-weight: 600; background: #141515; }
+
+.trd-filters .items-search-input { flex: 2 1 220px; }
+
+.trd-card {
+  margin-bottom: 16px;
+  padding: 14px;
+  border: 1px solid #686e73;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.2));
+}
+.trd-card-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.trd-card-head img { width: 40px; height: 40px; object-fit: contain; flex: none; }
+.trd-card-head > div { flex: 1; min-width: 0; }
+.trd-card-head h2 { margin: 0; font-family: "Cinzel", serif; font-size: 1.15rem; color: #ecd760; }
+.trd-card-head span { color: var(--muted); font-size: 0.8rem; }
+.trd-page .trd-map-btn { padding: 8px 14px; font-size: 0.82rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+.trd-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; color: var(--muted); font-size: 0.82rem; }
+.trd-facts strong { color: var(--text); font-weight: 600; }
+.trd-sub { margin: 14px 0 6px; color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.trd-entry, .trd-opt { margin-bottom: 10px; }
+.trd-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 5px; font-size: 0.84rem; }
+.trd-entry-head strong { color: var(--text); }
+.trd-entry-head span { color: var(--muted); font-size: 0.78rem; }
+.trd-entry-head .trd-always { color: #ecb43c; }
+.trd-empty { color: var(--muted); font-size: 0.85rem; }
+.trd-entry .more-block, .trd-opt .more-block, .trd-rule .more-block { margin-top: 6px; }
+
+/* ícones (o nome aparece na dica decorada) */
+.trd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 5px; }
+.trd-tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 3px;
+  border: 1px solid #3a3d40;
+  border-radius: 0;
+  background: #141515;
+  color: var(--muted);
+  cursor: pointer;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+.trd-tile img { width: 100%; height: 100%; max-width: 44px; max-height: 44px; object-fit: contain; }
+.trd-tile:is(:hover, :focus-visible) { border-color: #e07a7d; background: #1d1819; outline: none; }
+.trd-tile-txt { font-size: 0.7rem; text-transform: uppercase; }
+.trd-tile-n {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  padding: 0 3px;
+  border: 1px solid #3a3d40;
+  background: rgba(0, 0, 0, 0.85);
+  color: #ecb43c;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* missões */
+.trd-quest-grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.trd-quest-head { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+.trd-quest-head img { width: 36px; height: 36px; object-fit: contain; flex: none; }
+.trd-q-sub { margin: 0; color: var(--text); font-size: 0.85rem; font-weight: 600; }
+.trd-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.trd-top-rewards { align-items: stretch; }
+.trd-reward-item { display: inline-flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid #3a3d40; font-size: 0.82rem; }
+.trd-reward-item .trd-tile { width: 40px; }
+
+@media (max-width: 700px) {
+  .trd-filters .items-search-input, .trd-filters .items-filter-select { flex: none; width: 100%; }
+  .trd-quest-grid { grid-template-columns: 1fr; }
+  .trd-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .trd-card-head { flex-wrap: wrap; }
+  .trd-page .trd-map-btn { width: 100%; text-align: center; }
+  .trd-tabs .tier-tab { flex: 1; }
+}

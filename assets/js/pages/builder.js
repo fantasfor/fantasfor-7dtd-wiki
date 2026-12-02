@@ -9,6 +9,8 @@
 import { t, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, escLines, fmtNum, normalize, openItemModal, buffBlock } from '../data.js';
 import { mountSkills } from '../skills-ui.js';
+import { getUser } from '../cloud.js';
+import { publishBuild, pubMap } from './builds-community.js';
 
 const STORAGE = '7dtd-builds';
 const SLOTS = ['Head', 'Chest', 'Hands', 'Feet'];
@@ -467,7 +469,7 @@ export async function initBuilderPage(root, params) {
 
   function renderSaved() {
     const saved = readSaved();
-    $('#savedBuilds').innerHTML = saved.length ? `<option value="">${esc(t('bm.saved'))} (${saved.length})</option>${saved.map((x, i) => `<option value="${i}">${esc(x.name || t('bm.unnamed'))}</option>`).join('')}`
+    $('#savedBuilds').innerHTML = saved.length ? `<option value="">${esc(t('bm.saved'))} (${saved.length})</option>${saved.map((x, i) => `<option value="${i}">${esc(x.name || t('bm.unnamed'))}${pubMap()[x.name] ? ' ★' : ''}</option>`).join('')}`
       : `<option value="">${esc(t('bm.noneSaved'))}</option>`;
     $('#savedDelete').disabled = !saved.length;
   }
@@ -560,12 +562,24 @@ export async function initBuilderPage(root, params) {
   $('#actionSave').addEventListener('click', () => {
     const saved = readSaved();
     const nm = b.name || t('bm.unnamed');
-    const copy = JSON.parse(JSON.stringify({ ...b, name: nm }));
+    const copy = JSON.parse(JSON.stringify({ ...b, name: nm, savedAt: Date.now() })); // savedAt: a mais nova vence na conta
     const i = saved.findIndex((x) => x.name === nm);
     if (i >= 0) saved[i] = copy; else saved.unshift(copy);
     writeSaved(saved.slice(0, 50));
-    status.textContent = t('bm.savedOk', { name: nm });
+    status.textContent = t(getUser() ? 'bc.accountSaved' : 'bm.savedOk', { name: nm });
     renderSaved();
+  });
+  // Publicar: salva (o mesmo "Salvar build") e publica na Comunidade; a mesma build salva atualiza a mesma publicação
+  $('#actionPublish')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    $('#actionSave').click();
+    btn.disabled = true;
+    try {
+      const ok = await publishBuild(readSaved().find((x) => x.name === (b.name || t('bm.unnamed'))), (msg) => { status.textContent = msg; });
+      if (ok) renderSaved();
+    } finally {
+      btn.disabled = false;
+    }
   });
   $('#savedBuilds').addEventListener('change', (e) => {
     const x = readSaved()[Number(e.target.value)];

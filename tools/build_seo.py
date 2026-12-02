@@ -59,6 +59,9 @@ PAGES: dict[str, tuple[str, str, str]] = {
     'cozinha': ('Cozinha', '7 Days to Die cozinha: receitas de comida',
                 'Receitas de comidas e bebidas de 7 Days to Die: ingredientes, fogueira, panela ou grelha, tempo, '
                 'efeitos e o que dá para fazer com o que você tem.'),
+    'comerciantes': ('Comerciantes e missões', '7 Days to Die traders e missões',
+                     'Traders de 7 Days to Die: onde ficam, horário, o que vendem e compram, reset do estoque; '
+                     'missões por tier, como subir de tier e recompensas.'),
     'zumbis': ('Zumbis', '7 Days to Die zumbis: vida e dano',
                'Todos os zumbis de 7 Days to Die com vida, dano, velocidade, variantes e o que deixam ao morrer.'),
     'animais': ('Animais', '7 Days to Die animais: vida e o que dão',
@@ -81,6 +84,23 @@ PAGES: dict[str, tuple[str, str, str]] = {
     'sucatear': ('Sucatear o mapa', '7 Days to Die: sucata de cada objeto',
                  'O que cai ao desmontar carros, ar-condicionado, geladeiras, pias e canos em 7 Days to Die, com cada '
                  'ferramenta, e em quais POIs achar.'),
+    'pois': ('POIs (construções)', '7 Days to Die POIs: lista de construções',
+             'Todos os POIs de 7 Days to Die: dificuldade, tamanho, missões, zumbis e contêineres de loot, com '
+             'bioma e mapa de Navezgane.'),
+    'comandos': ('Comandos de console', '7 Days to Die comandos de console e admin',
+                 'Todos os comandos de console de 7 Days to Die: dm, giveself, spawnentity, settime, teleport, kick, '
+                 'ban, sg e mais, com sintaxe e exemplo.'),
+    'horda': ('Horda / Lua de Sangue', '7 Days to Die Lua de Sangue e horda',
+              'Lua de Sangue de 7 Days to Die: quando vem, quantos zumbis e quais por gamestage, zumbis especiais '
+              'e dicas de base.'),
+    'tier-list': ('Tier List', '7 Days to Die tier list de armas e perks',
+                  'Monte e publique sua tier list de 7 Days to Die: armas, armaduras, perks e mods de A a E, com '
+                  'avaliações e comentários da comunidade.'),
+    'comunidade': ('Comunidade', '7 Days to Die builds da comunidade',
+                   'Builds, tier lists e servidores de 7 Days to Die publicados pelos jogadores, com estrelas e comentários.'),
+    'servidores': ('Servidores', '7 Days to Die servidores ao vivo',
+                   'Servidores de 7 Days to Die com status ao vivo pela Steam: jogadores online, região, PvE/PvP, '
+                   'vanilla ou mods. Divulgue o seu.'),
     'apoie': ('Apoie', 'Apoie a Fantasfor Wiki de 7 Days to Die',
               'Apoie a 7 Days to Die Fantasfor Wiki e ajude a manter o site atualizado.'),
     'reportar': ('Reportar', 'Reportar erro ou sugestão (7 Days to Die)',
@@ -111,6 +131,9 @@ OG_EN: dict[str, tuple[str, str]] = {
     'cozinha': ('7 Days to Die Cooking Recipes — What Can I Make?',
                 'Every 7 Days to Die food and drink recipe: ingredients, campfire, pot or grill, time, effects '
                 'and what you can cook with what you have.'),
+    'comerciantes': ('7 Days to Die Traders & Quests — Stock, Tiers, Rewards',
+                     'Every 7 Days to Die trader: location, hours, what they sell and buy, stock reset; quest '
+                     'types by tier, how to tier up and rewards.'),
     'zumbis': ('7 Days to Die Zombies — Health & Damage',
                'Every 7 Days to Die zombie with health, damage, speed, variants and drops.'),
     'animais': ('7 Days to Die Animals — Stats & Harvest',
@@ -131,6 +154,20 @@ OG_EN: dict[str, tuple[str, str]] = {
                  'amount per block and forge.'),
     'sucatear': ('7 Days to Die Salvage Guide — What Every Object Drops',
                  'What cars, AC units, fridges, sinks and pipes drop in 7 Days to Die with each tool, and which POIs have them.'),
+    'pois': ('7 Days to Die POI List — Tiers, Quests, Zombies & Loot',
+             'Every 7 Days to Die POI: difficulty tier, size, quests, zombies and loot containers, with Navezgane biome and map.'),
+    'comandos': ('7 Days to Die Console Commands — Admin & Cheats List',
+                 'Every 7 Days to Die console command: dm, giveself, spawnentity, settime, teleport, kick, ban, sg and '
+                 'more, with syntax, examples and permissions.'),
+    'horda': ('7 Days to Die Blood Moon — Horde Size by Game Stage',
+              'When the 7 Days to Die Blood Moon comes, how many zombies and which ones by game stage, special '
+              'zombies and base tips.'),
+    'tier-list': ('7 Days to Die Tier List Maker — Weapons, Armor, Perks, Mods',
+                  'Rank 7 Days to Die weapons, armor sets, perks and mods from A to E, publish your list and rate others.'),
+    'comunidade': ('7 Days to Die Community Builds & Tier Lists',
+                   'Builds, tier lists and servers shared by 7 Days to Die players, with star ratings and comments.'),
+    'servidores': ('7 Days to Die Server List — Live Status from Steam',
+                   '7 Days to Die servers with live players from Steam, region, PvE/PvP, vanilla or modded. List yours.'),
     'apoie': ('Support the 7 Days to Die Fantasfor Wiki', 'Help keep the free 7 Days to Die Fantasfor Wiki updated.'),
     'reportar': ('Report a Bug or Suggest an Idea — 7 Days to Die Wiki',
                  'Found a mistake or have an idea for the 7 Days to Die wiki? Send it here.'),

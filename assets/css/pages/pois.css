@@ -1,0 +1,28 @@
+/* POIs (#pois, assets/js/pages/pois.js): cartões com foto, dificuldade, missões e contêineres */
+.poi-grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); align-items: start; }
+.poi-card { display: grid; gap: 0; padding: 0 !important; overflow: hidden; }
+.poi-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid #3a3d40; background: #141515; }
+.poi-body { display: grid; gap: 6px; padding: 10px 12px 12px; }
+.poi-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.poi-head .item-card-title { margin: 0; }
+.poi-tier { flex: none; padding: 1px 7px; border: 1px solid var(--tone); color: var(--tone); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+.poi-facts, .poi-where { margin: 0; color: #d9d2c5; font-size: 0.8rem; line-height: 1.45; }
+.poi-where small, .poi-quests small { color: #8f877a; font-size: 0.74rem; }
+.poi-nav { color: #ecd760; }
+.poi-boss { color: #ff6b6e; font-weight: 600; }
+.poi-quests { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.poi-q { padding: 1px 6px; border: 1px solid #3a3d40; background: #191a1a; color: #d9d2c5; font-size: 0.72rem; }
+.poi-q-infested { border-color: #e5484d; color: #ff8a8d; }
+.poi-q-restore_power { border-color: #4aa3ff; color: #8cc4ff; }
+.poi-map { justify-self: start; display: inline-flex; align-items: center; color: var(--text); text-decoration: none; }
+.poi-card h4 { margin: 4px 0 0; color: #ecd760; font-size: 0.78rem; font-weight: 600; }
+.poi-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: 0.78rem; }
+.poi-list li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: #d9d2c5; }
+.poi-list b { color: #b6a993; font-weight: 600; white-space: nowrap; }
+.poi-list a, .poi-link { color: var(--accent); text-decoration: none; }
+.poi-list a:hover, .poi-link:hover { text-decoration: underline; }
+.poi-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; }
+.poi-more { display: block; margin: 12px auto 0; }
+@media (max-width: 600px) {
+  .poi-grid { grid-template-columns: 1fr; }
+}

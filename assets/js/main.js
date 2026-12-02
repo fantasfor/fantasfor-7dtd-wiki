@@ -18,9 +18,19 @@ import { initBuilderPage } from './pages/builder.js';
 import { initReportPage } from './pages/report.js';
 import { initConstructionPage } from './pages/construction.js';
 import { initCookingPage } from './pages/cooking.js';
+import { initTradersPage } from './pages/traders.js';
 import { initResourcesPage } from './pages/resources.js';
 import { initSalvagePage } from './pages/salvage.js';
+import { initPoisPage } from './pages/pois.js';
+import { initCommandsPage } from './pages/commands.js';
+import { initHordePage } from './pages/horde.js';
 import { initFavorites, initHomeFavGrid } from './favorites.js';
+// conta (login Google), Comunidade, Tier List e Servidores (coleções 7dtd_* no Firebase)
+import { initCloud, mountAccountWidget } from './cloud.js';
+import { initTierListPage } from './pages/tierlist.js';
+import { initCommunityPage } from './pages/community.js';
+import { initServersPage } from './pages/servers.js';
+import { initHomeCommunity } from './pages/home-community.js';
 
 const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 
@@ -44,9 +54,16 @@ const PAGE_INIT = {
   reportar: initReportPage,
   construcao: initConstructionPage,
   cozinha: initCookingPage,
+  comerciantes: initTradersPage,
   recursos: initResourcesPage,
   sucatear: initSalvagePage,
-  home: (root) => { initHomeFavGrid(); return initHome(root); } // favoritas primeiro na grade
+  pois: initPoisPage,
+  comandos: initCommandsPage,
+  horda: initHordePage,
+  'tier-list': initTierListPage,
+  comunidade: initCommunityPage,
+  servidores: initServersPage,
+  home: (root) => { initHomeFavGrid(); initHomeCommunity(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists
 };
 
 async function fetchHTML(path) {
@@ -409,6 +426,10 @@ async function init() {
   setupLangSwitch();
   setupSidebarSearch();
   initFavorites(); // estrela nos botões da barra lateral + categoria Favoritos
+  // conta (login Google) e sincronização; recarrega a página quando chegam dados da conta
+  mountAccountWidget(document.querySelector('#account-box'));
+  initCloud();
+  window.addEventListener('cloud-synced', () => { if (['builder-maker', 'home'].includes(currentPageName())) loadPageFromHash({ keepScroll: true }); });
   await loadPageFromHash();
 }
 

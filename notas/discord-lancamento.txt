@@ -1,0 +1,13 @@
+**NOVA: 7 Days to Die Fantasfor Wiki!**
+
+A mesma wiki que vocês usam no Soulmask, agora para o 7 Days to Die, em português e inglês, com dados tirados direto dos arquivos do jogo:
+
+- **Mapa interativo** de Navezgane
+- **Builder Maker:** monte sua build com perks e qualidade dos itens
+- **Cozinha:** marque os ingredientes que você tem e veja o que dá para cozinhar agora
+- **Guia de construção:** calculadora de vão em 3D, sustentação e HP de cada material
+- **Sucatear o mapa:** o que cada objeto dá ao ser desmontado e onde encontrar
+- **Armaduras:** conjuntos, bônus, mods e comparação
+- **Recursos, reciclagem, armas, zumbis, livros, revistas e mods**
+
+https://fantasfor.github.io/fantasfor-7dtd-wiki/

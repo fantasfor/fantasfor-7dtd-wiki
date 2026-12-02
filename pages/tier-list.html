@@ -1,0 +1,58 @@
+<section class="tier-list-page">
+  <header class="tier-list-header">
+    <span class="tier-list-eyebrow" data-i18n="tier.eyebrow">7 Days to Die Fantasfor Wiki</span>
+    <h1 data-i18n="tier.title">Tier List</h1>
+    <p data-i18n="tier.subtitle">Organize armas, armaduras, perks e mods por nível.</p>
+  </header>
+
+  <div class="tier-tabs" role="tablist" aria-label="Tier list">
+    <button type="button" class="tier-tab" role="tab" id="tier-tab-mine" aria-controls="tier-mine" aria-selected="true" data-view="mine" data-i18n="tier.mine">Minha tier list</button>
+    <button type="button" class="tier-tab" role="tab" id="tier-tab-community" aria-controls="tier-community" aria-selected="false" data-view="community" data-i18n="tier.community">Comunidade</button>
+  </div>
+
+  <div class="tier-list-categories" role="group" aria-label="Categoria">
+    <button type="button" class="tier-category is-active" data-category="armas" aria-pressed="true" data-i18n="tier.weapons">Armas</button>
+    <button type="button" class="tier-category" data-category="armaduras" aria-pressed="false" data-i18n="tier.armors">Armaduras</button>
+    <button type="button" class="tier-category" data-category="perks" aria-pressed="false" data-i18n="tier.perks">Perks / Habilidades</button>
+    <button type="button" class="tier-category" data-category="mods" aria-pressed="false" data-i18n="tier.mods">Mods</button>
+  </div>
+
+  <div id="tier-mine" role="tabpanel" aria-labelledby="tier-tab-mine">
+    <div class="tier-community-bar tier-pool-bar">
+      <input type="search" class="tier-entry-input" id="tier-pool-search" placeholder="Filtrar ícones..." data-i18n-placeholder="tier.searchPool" aria-label="Filtrar ícones" data-i18n-aria="tier.searchPool" />
+      <button type="button" class="tier-btn" id="tier-clear" data-i18n="tier.clear">Limpar</button>
+    </div>
+    <section class="tier-list-mask-pool tier-pool" id="tier-pool"></section>
+    <div class="tier-list-board" id="tier-list-board" aria-live="polite"></div>
+
+    <form class="tier-publish" id="tier-publish">
+      <h2 data-i18n="tier.publishTitle">Publicar na comunidade</h2>
+      <p class="tier-muted" data-i18n="tier.publishHint">Outros jogadores poderão ver, avaliar com estrelas e comentar.</p>
+      <input class="tier-entry-input" id="tier-publish-title" maxlength="80" required placeholder="Título" data-i18n-placeholder="tier.publishName" />
+      <textarea class="tier-entry-input tier-textarea" id="tier-publish-note" maxlength="1000" rows="3" placeholder="Observações" data-i18n-placeholder="tier.publishNote"></textarea>
+      <div class="tier-publish-actions">
+        <button type="submit" class="tier-btn primary" data-i18n="tier.publish">Publicar</button>
+        <span class="tier-muted" id="tier-publish-status" aria-live="polite"></span>
+      </div>
+    </form>
+  </div>
+
+  <div id="tier-community" role="tabpanel" aria-labelledby="tier-tab-community" hidden>
+    <div class="tier-community-bar">
+      <input type="search" class="tier-entry-input" id="tier-community-search" placeholder="Buscar por título ou autor..." data-i18n-placeholder="tier.searchCommunity" />
+      <select class="tier-entry-input" id="tier-community-sort" aria-label="Ordenar" data-i18n-aria="tier.sort">
+        <option value="rating" data-i18n="tier.sortRating">Melhor avaliadas</option>
+        <option value="recent" data-i18n="tier.sortRecent">Mais recentes</option>
+        <option value="votes" data-i18n="tier.sortVotes">Mais avaliadas</option>
+      </select>
+    </div>
+    <div class="tier-community-grid" id="tier-community-grid"></div>
+  </div>
+
+  <div class="tier-viewer" id="tier-viewer" hidden>
+    <section class="tier-viewer-dialog" role="dialog" aria-modal="true" aria-labelledby="tier-viewer-title">
+      <button type="button" class="tier-viewer-close" data-close aria-label="Fechar" data-i18n-aria="common.close">&times;</button>
+      <div id="tier-viewer-body"></div>
+    </section>
+  </div>
+</section>

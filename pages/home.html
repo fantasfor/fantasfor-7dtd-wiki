@@ -33,6 +33,24 @@
     <a class="home-nav-square" href="#reportar"><span class="home-nav-box"><img class="home-nav-icon" src="assets/img/home-icons/reportar.webp?v=w1" alt="" aria-hidden="true"></span><span class="home-nav-text" data-i18n="nav.report">Reportar / Sugestão</span></a>
   </nav>
 
+  <!-- builds e tier lists publicadas (home-community.js): 1 card por vez, rolando para cima -->
+  <div class="home-community" id="home-community" hidden>
+    <section class="home-servers home-box" id="home-builds" aria-labelledby="home-builds-title">
+      <div class="home-servers-head">
+        <h2 id="home-builds-title" data-i18n="home.builds.title">Builds da comunidade</h2>
+        <a class="home-servers-all" href="#comunidade?tipo=build" data-i18n="home.builds.all">Ver todas</a>
+      </div>
+      <div class="home-rot" data-list aria-live="polite"></div>
+    </section>
+    <section class="home-servers home-box" id="home-tiers" aria-labelledby="home-tiers-title">
+      <div class="home-servers-head">
+        <h2 id="home-tiers-title" data-i18n="home.tiers.title">Tier lists da comunidade</h2>
+        <a class="home-servers-all" href="#comunidade?tipo=tier" data-i18n="home.builds.all">Ver todas</a>
+      </div>
+      <div class="home-rot" data-list aria-live="polite"></div>
+    </section>
+  </div>
+
   <div class="home-feed">
     <div class="home-feed-column home-feed-soulmask">
       <h2 data-i18n="home.feedGame">Notícias do 7 Days to Die</h2>

@@ -1,0 +1,33 @@
+<section class="items-page db-page trd-page">
+  <div class="items-header">
+    <h1 data-tx="title">Comerciantes e missões</h1>
+    <p class="items-subtitle" data-tx="subtitle"></p>
+  </div>
+
+  <div class="trd-tabs" role="tablist">
+    <button type="button" class="tier-tab" role="tab" id="trdTabTraders" aria-selected="true" aria-controls="trdPanelTraders" data-tx="tabTraders"></button>
+    <button type="button" class="tier-tab" role="tab" id="trdTabQuests" aria-selected="false" aria-controls="trdPanelQuests" data-tx="tabQuests"></button>
+  </div>
+
+  <div id="trdPanelTraders" role="tabpanel" aria-labelledby="trdTabTraders">
+    <div class="trd-rules" id="trdRules"></div>
+    <div class="items-filters trd-filters">
+      <input type="search" id="trdSearch" class="items-search-input" autocomplete="off" />
+      <select id="trdWho" class="items-filter-select"></select>
+      <select id="trdList" class="items-filter-select"></select>
+      <div class="items-stats"><span id="trdCount" data-i18n="site.loading">Carregando...</span></div>
+    </div>
+    <div id="trdTraders"></div>
+  </div>
+
+  <div id="trdPanelQuests" role="tabpanel" aria-labelledby="trdTabQuests" hidden>
+    <div class="trd-rules" id="trdQuestRules"></div>
+    <div class="items-filters trd-filters">
+      <input type="search" id="trdQSearch" class="items-search-input" autocomplete="off" />
+      <select id="trdQTier" class="items-filter-select"></select>
+      <select id="trdQKind" class="items-filter-select"></select>
+      <div class="items-stats"><span id="trdQCount"></span></div>
+    </div>
+    <div id="trdQuests" class="items-grid trd-quest-grid"></div>
+  </div>
+</section>

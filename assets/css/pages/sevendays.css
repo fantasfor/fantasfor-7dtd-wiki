@@ -710,3 +710,8 @@ h3 .q-note { display: inline; margin-left: 6px; }
   overflow: hidden;
   resize: none;
 }
+/* atalho "Outras wikis: Soulmask" na barra lateral (components/sidebar.html) */
+.sidebar-otherwiki { display: inline-flex; align-items: center; gap: 6px; margin: 2px 0 8px; color: #8f877a; font-size: 0.74rem; text-decoration: none; }
+.sidebar-otherwiki img { width: 18px; height: 18px; border-radius: 50%; }
+.sidebar-otherwiki strong { color: #b6a993; font-weight: 600; }
+.sidebar-otherwiki:hover, .sidebar-otherwiki:hover strong { color: #e07a7d; }

@@ -1,0 +1,54 @@
+<section class="items-page db-page horde-page">
+  <div class="items-header">
+    <h1 data-i18n="hd.title">Horda / Lua de Sangue</h1>
+    <p class="items-subtitle" data-i18n="hd.subtitle">Quando a Lua de Sangue acontece, quantos zumbis vêm e quais, pelo estágio de jogo (gamestage), com dados dos arquivos do jogo.</p>
+  </div>
+
+  <section class="hd-box">
+    <h2 data-i18n="hd.whenTitle">Quando acontece</h2>
+    <div id="hd-when"></div>
+    <p class="hd-p" data-i18n-html="hd.whenText">A Lua de Sangue começa ao anoitecer do dia marcado e acaba ao amanhecer. Durante ela os zumbis sabem onde você está e vão direto até você. Nas configurações do jogo dá para mudar a frequência, a variação, o aviso e quantos zumbis ficam vivos ao mesmo tempo.</p>
+    <h3 class="hd-h3" data-i18n="hd.optsTitle">Opções de Lua de Sangue do jogo</h3>
+    <div id="hd-options"></div>
+  </section>
+
+  <section class="hd-box">
+    <h2 data-i18n="hd.calcTitle">Tamanho da horda pelo seu gamestage</h2>
+    <p class="hd-p" data-i18n="hd.calcText">O tamanho e os tipos de zumbi da horda dependem do estágio de jogo (gamestage), calculado quando a Lua de Sangue começa, somando os jogadores próximos.</p>
+    <div class="hd-form">
+      <label><span data-i18n="hd.level">Seu nível</span><input type="number" id="hd-level" min="1" max="300" value="20" class="items-search-input" /></label>
+      <label><span data-i18n="hd.days">Dias sobrevividos</span><input type="number" id="hd-days" min="0" max="9999" value="14" class="items-search-input" /></label>
+      <label><span data-i18n="hd.deaths">Mortes</span><input type="number" id="hd-deaths" min="0" max="999" value="0" class="items-search-input" /></label>
+      <label class="hd-wide"><span data-i18n="hd.others">Gamestage dos outros jogadores perto (separe por vírgula)</span><input type="text" id="hd-others" inputmode="numeric" placeholder="ex.: 40, 25" class="items-search-input" /></label>
+      <label><span data-i18n="hd.gsDirect">Ou digite o gamestage</span><input type="number" id="hd-gs" min="0" max="5000" placeholder="F1: gamestage" data-i18n-placeholder="hd.gsPh" class="items-search-input" /></label>
+    </div>
+    <div id="hd-gs-out"></div>
+    <div id="hd-stage"></div>
+    <details class="hd-formula-box">
+      <summary data-i18n="hd.formulaTitle">Como o jogo calcula o gamestage</summary>
+      <p class="hd-p" data-i18n-html="hd.formulaText">Fórmula mostrada pelo comando <code>gamestage</code> do jogo:</p>
+      <code id="hd-formula" class="hd-formula"></code>
+      <p class="hd-p" data-i18n-html="hd.formulaText2">Sem bônus de bioma e de missão, fica (nível + dias vivos) × 1,2. Os dias vivos não passam do seu nível e cada morte tira 2. Em grupo, o maior gamestage vale inteiro, o segundo vale metade, o terceiro um quarto e assim por diante.</p>
+    </details>
+    <h3 class="hd-h3" data-i18n="hd.allTitle">Todos os estágios</h3>
+    <div id="hd-all"></div>
+  </section>
+
+  <section class="hd-box">
+    <h2 data-i18n="hd.specialTitle">Zumbis especiais da horda</h2>
+    <p class="hd-p" data-i18n="hd.specialText">A partir de qual gamestage cada tipo começa a vir na horda (os básicos vêm desde o começo). Clique para ver o zumbi.</p>
+    <div id="hd-special"></div>
+  </section>
+
+  <section class="hd-box">
+    <h2 data-i18n="hd.tipsTitle">Dicas de base</h2>
+    <ul class="hd-tips">
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip1">Teste a sua base antes da noite: use o <a href="#construcao">Guia de construção</a> para ver o vão máximo e o peso que cada material aguenta, porque blocos sem apoio caem.</span></li>
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip2">Abutres zumbis (a partir do GS 44 na horda) voam: deixe a área de defesa coberta.</span></li>
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip3">Aranhas pulam e cães são rápidos: paredes altas e um corredor estreito ajudam a controlar por onde eles chegam.</span></li>
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip4">O zumbi Demolição (a partir do GS 147) explode ao levar tiro no peito: mire na cabeça e mantenha distância das paredes que importam.</span></li>
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip5">Tenha munição, conserto (pedra/ferro/concreto) e uma rota de fuga. Uma segunda camada de parede dá tempo para consertar.</span></li>
+      <li><span class="hd-tip-tag" data-i18n="hd.tipTag">Dica</span> <span data-i18n-html="hd.tip6">Veja os <a href="#zumbis">Zumbis</a> para a vida e a velocidade de cada um, e o comando <code>gamestage</code> (F1) para o seu estágio exato.</span></li>
+    </ul>
+  </section>
+</section>
