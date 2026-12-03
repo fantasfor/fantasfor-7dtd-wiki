@@ -2,12 +2,13 @@
 // e, em "Mostrar mais", ferramentas, custos, dicas e as tabelas completas.
 // Dados: assets/data/building.json (tools/build_building.py, lido de blocks.xml, materials.xml, recipes.xml e items.xml).
 // Os textos desta página ficam aqui (PT/EN) para não crescer o i18n.js; o que é opinião aparece marcado como "Dica".
-import { getLang, pick } from '../i18n.js';
+import { t, getLang, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, escLines, fmtNum, moreBlock, openItemModal } from '../data.js';
 
 const S = {
   pt: {
     subtitle: 'Escolha um material para ver quanto ele aguenta no ar, o HP e o próximo upgrade. Números dos arquivos do jogo.',
+    tabSpan: 'Calculadora de vão', tabHorde: 'Planejador contra horda',
     strip1: 'Pilar até o chão a cada {a}–{b} blocos no ar', strip2: 'Suba de nível no lugar, sem quebrar', strip3: '{tool}: 1 golpe por nível',
     strip4: 'Horda: concreto ou aço onde os zumbis batem',
     pathLabel: 'Caminho de upgrade', otherLabel: 'Outros materiais', lvShort: 'Nv {n}', variant: 'variante',
@@ -40,6 +41,7 @@ const S = {
   },
   en: {
     subtitle: 'Pick a material to see how far it holds in the air, its HP and the next upgrade. Numbers from the game files.',
+    tabSpan: 'Span calculator', tabHorde: 'Horde base planner',
     strip1: 'Pillar down to the ground every {a}–{b} blocks in the air', strip2: 'Upgrade in place, no need to break', strip3: '{tool}: 1 hit per level',
     strip4: 'Horde: concrete or steel where zombies hit',
     pathLabel: 'Upgrade path', otherLabel: 'Other materials', lvShort: 'Lv {n}', variant: 'variant',
@@ -108,7 +110,7 @@ function shapeCells(shape, L) {
   return c;
 }
 
-export async function initConstructionPage(root) {
+export async function initConstructionPage(root, params = new URLSearchParams()) {
   const box = root.querySelector('#bg-root');
   root.querySelector('#bg-subtitle').textContent = T('subtitle');
   let data;
@@ -253,7 +255,25 @@ export async function initConstructionPage(root) {
     <h3>${esc(T('tTotal'))}</h3>${totals}
     <h3>${esc(T('tRecipes'))}</h3><div class="bg-recipes">${recipes}</div>`)}</section>`;
 
-  box.innerHTML = strip + calc + more;
+  // abas: calculadora de vão | planejador de base contra horda (construction-planner.js, baixado só ao abrir a aba)
+  const tabs = `<div class="bg-tabs" role="tablist">
+    <button type="button" class="guide-chip bg-tab" role="tab" data-tab="span" aria-selected="true">${esc(T('tabSpan'))}</button>
+    <button type="button" class="guide-chip bg-tab" role="tab" data-tab="horde" aria-selected="false">${esc(T('tabHorde'))}</button>
+  </div>`;
+  box.innerHTML = tabs + `<div data-panel="span">${strip}${calc}</div><section class="bg-plan" data-panel="horde" hidden></section>` + more;
+  let planner = null;
+  function showTab(tab) {
+    box.querySelectorAll('.bg-tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+    box.querySelectorAll('[data-panel]').forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+    if (tab === 'horde' && !planner) {
+      const el = box.querySelector('[data-panel="horde"]');
+      el.innerHTML = `<p class="bg-small">${esc(t('site.loading'))}</p>`;
+      planner = import('./construction-planner.js').then((m) => m.initPlanner(el, { data, items, chip, chips, matIcon, params }))
+        .catch((e) => { el.innerHTML = `<div class="items-error">${esc(e.message)}</div>`; });
+    }
+    if (tab === 'span' && svgBox.clientWidth) draw();
+  }
+  box.querySelector('.bg-tabs').addEventListener('click', (e) => { const b = e.target.closest('.bg-tab'); if (b) showTab(b.dataset.tab); });
 
   // ------------------------------------------------------------ painel da calculadora
   const svgBox = box.querySelector('#bg-svg');
@@ -401,6 +421,7 @@ export async function initConstructionPage(root) {
     if (a) { e.preventDefault(); if (items.has(a.dataset.itemLink)) openItemModal(a.dataset.itemLink); }
   });
   panel();
+  if (params.get('tab') === 'horda') showTab('horde');   // link da página Horda: #construcao?tab=horda&gs=N
 
   // ------------------------------------------------------------ dica decorada (a mesma caixa do Builder Maker)
   const short = (s, max = 300) => (s.length > max ? `${s.slice(0, max).replace(/\s+\S*$/, '')}…` : s);

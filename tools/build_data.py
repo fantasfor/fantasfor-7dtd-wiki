@@ -1301,3 +1301,10 @@ for _m in mods:
 dump("mods", mods)
 dump("meta", meta)
 print("ícones:", len(_icon_done))
+
+# no fim: compara com o retrato da versão anterior do jogo e escreve o rascunho de notas (tools/update_draft.md)
+try:
+    import subprocess
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "compare_game_update.py")], check=False)
+except OSError as _err:
+    print("aviso: compare_game_update.py não rodou (%s)" % _err)

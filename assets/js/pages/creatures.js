@@ -2,6 +2,7 @@
 // (normal, feroz, radiado, carregado, infernal). Animais: vida, XP e o que dão ao esquartejar.
 import { t, tCount, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, normalize, fmtNum, ingredientChip, openItemModal } from '../data.js';
+import { copyLinkButton } from '../share.js';
 
 const VARIANTS = ['normal', 'feral', 'radiated', 'charged', 'infernal'];
 
@@ -18,6 +19,10 @@ export async function initCreaturesPage(root, params, kind) {
     return;
   }
   if (params.get('q')) search.value = params.get('q');
+  // link próprio (#zumbis?c=id ou #animais?c=id): filtra por ele e destaca o cartão
+  const target = all.find((c) => c.id === params.get('c'));
+  if (target) search.value = pick(target, 'name');
+  const page = kind === 'zombie' ? 'zumbis' : 'animais';
 
   // agrupa as versões pelo zumbi base
   const groups = new Map();
@@ -44,7 +49,7 @@ export async function initCreaturesPage(root, params, kind) {
 
   function zombieCard({ main, vs }) {
     return `
-      <article class="item-card creature-card">
+      <article class="item-card creature-card${target && vs.includes(target) ? ' is-target' : ''}">
         ${head(main, vs)}
         <div class="q-table-wrap"><table class="q-table">
           <thead><tr><th></th><th>${esc(t('creatures.hp'))}</th><th>${esc(t('creatures.xp'))}</th><th>${esc(t('creatures.speed'))}</th></tr></thead>
@@ -52,12 +57,13 @@ export async function initCreaturesPage(root, params, kind) {
             <td>${v.hp ? esc(fmtNum(v.hp, 0)) : '—'}</td><td>${v.xp ? esc(fmtNum(v.xp, 0)) : '—'}</td><td>${v.speed ? esc(fmtNum(v.speed, 2)) : '—'}</td></tr>`).join('')}</tbody>
         </table></div>
         ${harvest(main)}
+        ${copyLinkButton(`#${page}?c=${encodeURIComponent(main.id)}`, 'creature-link')}
       </article>`;
   }
 
   function animalCard({ main }) {
     return `
-      <article class="item-card creature-card">
+      <article class="item-card creature-card${target === main ? ' is-target' : ''}">
         ${head(main, [main], `<span class="item-card-category">${esc(t(main.hostile ? 'creatures.hostile' : 'creatures.passive'))}</span>`)}
         <dl class="creature-facts">
           ${main.hp ? `<div><dt>${esc(t('creatures.hp'))}</dt><dd>${esc(fmtNum(main.hp, 0))}</dd></div>` : ''}
@@ -65,6 +71,7 @@ export async function initCreaturesPage(root, params, kind) {
           ${main.speed ? `<div><dt>${esc(t('creatures.speed'))}</dt><dd>${esc(fmtNum(main.speed, 2))}</dd></div>` : ''}
         </dl>
         ${harvest(main)}
+        ${copyLinkButton(`#${page}?c=${encodeURIComponent(main.id)}`, 'creature-link')}
       </article>`;
   }
 

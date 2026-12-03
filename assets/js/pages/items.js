@@ -1,7 +1,16 @@
 // Itens e Receitas: todos os itens, com a receita de cada um (materiais e estação) no próprio cartão.
 // A página Mods (#mods) usa esta mesma lista, presa na categoria "mod".
-import { t, tCount, pick } from '../i18n.js';
+import { t, tCount, pick, getLang } from '../i18n.js';
 import { loadData, esc, normalize, fmtNum, categoryLabel, iconImg, openItemModal, recipeBlock, tierBadge, ingredientChip } from '../data.js';
+import { setupCompare } from '../compare.js';
+
+// comparação de mods: atributos em que "menor é melhor" (dispersão, coice, desgaste, gasto de vigor, barulho, recarga do drone)
+const MOD_LOW = /^(Spread|IncrementalSpread|Kick|DegradationPerUse|StaminaLoss|NoiseMultiplier|JunkDroneModCooldown)/;
+// atributos sem nome no i18n.js
+const MOD_LABELS = {
+  SpreadMultiplierCrouching: { pt: 'Dispersão agachado', en: 'Spread when crouching' },
+  SpreadMultiplierWalking: { pt: 'Dispersão andando', en: 'Spread when walking' },
+};
 
 export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
   const search = root.querySelector('#items-search');
@@ -53,6 +62,37 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
     return [it.id, normalize(parts.join(' '))];
   }));
 
+  // Mods: modo comparar (efeitos de cada mod por qualidade, de assets/data/mods.json)
+  let cmp = null;
+  if (fixedCat === 'mod') {
+    const modData = new Map((await loadData('mods').catch(() => [])).map((m) => [m.id, m]));
+    const effs = (m) => (m?.eff || []).filter((e) => !e.need);
+    const fmtEff = (op) => (v) => (op === 'perc' ? `${v > 0 ? '+' : ''}${fmtNum(v * 100, 0)}%` : `${op === 'set' ? '= ' : v > 0 ? '+' : ''}${fmtNum(v, 2)}`);
+    cmp = setupCompare({
+      root,
+      container,
+      quality: true,
+      info: (id) => ({ name: pick(byId.get(id), 'name'), icon: byId.get(id)?.icon }),
+      rows: (ids, q) => {
+        const keys = [];
+        ids.forEach((id) => effs(modData.get(id)).forEach((e) => { const k = `${e.s}|${e.op}`; if (!keys.includes(k)) keys.push(k); }));
+        return keys.map((k) => {
+          const [s, op] = k.split('|');
+          const label = t(`stat.${s}`);
+          return {
+            label: label !== `stat.${s}` ? label : (MOD_LABELS[s]?.[getLang()] || MOD_LABELS[s]?.pt || s),
+            vals: ids.map((id) => {
+              const list = effs(modData.get(id)).filter((e) => e.s === s && e.op === op);
+              return list.length ? list.reduce((a, e) => a + (e.v[q - 1] ?? e.v[e.v.length - 1]), 0) : null;
+            }),
+            dir: op === 'set' && s === 'BurstRoundCount' ? 0 : MOD_LOW.test(s) ? -1 : 1,
+            fmt: fmtEff(op),
+          };
+        });
+      },
+    });
+  }
+
   function card(it) {
     const desc = pick(it, 'desc');
     const rs = recipesOf.get(it.id) || [];
@@ -75,6 +115,7 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
           ${scrap[it.id] ? `<span class="item-card-scrap">${esc(t('scrap.short'))} ${ingredientChip(byId, scrap[it.id][0], scrap[it.id][1])}</span>` : ''}
           ${rs.length ? `<a class="item-card-tree" href="#bancada?item=${encodeURIComponent(it.id)}">${esc(t('items.seeTree'))}</a>` : ''}
         </div>
+        ${cmp ? cmp.button(it.id) : ''}
       </article>`;
   }
 

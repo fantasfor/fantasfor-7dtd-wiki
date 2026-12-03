@@ -5,6 +5,7 @@
 import { t, getLang, pick } from '../i18n.js';
 import { loadData, esc, normalize, fmtNum, moreBlock } from '../data.js';
 import { bindInfoTip } from '../info-tip.js';
+import { copyLinkButton } from '../share.js';
 
 const S = {
   pt: {
@@ -77,7 +78,37 @@ export async function initPoisPage(root, params) {
   if (params.get('bio')) bioSel.value = params.get('bio');
 
   // texto de busca de cada POI (nome PT/EN, id, cidades e contêineres)
-  const hay = new Map(pois.map((p) => [p, normalize(`${p.name_pt} ${p.name_en} ${p.id} ${(p.town || []).join(' ')} ${(p.c || []).map((c) => `${c[0]} ${c[1]}`).join(' ')}`)]));
+  const hayOf = (p) => normalize(`${p.name_pt} ${p.name_en} ${p.id} ${(p.town || []).join(' ')} ${(p.c || []).map((c) => `${c[0]} ${c[1]}`).join(' ')}`);
+  const hay = new Map(pois.map((p) => [p, hayOf(p)]));
+  // o resto dos contêineres e o que dá para desmontar ficam em pois-more.json (tools/split_data.py):
+  // baixa só quando a pessoa abre um "Mostrar mais" ou usa a busca
+  let moreP = null;
+  function loadMore() {
+    if (moreP || !pois.some((p) => p.more)) return moreP || Promise.resolve();
+    moreP = loadData('pois-more').catch(() => ({})).then((m) => {
+      pois.forEach((p) => {
+        const x = m[p.id];
+        if (x?.c) p.c = (p.c || []).concat(x.c);
+        if (x?.sv) p.sv = x.sv;
+        delete p.more;
+        hay.set(p, hayOf(p));
+      });
+      container.querySelectorAll('[data-more-slot]').forEach((el) => { el.outerHTML = extraHtml(byId.get(el.dataset.moreSlot)); });
+      if (search.value.trim()) render();
+    });
+    return moreP;
+  }
+  function extraHtml(p) {
+    const cont = (p.c || []).slice(4).map(([pt, en, n]) => `<li><span>${esc(getLang() === 'en' ? en : pt)}</span><b>×${n}</b></li>`);
+    const salv = (p.sv || []).map(([pt, en, n]) => {
+      const nm = getLang() === 'en' ? en : pt;
+      return `<li><a href="#sucatear?q=${encodeURIComponent(nm)}">${esc(nm)}</a><b>×${n}</b></li>`;
+    });
+    return [
+      cont.length ? `<ul class="poi-list">${cont.join('')}</ul>` : '',
+      salv.length ? `<h4>${esc(T('salvage'))}</h4><ul class="poi-list">${salv.join('')}</ul><a class="poi-link" href="#sucatear">${esc(T('salvageAll'))} ›</a>` : '',
+    ].join('');
+  }
   const tierBadge = (n) => `<span class="poi-tier" style="--tone:${TIER_COLOR[n] || '#8a7f6d'}" title="${esc(T('tierTip'))}">${esc(n ? t('map.tierN', { n }) : t('map.tier0'))}</span>`;
 
   function card(p) {
@@ -89,14 +120,7 @@ export async function initPoisPage(root, params) {
       if (p.town) where.push(T('near', { t: p.town.join(', ') }));
     }
     const cont = (p.c || []).map(([pt, en, n]) => `<li><span>${esc(getLang() === 'en' ? en : pt)}</span><b>×${n}</b></li>`);
-    const salv = (p.sv || []).map(([pt, en, n]) => {
-      const nm = getLang() === 'en' ? en : pt;
-      return `<li><a href="#sucatear?q=${encodeURIComponent(nm)}">${esc(nm)}</a><b>×${n}</b></li>`;
-    });
-    const extra = [
-      cont.length > 4 ? `<ul class="poi-list">${cont.slice(4).join('')}</ul>` : '',
-      salv.length ? `<h4>${esc(T('salvage'))}</h4><ul class="poi-list">${salv.join('')}</ul><a class="poi-link" href="#sucatear">${esc(T('salvageAll'))} ›</a>` : '',
-    ].join('');
+    const extra = p.more ? `<div data-more-slot="${esc(p.id)}"><p class="poi-where">${esc(t('site.loading'))}</p></div>` : extraHtml(p);
     return `<article class="item-card poi-card">
       ${p.img ? `<img class="poi-img" src="${esc(p.img)}" alt="" loading="lazy" width="360" height="203" data-tip="poi:${esc(p.id)}" />` : ''}
       <div class="poi-body">
@@ -109,6 +133,7 @@ export async function initPoisPage(root, params) {
         ${p.nav ? `<a class="map-btn map-btn-sm poi-map" href="#mapa?q=${encodeURIComponent(name)}">${esc(T('onMap'))}</a>` : ''}
         ${cont.length ? `<h4>${esc(T('containers', { n: fmtNum(p.cn || 0, 0) }))}</h4><ul class="poi-list">${cont.slice(0, 4).join('')}</ul>` : ''}
         ${moreBlock(extra)}
+        ${copyLinkButton(`#pois?poi=${encodeURIComponent(p.id)}`, 'poi-copy')}
       </div>
     </article>`;
   }
@@ -136,7 +161,9 @@ export async function initPoisPage(root, params) {
     const kind = kindSel.value;
     const bio = bioSel.value;
     const quest = questSel.value;
-    list = pois.filter((p) => (!q || hay.get(p).includes(q))
+    // link próprio (#pois?poi=id): só esse POI, até a pessoa mexer na busca ou nos filtros
+    if (focus) { list = pois.filter((p) => p.id === focus); search.value = list[0] ? pick(list[0], 'name') : search.value; }
+    else list = pois.filter((p) => (!q || hay.get(p).includes(q))
       && (tier === '' || String(p.t) === tier)
       && (!kind || p.k === kind)
       && (!bio || (bio === 'nav' ? p.nav : bio === 'rwg' ? !p.nav : (p.bio || []).includes(bio)))
@@ -148,7 +175,10 @@ export async function initPoisPage(root, params) {
     moreBtn.remove();
     showMore();
   }
-  [search, tierSel, kindSel, bioSel, questSel].forEach((el) => el.addEventListener(el === search ? 'input' : 'change', render));
+  let focus = params.get('poi') || '';
+  [search, tierSel, kindSel, bioSel, questSel].forEach((el) => el.addEventListener(el === search ? 'input' : 'change', () => { focus = ''; render(); }));
+  search.addEventListener('input', loadMore, { once: true });
+  container.addEventListener('toggle', (e) => { if (e.target.open) loadMore(); }, true);
   const byId = new Map(pois.map((p) => [p.id, p]));
   bindInfoTip(container, (k, id) => {
     const p = k === 'poi' && byId.get(id);
@@ -156,4 +186,5 @@ export async function initPoisPage(root, params) {
     return { icon: p.img, name: pick(p, 'name'), sub: `${p.t ? t('map.tierN', { n: p.t }) : t('map.tier0')} · ${t(`map.kind.${p.k}`)}`, desc: T('size', { x: p.size[0], z: p.size[2], y: p.size[1] }) + (p.zmb ? ` · ${T('zombies', { a: p.zmb[0], b: p.zmb[1] })}` : '') };
   });
   render();
+  if (search.value.trim()) loadMore();
 }

@@ -1,5 +1,43 @@
 [
   {
+    "version": "1.0.1",
+    "date": "2026-12-02",
+    "pt": {
+      "added": [
+        "Comerciantes e missões: selo colorido com o bioma de cada comerciante (tirado da posição real dele no mapa de biomas de Navezgane) e filtro por bioma",
+        "Link próprio: cada item, zumbi, animal e POI tem um endereço que abre a página já nele, com o botão \"Copiar link\" (na janela do item e nos cartões)",
+        "Páginas de busca no Google para os itens principais (armas, ferramentas, armaduras, mods, munição, remédios, comidas, veículos...) e para cada zumbi e animal",
+        "Bancada de trabalho virou calculadora de fabricação, no formato da Bancada do Soulmask: busca e quantidade à esquerda e a árvore à direita, cabendo na tela; resumo com tempo total (tempo base do jogo) e as bancadas/estações usadas; materiais brutos com \"Tenho\" e \"Falta\"; etapas intermediárias, e o que você já tem não é fabricado de novo",
+        "Botão \"Compartilhar\" nas builds e tier lists publicadas (janela de detalhe) e no Builder Maker: copia uma mensagem pronta para o Discord com título, autor, estrelas e o link direto; no celular abre o compartilhar do aparelho",
+        "Modo comparar em Armas, Mods e Comidas e remédios: botão \"Comparar\" nos cartões, barra fixa embaixo com os escolhidos (até 4) e tabela lado a lado por qualidade, com o melhor valor em verde e o pior em vermelho",
+        "Guia de construção: nova aba \"Planejador contra horda\": informe o gamestage (ou nível e dia) e o tamanho da base e veja a horda desse estágio, o material sugerido para paredes e pilares, quantos blocos, o custo e as armadilhas (dano, energia e HP do jogo); o que é opinião vem marcado como Dica. A página Horda tem um botão para abrir o planejador no mesmo gamestage"
+      ],
+      "changed": [
+        "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
+        "Livros e Revistas viraram uma página só, \"Livros e revistas\", com filtro Todos / Livros / Revistas, a mesma busca e dica decorada nos ícones; os links antigos de Livros e de Revistas continuam funcionando e já abrem no filtro certo",
+        "Site mais leve, principalmente no celular: cada página baixa só o código dela, a página inicial não baixa mais as listas inteiras de itens e perks, o clique num POI do Mapa baixa só os dados daquele POI e a lista de POIs deixa o detalhe para o \"Mostrar mais\" (a página inicial caiu de 1,9 MB para 0,6 MB)"
+      ],
+      "fixed": []
+    },
+    "en": {
+      "added": [
+        "Traders and quests: colored badge with each trader's biome (taken from its real position on the Navezgane biome map) and a biome filter",
+        "Own link: every item, zombie, animal and POI has an address that opens the page right on it, with a \"Copy link\" button (in the item window and on the cards)",
+        "Google search pages for the main items (weapons, tools, armor, mods, ammo, medicine, food, vehicles...) and for every zombie and animal",
+        "The Workbench became a crafting calculator, laid out like the Soulmask Workbench: search and amount on the left, tree on the right, fitting the screen; summary with total time (base game time) and the stations used; raw materials with \"Have\" and \"Missing\"; intermediate steps, and what you already have is not crafted again",
+        "\"Share\" button on published builds and tier lists (detail window) and in the Builder Maker: copies a ready Discord message with title, author, stars and the direct link; on phones it opens the device share sheet",
+        "Compare mode in Weapons, Mods and Food & medicine: \"Compare\" button on the cards, a fixed bar at the bottom with the picks (up to 4) and a side-by-side table by quality, best value in green and worst in red",
+        "Building guide: new \"Horde base planner\" tab: enter the gamestage (or level and day) and the base size to see that stage's horde, the suggested wall and pillar material, block count, cost and traps (game damage, power and HP); opinions are marked as Tip. The Horde page has a button to open the planner at the same gamestage"
+      ],
+      "changed": [
+        "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
+        "Books and Magazines are now one page, \"Books & Magazines\", with an All / Books / Magazines filter, the same search and styled tooltips on the icons; the old Books and Magazines links still work and open on the right filter",
+        "Lighter site, especially on phones: each page downloads only its own code, the home page no longer downloads the full item and perk lists, clicking a POI on the Map downloads only that POI's data and the POI list leaves details for \"Show more\" (the home page went from 1.9 MB to 0.6 MB)"
+      ],
+      "fixed": []
+    }
+  },
+  {
     "version": "1.0.0",
     "date": "2026-12-02",
     "pt": {

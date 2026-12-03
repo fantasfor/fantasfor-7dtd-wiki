@@ -1,6 +1,7 @@
 // Acesso aos dados do jogo (assets/data/*.json gerados por tools/build_data.py)
 // e componentes compartilhados (valores por qualidade, janela de detalhes do item).
 import { t, pick, locale, getLang } from './i18n.js';
+import { copyLinkButton } from './share.js';
 
 const cache = {};
 
@@ -189,7 +190,7 @@ export function unlockLinks(meta, items, ids) {
     const info = meta?.unlocks?.[u];
     if (!info) return '';
     if (info.item) return ingredientChip(items, info.item, 0);
-    const href = info.page === 'revistas' ? `#revistas?q=${encodeURIComponent(pick(info, 'name'))}` : `#habilidades?q=${encodeURIComponent(pick(info, 'name'))}`;
+    const href = info.page === 'revistas' ? `#livros-revistas?tipo=revistas&q=${encodeURIComponent(pick(info, 'name'))}` : `#habilidades?q=${encodeURIComponent(pick(info, 'name'))}`;
     return `<a class="bench-chip unlock-chip" href="${esc(href)}">${esc(pick(info, 'name'))}</a>`;
   }).filter(Boolean).join('');
 }
@@ -265,6 +266,7 @@ export async function openItemModal(id) {
         <h2 id="itemModalTitle">${esc(pick(it, 'name'))}</h2>
         <span class="item-modal-cat">${esc(categoryLabel(meta, it.cat))}</span>
         <div class="item-modal-facts">${facts}</div>
+        ${copyLinkButton(`#itens?item=${encodeURIComponent(it.id)}`, 'item-modal-copy')}
       </div>
     </header>
     ${pick(it, 'desc') ? `<p class="item-modal-desc">${escLines(pick(it, 'desc'))}</p>` : ''}

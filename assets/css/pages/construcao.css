@@ -128,3 +128,31 @@ td .bg-note { display: inline; white-space: nowrap; }
   .bg-flow-cost::after { content: "↓"; }
   .bg-flow-mat { min-width: 180px; }
 }
+
+/* abas do guia e planejador de base contra horda (construction-planner.js) */
+.bg-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.bg-tab { padding: 6px 12px; color: var(--text); font: inherit; font-size: 0.84rem; cursor: pointer; }
+.bg-plan { margin-bottom: 12px; padding: 12px; border: 1px solid #686e73; background: #191a1a; }
+.bp-grid { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 8px; }
+.bp-form { display: grid; gap: 8px; }
+.bp-form h3, .bp-out h3 { margin: 8px 0 4px; color: #ecd760; font-size: 0.92rem; display: flex; align-items: center; gap: 8px; }
+.bp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.bp-field { display: grid; gap: 3px; color: #b6a993; font-size: 0.76rem; }
+.bp-field input { width: 100%; }
+.bp-check { display: flex; align-items: center; gap: 6px; color: #d9d2c5; font-size: 0.84rem; }
+.bp-out { display: grid; gap: 6px; min-width: 0; }
+.bp-stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.bp-specials { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.8rem; color: #8f877a; }
+.bp-z { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px 2px 2px; border: 1px solid #3a3d40; background: #141515; color: #d9d2c5; text-decoration: none; }
+.bp-z img { width: 28px; height: 28px; object-fit: cover; }
+.bp-z:hover { border-color: #e07a7d; }
+.bp-line { margin: 0; color: #d9d2c5; font-size: 0.86rem; line-height: 1.5; }
+.bp-total { margin: 6px 0 0; color: #F3EFE8; font-size: 0.9rem; }
+.bp-pick { background: rgba(236, 215, 96, 0.06); }
+.bp-pick th { box-shadow: inset 3px 0 0 #ecd760; }
+.bp-ok { color: #39d98a; font-weight: 600; }
+.bp-bad { color: #ff6b6e; }
+@media (max-width: 760px) { .bp-grid { grid-template-columns: 1fr; } }
+.build-guide-page a.bp-z { color: #d9d2c5; }
+.hd-plan-link { display: inline-flex; align-items: center; margin-top: 8px; color: var(--text); text-decoration: none; }
+.bp-field input.items-search-input { box-sizing: border-box; width: 100%; min-width: 0; max-width: 100%; }

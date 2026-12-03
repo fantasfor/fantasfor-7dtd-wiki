@@ -185,6 +185,34 @@ export function cardStats(doc) {
   return `${starsDisplay(r.avg, r.count, { compact: true })}<span class="social-mini" title="${esc(t('social.commentsN', { n }))}">${esc(t('social.commentsShort', { n }))}</span>`;
 }
 
+// Botão "Compartilhar": mensagem pronta para o Discord (título, autor, estrelas e link direto).
+// No celular usa navigator.share; no PC copia e mostra "Copiado!". Um só ouvinte para o site todo.
+export function shareButton(doc, url) {
+  const r = summarize(doc.ratings);
+  const stars = r.count ? `${'★'.repeat(Math.round(r.avg))}${'☆'.repeat(5 - Math.round(r.avg))} ${r.avg.toFixed(1).replace('.', ',')} (${r.count})` : t('rating.none');
+  const by = doc.author ? `${t('social.shareBy', { n: doc.author })} · ` : '';
+  const text = `**${doc.title || doc.name || ''}**\n${by}${stars}\n${url}`;
+  return `<button type="button" class="tier-btn" data-share="${esc(text)}" data-share-url="${esc(url)}">${esc(t('social.share'))}</button>`;
+}
+if (!window.__share7Bound) {
+  window.__share7Bound = true;
+  document.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-share]');
+    if (!btn) return;
+    e.preventDefault();
+    const text = btn.dataset.share;
+    const touch = window.matchMedia?.('(pointer: coarse)').matches;
+    if (touch && navigator.share) {
+      // o link já vai no texto (com url separado, alguns apps repetem o link)
+      try { await navigator.share({ text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
+    }
+    try { await navigator.clipboard.writeText(text); } catch (err) { window.prompt('', text); return; }
+    const old = btn.textContent;
+    btn.textContent = t('social.shareCopied');
+    setTimeout(() => { if (btn.isConnected) btn.textContent = old; }, 1600);
+  });
+}
+
 // janela (modal) padrão: fecha no X, clicando fora e com Esc
 export function bindModal(viewer, onClose) {
   viewer.addEventListener('click', (e) => {

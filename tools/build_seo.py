@@ -68,10 +68,9 @@ PAGES: dict[str, tuple[str, str, str]] = {
                 'Animais de 7 Days to Die: vida, dano, comportamento e o que dão ao esquartejar.'),
     'habilidades': ('Habilidades (Perks)', '7 Days to Die perks: todas as habilidades',
                     'Todos os perks de 7 Days to Die por atributo, com o efeito de cada nível e o nível necessário.'),
-    'revistas': ('Revistas', '7 Days to Die revistas: o que cada uma dá',
-                 'Revistas de 7 Days to Die: o que cada leitura libera e quantas são precisas para cada receita.'),
-    'livros': ('Livros', '7 Days to Die livros: coleções e bônus',
-               'Coleções de livros de 7 Days to Die: o bônus de cada volume e o bônus ao completar a coleção.'),
+    'livros-revistas': ('Livros e revistas', '7 Days to Die livros e revistas',
+                        'Livros e revistas de 7 Days to Die: o bônus de cada volume e da coleção, e o que cada revista '
+                        'libera e quantas ler.'),
     'mods': ('Mods', '7 Days to Die mods: efeitos e armas',
              'Todos os mods de 7 Days to Die: efeito por qualidade e em quais armas, ferramentas e armaduras '
              'cada um encaixa.'),
@@ -140,10 +139,9 @@ OG_EN: dict[str, tuple[str, str]] = {
                 'Every 7 Days to Die animal: health, damage, behavior and harvest.'),
     'habilidades': ('7 Days to Die Perks — Every Skill & Level',
                     'Every 7 Days to Die perk by attribute, with each level effect and required level.'),
-    'revistas': ('7 Days to Die Magazines — What Each One Unlocks',
-                 'What every 7 Days to Die magazine unlocks and how many you need for each recipe.'),
-    'livros': ('7 Days to Die Books — Collections & Bonuses',
-               'Every 7 Days to Die book collection, volume bonus and completion bonus.'),
+    'livros-revistas': ('7 Days to Die Books & Magazines — Bonuses & Unlocks',
+                        'Every 7 Days to Die book collection with volume and completion bonuses, and what each '
+                        'magazine unlocks and how many you need.'),
     'mods': ('7 Days to Die Mods — Effects & Compatible Weapons',
              'Every 7 Days to Die mod: effect by quality and which weapons, tools and armor it fits.'),
     'construcao': ('7 Days to Die Building Guide — Structural Integrity & Block HP',
@@ -269,6 +267,26 @@ def replace_between(text: str, start: str, end: str, body: str) -> str:
     return pat.sub(lambda m: f'{m.group(1)}\n{body}{m.group(3)}', text, count=1)
 
 
+# endereços antigos de páginas que foram juntadas: arquivo pequeno que leva à página nova (já no filtro certo),
+# com canonical apontando para ela e noindex (o Google passa a mostrar só a página nova)
+REDIRECTS: dict[str, tuple[str, str]] = {
+    'livros': ('livros-revistas', 'tipo=livros'),
+    'revistas': ('livros-revistas', 'tipo=revistas'),
+}
+
+
+def redirect_html(old: str, new: str, query: str) -> str:
+    url = page_url(new)
+    target = f'./#{new}?{query}'
+    return ('<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'
+            f'<title>{html.escape(full_title(new))}</title>\n'
+            f'<link rel="canonical" href="{html.escape(url)}">\n'
+            '<meta name="robots" content="noindex, follow">\n'
+            f'<meta http-equiv="refresh" content="0; url={html.escape(target)}">\n'
+            f'<script>location.replace({json.dumps(target)});</script>\n'
+            f'</head>\n<body><p><a href="{html.escape(target)}">{html.escape(PAGES[new][0])}</a></p></body>\n</html>\n')
+
+
 def render(template: str, page: str) -> str:
     out = replace_between(template, 'SEO:START', 'SEO:END', head_block(page))
     return replace_between(out, 'PRERENDER:START', 'PRERENDER:END', prerender_block(page))
@@ -294,10 +312,19 @@ def main() -> None:
     for page in PAGES:
         if page != 'home':
             (ROOT / f'{page}.html').write_text(render(template, page), encoding='utf-8', newline='\n')
+    for old, (new, query) in REDIRECTS.items():
+        (ROOT / f'{old}.html').write_text(redirect_html(old, new, query), encoding='utf-8', newline='\n')
 
     urls = '\n'.join(
         f'  <url><loc>{page_url(p)}</loc><lastmod>{lastmod(p)}</lastmod><priority>{PRIORITY.get(p, "0.6")}</priority></url>'
         for p in PAGES)
+    # páginas de entrada de itens e zumbis (tools/build_item_pages.py)
+    extra_pages = sorted(p for d in ('item', 'zumbi') for p in (ROOT / d).glob('*.html'))
+    if extra_pages:
+        urls += '\n' + '\n'.join(
+            f'  <url><loc>{SITE_URL}{p.parent.name}/{p.name}</loc>'
+            f'<lastmod>{_dt.date.fromtimestamp(p.stat().st_mtime).isoformat()}</lastmod><priority>0.5</priority></url>'
+            for p in extra_pages)
     (ROOT / 'sitemap.xml').write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

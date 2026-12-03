@@ -2,68 +2,70 @@ import { initUI } from './ui.js';
 import { t, tCount, pick, getLang, setLang, applyI18n, locale } from './i18n.js';
 import { loadData, esc, normalize, moreBlock } from './data.js';
 import { trackPageView } from './analytics.js';
-import { initItemsPage } from './pages/items.js';
-import { initWorkbenchPage } from './pages/workbench.js';
-import { initWeaponsPage } from './pages/weapons.js';
-import { initArmorsPage } from './pages/armors.js';
-import { initFoodsPage } from './pages/foods.js';
-import { initCreaturesPage } from './pages/creatures.js';
-import { initPerksPage } from './pages/perks.js';
-import { initMagazinesPage } from './pages/magazines.js';
-import { initBooksPage } from './pages/books.js';
-import { initMapPage } from './pages/map.js';
-import { initGunsmithPage } from './pages/gunsmith.js';
-import { initSupportPage } from './pages/support.js';
-import { initBuilderPage } from './pages/builder.js';
-import { initReportPage } from './pages/report.js';
-import { initConstructionPage } from './pages/construction.js';
-import { initCookingPage } from './pages/cooking.js';
-import { initTradersPage } from './pages/traders.js';
-import { initResourcesPage } from './pages/resources.js';
-import { initSalvagePage } from './pages/salvage.js';
-import { initPoisPage } from './pages/pois.js';
-import { initCommandsPage } from './pages/commands.js';
-import { initHordePage } from './pages/horde.js';
 import { initFavorites, initHomeFavGrid } from './favorites.js';
 // conta (login Google), Comunidade, Tier List e Servidores (coleções 7dtd_* no Firebase)
 import { initCloud, mountAccountWidget } from './cloud.js';
-import { initTierListPage } from './pages/tierlist.js';
-import { initCommunityPage } from './pages/community.js';
-import { initServersPage } from './pages/servers.js';
-import { initHomeCommunity } from './pages/home-community.js';
+import { setupSidebarSearch } from './search.js';
 
 const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 
 // página -> função de inicialização (recebe o elemento raiz e os parâmetros da URL)
+// módulos das páginas: cada um só é baixado quando a página abre (antes vinham todos juntos com o main.js)
+const pageModule = (path, name) => (...args) => import(path).then((m) => m[name](...args));
+const page_initItemsPage = pageModule('./pages/items.js', 'initItemsPage');
+const page_initWorkbenchPage = pageModule('./pages/workbench.js', 'initWorkbenchPage');
+const page_initWeaponsPage = pageModule('./pages/weapons.js', 'initWeaponsPage');
+const page_initArmorsPage = pageModule('./pages/armors.js', 'initArmorsPage');
+const page_initFoodsPage = pageModule('./pages/foods.js', 'initFoodsPage');
+const page_initCreaturesPage = pageModule('./pages/creatures.js', 'initCreaturesPage');
+const page_initPerksPage = pageModule('./pages/perks.js', 'initPerksPage');
+const page_initBooksMagazinesPage = pageModule('./pages/books-magazines.js', 'initBooksMagazinesPage');
+const page_initMapPage = pageModule('./pages/map.js', 'initMapPage');
+const page_initGunsmithPage = pageModule('./pages/gunsmith.js', 'initGunsmithPage');
+const page_initSupportPage = pageModule('./pages/support.js', 'initSupportPage');
+const page_initBuilderPage = pageModule('./pages/builder.js', 'initBuilderPage');
+const page_initReportPage = pageModule('./pages/report.js', 'initReportPage');
+const page_initConstructionPage = pageModule('./pages/construction.js', 'initConstructionPage');
+const page_initCookingPage = pageModule('./pages/cooking.js', 'initCookingPage');
+const page_initTradersPage = pageModule('./pages/traders.js', 'initTradersPage');
+const page_initResourcesPage = pageModule('./pages/resources.js', 'initResourcesPage');
+const page_initSalvagePage = pageModule('./pages/salvage.js', 'initSalvagePage');
+const page_initPoisPage = pageModule('./pages/pois.js', 'initPoisPage');
+const page_initCommandsPage = pageModule('./pages/commands.js', 'initCommandsPage');
+const page_initHordePage = pageModule('./pages/horde.js', 'initHordePage');
+const page_initTierListPage = pageModule('./pages/tierlist.js', 'initTierListPage');
+const page_initCommunityPage = pageModule('./pages/community.js', 'initCommunityPage');
+const page_initServersPage = pageModule('./pages/servers.js', 'initServersPage');
+const page_initHomeCommunity = pageModule('./pages/home-community.js', 'initHomeCommunity');
+
 const PAGE_INIT = {
-  itens: initItemsPage,
-  mods: (root, params) => initItemsPage(root, params, { fixedCat: 'mod' }),
-  bancada: initWorkbenchPage,
-  armas: initWeaponsPage,
-  armaduras: initArmorsPage,
-  alimentos: initFoodsPage,
-  zumbis: (root, params) => initCreaturesPage(root, params, 'zombie'),
-  animais: (root, params) => initCreaturesPage(root, params, 'animal'),
-  habilidades: initPerksPage,
-  revistas: initMagazinesPage,
-  livros: initBooksPage,
-  mapa: initMapPage,
-  'bancada-armas': initGunsmithPage,
-  apoie: initSupportPage,
-  'builder-maker': initBuilderPage,
-  reportar: initReportPage,
-  construcao: initConstructionPage,
-  cozinha: initCookingPage,
-  comerciantes: initTradersPage,
-  recursos: initResourcesPage,
-  sucatear: initSalvagePage,
-  pois: initPoisPage,
-  comandos: initCommandsPage,
-  horda: initHordePage,
-  'tier-list': initTierListPage,
-  comunidade: initCommunityPage,
-  servidores: initServersPage,
-  home: (root) => { initHomeFavGrid(); initHomeCommunity(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists
+  itens: page_initItemsPage,
+  mods: (root, params) => page_initItemsPage(root, params, { fixedCat: 'mod' }),
+  bancada: page_initWorkbenchPage,
+  armas: page_initWeaponsPage,
+  armaduras: page_initArmorsPage,
+  alimentos: page_initFoodsPage,
+  zumbis: (root, params) => page_initCreaturesPage(root, params, 'zombie'),
+  animais: (root, params) => page_initCreaturesPage(root, params, 'animal'),
+  habilidades: page_initPerksPage,
+  'livros-revistas': page_initBooksMagazinesPage,
+  mapa: page_initMapPage,
+  'bancada-armas': page_initGunsmithPage,
+  apoie: page_initSupportPage,
+  'builder-maker': page_initBuilderPage,
+  reportar: page_initReportPage,
+  construcao: page_initConstructionPage,
+  cozinha: page_initCookingPage,
+  comerciantes: page_initTradersPage,
+  recursos: page_initResourcesPage,
+  sucatear: page_initSalvagePage,
+  pois: page_initPoisPage,
+  comandos: page_initCommandsPage,
+  horda: page_initHordePage,
+  'tier-list': page_initTierListPage,
+  comunidade: page_initCommunityPage,
+  servidores: page_initServersPage,
+  home: (root) => { initHomeFavGrid(); page_initHomeCommunity(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists
 };
 
 async function fetchHTML(path) {
@@ -94,70 +96,7 @@ adoptLandingPage();
 const SEO_TITLE = { page: currentPageName(), title: document.title };
 
 // ------------------------------------------------------------------ busca global
-const SEARCH_SOURCES = [
-  { file: 'items', kind: 'search.kind.item', page: 'itens', param: 'item' },
-  { file: 'creatures', kind: 'search.kind.zombie', page: 'zumbis', param: 'q', filter: (x) => x.kind === 'zombie' && x.variant === 'normal' },
-  { file: 'creatures', kind: 'search.kind.animal', page: 'animais', param: 'q', filter: (x) => x.kind === 'animal' },
-  { file: 'perks', kind: 'search.kind.perk', page: 'habilidades', param: 'q', flatten: (atts) => atts.flatMap((a) => a.skills.flatMap((s) => s.perks)) },
-  // um resultado por nome de POI (o mesmo prédio aparece várias vezes no mapa)
-  { file: 'map-pois', kind: 'search.kind.place', page: 'mapa', param: 'q', flatten: (d) => [...new Map((d.pois || []).map((p) => [p.name_en, p])).values()] }
-];
-let searchCatalog = null;
-
-async function buildSearchCatalog() {
-  const lists = await Promise.all(SEARCH_SOURCES.map((s) => loadData(s.file).catch(() => [])));
-  searchCatalog = lists.flatMap((raw, i) => {
-    const src = SEARCH_SOURCES[i];
-    let list = src.flatten ? src.flatten(raw) : raw;
-    if (src.filter) list = list.filter(src.filter);
-    return list.map((x) => ({ src, item: x, hay: normalize(`${x.name_pt || ''} ${x.name_en || ''}`) }));
-  });
-}
-
-function setupSidebarSearch() {
-  const input = document.querySelector('.sidebar-search');
-  const wrapper = document.querySelector('.sidebar-search-wrapper');
-  if (!input || !wrapper || wrapper.dataset.searchReady === 'true') return;
-  wrapper.dataset.searchReady = 'true';
-  const results = document.createElement('div');
-  results.className = 'sidebar-search-results';
-  results.hidden = true;
-  wrapper.appendChild(results);
-
-  const clear = () => { results.innerHTML = ''; results.hidden = true; };
-  async function render() {
-    const q = normalize(input.value.trim());
-    if (q.length < 2) { clear(); return; }
-    if (!searchCatalog) await buildSearchCatalog();
-    const starts = []; const contains = [];
-    for (const e of searchCatalog) {
-      const i = e.hay.indexOf(q);
-      if (i === 0) starts.push(e); else if (i > 0) contains.push(e);
-      if (starts.length >= 10) break;
-    }
-    const matches = starts.concat(contains).slice(0, 10);
-    results.innerHTML = matches.length
-      ? matches.map((m) => {
-        const value = m.src.param === 'q' ? pick(m.item, 'name') : m.item.id;
-        return `<button type="button" class="sidebar-search-result" data-page="${esc(m.src.page)}" data-param="${esc(m.src.param)}" data-value="${esc(value)}">
-          ${m.item.icon ? `<img src="${esc(m.item.icon)}" alt="" loading="lazy" />` : ''}
-          <strong>${esc(pick(m.item, 'name'))}</strong><span>${esc(t(m.src.kind))}</span></button>`;
-      }).join('')
-      : `<div class="sidebar-search-empty">${esc(t('site.noResults'))}</div>`;
-    results.hidden = false;
-  }
-  input.addEventListener('input', render);
-  input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; clear(); } });
-  results.addEventListener('click', (e) => {
-    const r = e.target.closest('.sidebar-search-result');
-    if (!r) return;
-    input.value = '';
-    clear();
-    const target = `#${r.dataset.page}?${r.dataset.param}=${encodeURIComponent(r.dataset.value)}`;
-    if (location.hash === target) loadPageFromHash(); else location.hash = target;
-  });
-  document.addEventListener('click', (e) => { if (!wrapper.contains(e.target)) clear(); });
-}
+// assets/js/search.js (índice assets/data/search-index.json, gerado por tools/build_search.py)
 
 // ------------------------------------------------------------------ menu em ordem alfabética (no idioma atual)
 function sortSidebar() {
@@ -232,8 +171,19 @@ async function swapContent(html) {
 }
 
 let loadToken = 0;
+// páginas que foram juntadas: o endereço antigo abre a página nova já no filtro certo
+const ROUTE_ALIASES = { livros: ['livros-revistas', 'tipo', 'livros'], revistas: ['livros-revistas', 'tipo', 'revistas'] };
+function applyRouteAlias() {
+  const a = ROUTE_ALIASES[currentPageName()];
+  if (!a) return;
+  const p = hashParams();
+  p.set(a[1], a[2]);
+  history.replaceState(null, '', `#${a[0]}?${p}`);
+}
+
 async function loadPageFromHash(opts = {}) {
   const token = ++loadToken;
+  applyRouteAlias();
   let page = currentPageName();
   document.querySelectorAll('a.nav-link').forEach((n) => n.classList.toggle('active', n.dataset.page === page));
   let view;
@@ -357,6 +307,9 @@ async function renderHomeStats(root) {
   const el = root.querySelector('#home-stats');
   if (!el) return;
   try {
+    // stats.json (tools/build_stats.py) tem só as contagens; sem ele, conta pelos arquivos completos
+    const s = await loadData('stats').catch(() => null);
+    if (s) { el.textContent = t('home.stats', s); return; }
     const [items, recipes, creatures, perks] = await Promise.all([loadData('items'), loadData('recipes'), loadData('creatures'), loadData('perks')]);
     el.textContent = t('home.stats', {
       items: items.length,

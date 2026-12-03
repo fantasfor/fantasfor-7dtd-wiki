@@ -39,6 +39,9 @@ addStrings({
     'social.sendReply': 'Enviar resposta',
     'social.copyLink': 'Copiar link',
     'social.copied': 'Copiado',
+    'social.share': 'Compartilhar',
+    'social.shareCopied': 'Copiado!',
+    'social.shareBy': 'por {n}',
     'social.publishedOn': 'Publicado em {d}',
     'social.updatedOn': 'atualizado em {d}',
 
@@ -284,6 +287,9 @@ addStrings({
     'social.sendReply': 'Send reply',
     'social.copyLink': 'Copy link',
     'social.copied': 'Copied',
+    'social.share': 'Share',
+    'social.shareCopied': 'Copied!',
+    'social.shareBy': 'by {n}',
     'social.publishedOn': 'Published on {d}',
     'social.updatedOn': 'updated on {d}',
 

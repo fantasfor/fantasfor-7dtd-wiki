@@ -13,7 +13,10 @@ const favable = (page) => !!page && page !== 'home' && !page.includes(':');
 export function getFavs() {
   try {
     const v = JSON.parse(localStorage.getItem(FAV_KEY) || '[]');
-    return Array.isArray(v) ? v.filter((x) => typeof x === 'string' && x.length <= 200).slice(0, MAX) : [];
+    if (!Array.isArray(v)) return [];
+    // Livros e Revistas viraram uma página só (livros-revistas)
+    const list = v.filter((x) => typeof x === 'string' && x.length <= 200).map((x) => (x === 'livros' || x === 'revistas' ? 'livros-revistas' : x));
+    return [...new Set(list)].slice(0, MAX);
   } catch (e) { return []; }
 }
 

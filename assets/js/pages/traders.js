@@ -31,6 +31,11 @@ const TX = {
     none: 'Nenhum item encontrado.',
     location: 'Onde fica',
     near: 'perto de {town} (~{d} m)',
+    biome: 'Bioma',
+    allBiomes: 'Todos os biomas',
+    bioUnknown: 'Bioma: não deu para saber',
+    bioAlso: 'parte do terreno em {b}',
+    place: 'Local {n}',
     seeMap: 'Ver no mapa',
     nItems: '{a} itens',
     nItemsRange: '{a} a {b} itens',
@@ -104,6 +109,11 @@ const TX = {
     none: 'No item found.',
     location: 'Location',
     near: 'near {town} (~{d} m)',
+    biome: 'Biome',
+    allBiomes: 'All biomes',
+    bioUnknown: 'Biome: could not be determined',
+    bioAlso: 'part of the ground in {b}',
+    place: 'Place {n}',
     seeMap: 'Show on map',
     nItems: '{a} items',
     nItemsRange: '{a} to {b} items',
@@ -245,6 +255,16 @@ export async function initTradersPage(root, params) {
   $('#trdWho').setAttribute('aria-label', tx('allTraders'));
   $('#trdList').innerHTML = `<option value="">${esc(tx('allLists'))}</option><option value="0">${esc(tx('special'))}</option><option value="1">${esc(tx('general'))}</option>`;
   $('#trdList').setAttribute('aria-label', tx('allLists'));
+  const BIOMES = data.biomes || {};
+  const placesOf = (tr) => tr.places || (tr.map ? [tr.map] : []);
+  const usedBio = Object.keys(BIOMES).filter((k) => data.traders.some((tr) => placesOf(tr).some((p) => p.bio === k)));
+  const bioName = (k) => (getLang() === 'en' ? BIOMES[k]?.en : BIOMES[k]?.pt) || k;
+  $('#trdBio').innerHTML = `<option value="">${esc(tx('allBiomes'))}</option>${usedBio.map((k) => `<option value="${k}">${esc(bioName(k))}</option>`).join('')}`;
+  $('#trdBio').setAttribute('aria-label', tx('biome'));
+  const bioBadge = (p) => (p.bio
+    ? `<span class="trd-bio trd-bio-${p.bio}">${esc(bioName(p.bio))}</span>${p.bioAlso ? ` <span class="trd-bio-also">(${esc(tx('bioAlso', { b: p.bioAlso.map(bioName).join(', ') }))})</span>` : ''}`
+    : `<span class="trd-bio trd-bio-none">${esc(tx('bioUnknown'))}</span>`);
+  if (params.get('b')) $('#trdBio').value = params.get('b');
   if (params.get('q')) $('#trdSearch').value = params.get('q');
   if (params.get('t')) $('#trdWho').value = params.get('t');
 
@@ -278,11 +298,16 @@ export async function initTradersPage(root, params) {
     const q = normalize($('#trdSearch').value.trim());
     const who = $('#trdWho').value;
     const only = $('#trdList').value;
+    const bio = $('#trdBio').value;
     const ids = new Set();
-    const cards = data.traders.filter((tr) => !who || who === tr.id).map((tr) => {
+    const cards = data.traders.filter((tr) => (!who || who === tr.id) && (!bio || placesOf(tr).some((p) => p.bio === bio))).map((tr) => {
       const s = stockHtml(tr.stock, q, only, ids);
       if (q && !s.total) return '';
       const m = tr.map;
+      const pls = placesOf(tr);
+      const where = pls.length
+        ? pls.map((p, i) => `<span class="trd-place">${pls.length > 1 ? `<strong>${esc(tx('place', { n: i + 1 }))}:</strong> ` : `<strong>${esc(tx('location'))}:</strong> `}${bioBadge(p)} ${esc(coord(p.x, p.z))}${p.town ? ` · ${esc(tx('near', { town: p.town, d: p.townDist }))}` : ''}</span>`).join('')
+        : `<span class="trd-place"><span class="trd-bio trd-bio-none">${esc(tx('bioUnknown'))}</span></span>`;
       return `<article class="trd-card">
         <header class="trd-card-head">
           <img src="assets/img/ui/map_trader.webp" alt="" width="40" height="40" />
@@ -290,7 +315,7 @@ export async function initTradersPage(root, params) {
           ${m ? `<a class="build-action-btn trd-map-btn" href="#mapa?q=${encodeURIComponent(m.name)}">${esc(tx('seeMap'))}</a>` : ''}
         </header>
         <div class="trd-facts">
-          ${m ? `<span><strong>${esc(tx('location'))}:</strong> ${esc(coord(m.x, m.z))}${m.town ? ` · ${esc(tx('near', { town: m.town, d: m.townDist }))}` : ''}</span>` : ''}
+          ${where}
           ${tr.open ? `<span><strong>${esc(tx('hours'))}:</strong> ${esc(tr.open)} – ${esc(tr.close)}</span>` : ''}
           ${tr.reset ? `<span><strong>${esc(tx('reset'))}:</strong> ${esc(tx('resetTxt', { n: tr.reset }).split('.')[0])}</span>` : ''}
           ${tr.stance ? `<span>${esc(tx(`stance.${tr.stance}`))}</span>` : ''}
@@ -299,7 +324,7 @@ export async function initTradersPage(root, params) {
       </article>`;
     }).join('');
     let vend = '';
-    if (!who || who === 'vending') {
+    if ((!who || who === 'vending') && !bio) {
       const v0 = data.vending[0] || {};
       const parts = data.vending.map((v) => {
         const s = stockHtml(v.stock, q, '', ids);
@@ -318,6 +343,7 @@ export async function initTradersPage(root, params) {
   $('#trdSearch').addEventListener('input', renderTraders);
   $('#trdWho').addEventListener('change', renderTraders);
   $('#trdList').addEventListener('change', renderTraders);
+  $('#trdBio').addEventListener('change', renderTraders);
 
   // ------------------------------------------------------------ missões: regras de tier
   $('#trdQuestRules').innerHTML = `

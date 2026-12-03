@@ -20,6 +20,7 @@
 @import url("./pages/database.css?v=soft9");
 @import url("./pages/guides.css?v=soft9");
 @import url("./components/game-buttons.css?v=soft9");
+@import url("./components/compare.css?v=soft9");
 @import url("./pages/map.css?v=soft9");
 @import url("./pages/builder.css?v=soft9");
 @import url("./pages/sevendays.css?v=soft9");
@@ -31,3 +32,4 @@
 @import url("./pages/commands.css?v=soft9");
 @import url("./pages/horde.css?v=soft9");
 @import url("./pages/community.css?v=soft9");
+@import url("./pages/workbench.css?v=soft9");

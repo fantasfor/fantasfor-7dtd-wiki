@@ -1,0 +1,56 @@
+/* Modo comparar (Armas, Mods, Comidas): assets/js/compare.js */
+.cmp-add-btn {
+  margin: 0 14px 12px; padding: 5px 12px; border: 1px solid #3a3d40; border-radius: 6px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.cmp-add-btn:hover, .cmp-add-btn:focus-visible { border-color: var(--accent); color: var(--text); }
+.cmp-add-btn.is-active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
+
+.cmp-bar {
+  position: fixed; bottom: 10px; z-index: 900; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 8px 12px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 10px;
+  background: rgba(13, 13, 13, 0.96); box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+}
+.cmp-bar[hidden] { display: none; }
+.cmp-bar-items { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.cmp-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 220px; padding: 3px 8px 3px 3px; border: 1px solid #3a3d40;
+  border-radius: 8px; background: #151515; color: var(--text); font: inherit; font-size: 0.78rem; cursor: pointer;
+}
+.cmp-chip img { width: 30px; height: 30px; object-fit: contain; }
+.cmp-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cmp-chip b { color: var(--muted); }
+.cmp-chip:hover b, .cmp-chip:focus-visible b { color: var(--accent); }
+.cmp-bar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cmp-bar-msg { color: var(--muted); font-size: 0.76rem; }
+.cmp-go[disabled] { opacity: 0.45; cursor: not-allowed; }
+
+.cmp-modal {
+  position: fixed; inset: 0; z-index: 1000; display: flex; align-items: flex-start; justify-content: center;
+  padding: 4vh 16px; overflow-y: auto; background: rgba(0, 0, 0, 0.72);
+}
+.cmp-modal[hidden] { display: none; }
+body.cmp-open { overflow: hidden; }
+.cmp-panel {
+  width: min(1000px, 100%); padding: 18px; border: 1px solid #3a3d40; border-radius: 12px; background: var(--panel, #0d0d0d);
+}
+.cmp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.cmp-head h2 { margin: 0; font-size: 1.1rem; }
+.cmp-q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; color: var(--muted); font-size: 0.82rem; }
+.cmp-table { min-width: 0; }
+.cmp-table th, .cmp-table td { font-variant-numeric: tabular-nums; text-align: center; vertical-align: middle; }
+.cmp-table tbody th { text-align: left; color: var(--muted); font-weight: 500; }
+.cmp-table thead th img { display: block; width: 40px; height: 40px; margin: 0 auto 4px; object-fit: contain; }
+.cmp-table thead th span { font-size: 0.78rem; }
+.cmp-table td.cmp-best { color: #39d98a; font-weight: 700; }
+.cmp-table td.cmp-worst { color: #e63946; font-weight: 700; }
+.cmp-legend { margin: 10px 0 0; color: var(--muted); font-size: 0.78rem; }
+
+@media (max-width: 700px) {
+  .cmp-bar { bottom: 6px; padding: 8px; }
+  .cmp-chip span { display: none; }
+  .cmp-chip { padding-right: 6px; }
+  .cmp-panel { padding: 12px; }
+  .cmp-table th, .cmp-table td { padding: 6px 4px; font-size: 0.74rem; }
+  .cmp-table thead th span { display: none; }
+}

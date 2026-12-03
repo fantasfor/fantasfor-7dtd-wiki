@@ -123,8 +123,21 @@ export async function initMapPage(root, params) {
   const baseSize = (p) => Math.round((p.k === 'trader' ? 32 : 18 + p.t * 2) * (p.k === 'trader' ? Math.max(0.7, zoomFactor()) : zoomFactor()));
 
   // detalhes (zumbis, containers, chances de loot, foto) carregam só quando a pessoa abre um local
+  // map-poi/p0..p15.json + loot.json (tools/split_data.py): o clique num POI baixa só o pedaço dele;
+  // a busca de item junta todos. Sem os pedaços, usa o map-poi-details.json inteiro.
+  const POI_CHUNKS = 16;
+  const poiChunk = (id) => [...id].reduce((s, ch) => s + ch.charCodeAt(0), 0) % POI_CHUNKS;
+  const chunkP = {};
+  const loadChunk = (i) => (chunkP[i] ??= loadData(`map-poi/p${i}`));
   let detailsP = null;
-  const loadDetails = () => (detailsP ??= Promise.all([loadData('map-poi-details'), loadIndex('items')]));
+  const loadAllDetails = () => Promise.all([loadData('map-poi/loot'), ...Array.from({ length: POI_CHUNKS }, (_, i) => loadChunk(i))])
+    .then(([l, ...parts]) => ({ stage: l.stage, loot: l.loot, prefabs: Object.assign({}, ...parts.map((x) => x.prefabs)) }))
+    .catch(() => loadData('map-poi-details'));
+  const loadDetails = () => (detailsP ??= Promise.all([loadAllDetails(), loadIndex('items')]));
+  const loadOneDetail = (id) => (detailsP || Promise.all([
+    Promise.all([loadData('map-poi/loot'), loadChunk(poiChunk(id))]).then(([l, c]) => ({ stage: l.stage, loot: l.loot, prefabs: c.prefabs }))
+      .catch(() => loadData('map-poi-details')),
+    loadIndex('items')]));
   const headHtml = (p, d) => `
     ${d?.img ? `<img class="poi-photo" src="${esc(d.img)}" alt="" loading="lazy" />` : ''}
     <strong class="map-popup-title">${esc(pick(p, 'name'))}</strong>
@@ -152,7 +165,7 @@ export async function initMapPage(root, params) {
     return zombies + loot;
   }
   async function fillPopup(popup, p) {
-    const [all, items] = await loadDetails();
+    const [all, items] = await loadOneDetail(p.id);
     const d = all.prefabs[p.id];
     popup.setContent(`<div class="poi-pop">${headHtml(p, d)}${detailsHtml(p, d, all, items)}</div>`);
   }

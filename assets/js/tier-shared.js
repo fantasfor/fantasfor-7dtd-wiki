@@ -4,7 +4,7 @@
 import { t, pick } from './i18n.js';
 import { loadData, loadIndex, esc, escLines } from './data.js';
 import { summarize, starsDisplay } from './ratings.js';
-import { reviewsHtml, cardStats, dateLine } from './social.js';
+import { reviewsHtml, cardStats, dateLine, shareButton } from './social.js';
 
 export const RANKS = [
   { name: 'A', color: '#e5c85c' },
@@ -120,6 +120,7 @@ export function tierViewerHtml(tc, doc, { own = false, titleId = 'tier-viewer-ti
       <div class="tier-viewer-actions">
         <button type="button" class="tier-btn" data-act="copy">${esc(t('tier.copyToMine'))}</button>
         <button type="button" class="tier-btn" data-act="link">${esc(t('social.copyLink'))}</button>
+        ${shareButton(doc, tierLink(doc))}
         ${own ? `<button type="button" class="tier-btn danger" data-act="delete">${esc(t('tier.delete'))}</button>` : ''}
       </div>
       ${reviewsHtml(doc, { title: t('tier.rateTitle'), ownText: t('tier.ownList'), placeholder: t('tier.commentPlaceholder') })}`;

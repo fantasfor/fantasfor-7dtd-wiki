@@ -220,6 +220,52 @@ def nearest_town(x, z):
     return best
 
 
+# bioma de cada lugar onde o comerciante foi colocado (Data/Worlds/Navezgane/prefabs.xml + biomes.png),
+# contando os pixels do bioma em toda a área do prédio. Cores de biomes.png iguais às de tools/build_map.py.
+WORLD = os.path.join(GAME, "Data", "Worlds", "Navezgane")
+WORLD_SIZE, HALF = 6144, 3072
+BIOME_COLORS = {(0, 64, 0): "pine_forest", (186, 0, 255): "burnt_forest", (255, 228, 119): "desert",
+                (255, 255, 255): "snow", (255, 168, 0): "wasteland"}
+BIOME_NAMES = {k: (tr("biome_" + k) or {"pt": k, "en": k}) for k in BIOME_COLORS.values()}
+PLACES = {}
+try:
+    from PIL import Image
+    _bio = Image.open(os.path.join(WORLD, "biomes.png")).convert("RGB")
+    _bw, _bh = _bio.size
+    for d in ET.parse(os.path.join(WORLD, "prefabs.xml")).getroot().findall("decoration"):
+        name = (d.get("name") or "").lower()
+        if not name.startswith("trader_"):
+            continue
+        pf = os.path.join(GAME, "Data", "Prefabs", "POIs", name + ".xml")
+        size = [60, 0, 60]
+        if os.path.exists(pf):
+            for pr in ET.parse(pf).getroot().iter("property"):
+                if pr.get("name") == "PrefabSize":
+                    size = [int(float(v)) for v in pr.get("value").split(",")]
+        x, _, z = [float(v) for v in d.get("position").split(",")]
+        rot = int(d.get("rotation") or 0)
+        sx, sz = (size[0], size[2]) if rot % 2 == 0 else (size[2], size[0])
+        cnt = {}
+        for wx in range(int(x), int(x + sx), 2):
+            for wz in range(int(z), int(z + sz), 2):
+                px = min(_bw - 1, max(0, int((wx + HALF) * _bw / WORLD_SIZE)))
+                py = min(_bh - 1, max(0, int((HALF - wz) * _bh / WORLD_SIZE)))
+                b = BIOME_COLORS.get(_bio.getpixel((px, py)))
+                if b:
+                    cnt[b] = cnt.get(b, 0) + 1
+        place = {"x": round(x + sx / 2), "z": round(z + sz / 2)}
+        if cnt:
+            total = sum(cnt.values())
+            order = sorted(cnt, key=lambda k: -cnt[k])
+            place["bio"] = order[0]
+            others = [k for k in order[1:] if cnt[k] / total >= 0.1]   # outro bioma em 10% ou mais do terreno
+            if others:
+                place["bioAlso"] = others
+        PLACES.setdefault(name, []).append(place)
+except (ImportError, OSError, ET.ParseError) as err:
+    print("aviso: sem bioma dos comerciantes (%s)" % err)
+
+
 def trader_entry(info):
     e = {"traderId": num(info.get("id"))}
     for k, src in (("reset", "reset_interval"), ("open", "open_time"), ("close", "close_time")):
@@ -256,6 +302,14 @@ for npc in xml("npc.xml").findall("npc_info"):
         if nt and nt[0] < 1200:
             t["map"]["town"] = nt[1]["name_en"]
             t["map"]["townDist"] = round(nt[0])
+    places = []
+    for pl in PLACES.get(poi_id, []):
+        nt = nearest_town(pl["x"], pl["z"])
+        if nt and nt[0] < 1200:
+            pl = dict(pl, town=nt[1]["name_en"], townDist=round(nt[0]))
+        places.append(pl)
+    if places:
+        t["places"] = places
     traders.append(t)
 
 # máquinas de venda (comida e bebida): ids com itens e sem NPC
@@ -442,6 +496,7 @@ out = {
     "tiers": tiers,
     "extraItems": list(EXTRA.values()),
 }
+out["biomes"] = BIOME_NAMES
 ensure_item(out["globals"]["currency"] or "casinoCoin")
 out["extraItems"] = list(EXTRA.values())
 

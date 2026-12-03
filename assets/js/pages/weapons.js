@@ -1,6 +1,11 @@
 // Armas e ferramentas: dano, cadência, pente, alcance e durabilidade (qualidade 1 -> 6), por tipo.
-import { t, tCount, pick } from '../i18n.js';
-import { loadData, loadIndex, esc, normalize, L, iconImg, renderChunked, openItemModal, statRows, qualityRange, tierBadge, ingredientChip } from '../data.js';
+import { t, tCount, pick, getLang } from '../i18n.js';
+import { loadData, loadIndex, esc, normalize, L, iconImg, renderChunked, openItemModal, statRows, qualityRange, tierBadge, ingredientChip, fmtNum } from '../data.js';
+import { setupCompare } from '../compare.js';
+
+// ordem das linhas na comparação; -1 = quanto menor, melhor; 0 = sem destaque
+const CMP_STATS = [['EntityDamage', 1], ['BlockDamage', 1], ['AttacksPerMinute', 1], ['RoundsPerMinute', 1], ['MagazineSize', 1],
+  ['ReloadSpeedMultiplier', 1], ['MaxRange', 1], ['BurstRoundCount', 0], ['DegradationMax', 1], ['ModSlots', 1]];
 
 export async function initWeaponsPage(root, params) {
   const search = root.querySelector('#db-search');
@@ -32,6 +37,27 @@ export async function initWeaponsPage(root, params) {
     return u ? pick(u, 'name') : '';
   };
 
+  const byId = new Map(weapons.map((w) => [w.id, w]));
+  const cmp = setupCompare({
+    root,
+    container,
+    quality: true,
+    info: (id) => ({ name: pick(it(byId.get(id)), 'name'), icon: it(byId.get(id)).icon }),
+    rows: (ids, q) => {
+      const ws = ids.map((id) => byId.get(id));
+      const out = [];
+      // dano principal, como no card: o da arma ou, nas armas de fogo, o da 1ª munição
+      const hasAmmo = ws.some((w) => !w.stats.EntityDamage && w.ammo?.length);
+      out.push({ label: hasAmmo ? (getLang() === 'en' ? 'Damage (weapon or 1st ammo)' : 'Dano (arma ou 1ª munição)') : t('stat.EntityDamage'),
+        vals: ws.map((w) => mainDmg(w)[q - 1] ?? null), fmt: (v) => fmtNum(v, 1) });
+      CMP_STATS.slice(1).forEach(([s, dir]) => {
+        const vals = ws.map((w) => w.stats[s]?.[q - 1] ?? null);
+        if (vals.some((v) => v != null)) out.push({ label: t(`stat.${s}`), vals, dir, fmt: (v) => fmtNum(v, s === 'ReloadSpeedMultiplier' ? 2 : 1) });
+      });
+      return out;
+    },
+  });
+
   function card(w) {
     const x = it(w);
     const dmg = mainDmg(w);
@@ -52,6 +78,7 @@ export async function initWeaponsPage(root, params) {
           ${w.ammo?.length ? `<div class="weapon-ammo">${w.ammo.map((a) => `<div class="weapon-ammo-row">${ingredientChip(items, a.id, 0)}<span class="stat-value">${esc(qualityRange(a.dmg))}</span></div>`).join('')}</div>` : ''}
           ${perkName(w) ? `<div class="item-card-meta"><span>${esc(t('weapons.perk'))} <a href="#habilidades?q=${encodeURIComponent(perkName(w))}"><strong>${esc(perkName(w))}</strong></a></span></div>` : ''}
         </div>
+        ${cmp.button(w.id)}
       </article>`;
   }
 

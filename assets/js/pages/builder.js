@@ -9,8 +9,9 @@
 import { t, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, escLines, fmtNum, normalize, openItemModal, buffBlock } from '../data.js';
 import { mountSkills } from '../skills-ui.js';
-import { getUser } from '../cloud.js';
+import { getUser, publicName, loadFirebase, COLL } from '../cloud.js';
 import { publishBuild, pubMap } from './builds-community.js';
+import { shareButton } from '../social.js';
 
 const STORAGE = '7dtd-builds';
 const SLOTS = ['Head', 'Chest', 'Hands', 'Feet'];
@@ -595,6 +596,33 @@ export async function initBuilderPage(root, params) {
     renderSaved();
   });
   $('#actionNew').addEventListener('click', () => { load(null); status.textContent = ''; });
+  // Compartilhar (mensagem pronta para o Discord): se a build está publicada, vai o link da publicação com
+  // autor e estrelas; senão, o link da build. O ouvinte de social.js copia (ou usa navigator.share no celular).
+  const pubCache = new Map(); // id da publicação -> { author, ratings }
+  async function fetchPub(id) {
+    if (!id || pubCache.has(id)) return;
+    pubCache.set(id, null);
+    try {
+      const fb = await loadFirebase();
+      const snap = await fb.store.getDoc(fb.store.doc(fb.db, COLL.builds, id));
+      if (snap.exists()) pubCache.set(id, snap.data());
+    } catch (e) { /* sem rede: usa o link da build */ }
+  }
+  const shareBtn = $('#actionShareBuild');
+  shareBtn?.addEventListener('pointerenter', () => fetchPub(pubMap()[b.name || t('bm.unnamed')]));
+  shareBtn?.addEventListener('focus', () => fetchPub(pubMap()[b.name || t('bm.unnamed')]));
+  shareBtn?.addEventListener('click', (e) => {
+    const nm = b.name || t('bm.unnamed');
+    const pid = pubMap()[nm];
+    const pub = pid ? pubCache.get(pid) : null;
+    const url = pid ? `${location.origin}${location.pathname}#comunidade?abrir=${encodeURIComponent(`${COLL.builds}/${pid}`)}`
+      : `${location.origin}${location.pathname}#builder-maker?b=${encode(b)}`;
+    const tmp = document.createElement('div');
+    tmp.innerHTML = shareButton({ title: nm, author: pub?.author || (getUser() ? publicName() : ''), ratings: pub?.ratings || {} }, url);
+    const src = tmp.firstElementChild;
+    e.currentTarget.dataset.share = src.dataset.share;
+    e.currentTarget.dataset.shareUrl = src.dataset.shareUrl;
+  });
   $('#actionShare').addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}#builder-maker?b=${encode(b)}`;
     try { await navigator.clipboard.writeText(url); status.textContent = t('gs.copied'); } catch (e) { status.textContent = url; }

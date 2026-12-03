@@ -1,6 +1,7 @@
 // Comidas, bebidas e remédios: quanto recupera de fome, sede, vida e vigor, e os efeitos que dá ou cura.
 import { t, tCount, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, normalize, iconImg, renderChunked, openItemModal, categoryLabel, buffBlock } from '../data.js';
+import { setupCompare } from '../compare.js';
 
 const VALUES = ['food', 'water', 'health', 'stamina'];
 
@@ -27,6 +28,14 @@ export async function initFoodsPage(root, params) {
   const chips = (title, list, cls) => (list?.length ? `<div class="food-buffs ${cls}"><span class="creature-drops-title">${esc(title)}</span>
     <div class="food-buff-list">${list.map((b) => `<span class="bench-chip">${esc(pick(b, 'name'))}</span>`).join('')}</div></div>` : '');
 
+  const byId = new Map(foods.map((f) => [f.id, f]));
+  const cmp = setupCompare({
+    root,
+    container,
+    info: (id) => ({ name: pick(it(byId.get(id)), 'name'), icon: it(byId.get(id)).icon }),
+    rows: (ids) => VALUES.map((v) => ({ label: t(`foods.${v}`), vals: ids.map((id) => byId.get(id)[v] ?? null), dir: 1, fmt: (n) => `${n > 0 ? '+' : ''}${n}` })),
+  });
+
   function card(f) {
     const x = it(f);
     return `
@@ -43,6 +52,7 @@ export async function initFoodsPage(root, params) {
           ${buffBlock(f.buffs, { compact: true })}
           ${chips(t('foods.cures'), f.cures, 'food-cures')}
         </div>
+        ${cmp.button(f.id)}
       </article>`;
   }
 

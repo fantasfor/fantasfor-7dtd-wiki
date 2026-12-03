@@ -23,6 +23,10 @@
 .poi-list a:hover, .poi-link:hover { text-decoration: underline; }
 .poi-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; }
 .poi-more { display: block; margin: 12px auto 0; }
+/* placeholder das fotos (POIs e janela do mapa) enquanto carregam: um brilho discreto no fundo, que a foto cobre */
+.poi-img, .poi-photo { background: linear-gradient(100deg, #141515 30%, #1f2122 50%, #141515 70%) 0 0 / 300% 100%; animation: poi-shimmer 1.4s linear infinite; }
+@keyframes poi-shimmer { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .poi-img, .poi-photo { animation: none; } }
 @media (max-width: 600px) {
   .poi-grid { grid-template-columns: 1fr; }
 }

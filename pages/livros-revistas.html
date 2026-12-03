@@ -1,0 +1,16 @@
+<section class="items-page db-page books-page magazines-page bm2-page">
+  <div class="items-header">
+    <h1 data-i18n="bm2.title">Livros e revistas</h1>
+    <p class="items-subtitle" data-i18n="bm2.subtitle">Livros: o que cada volume ensina e o bônus da coleção completa. Revistas: o que cada série libera e quantas é preciso ler.</p>
+  </div>
+  <div class="arm-segmented bm2-tabs" role="group" aria-label="Tipo" data-i18n-aria="bm2.type">
+    <button type="button" class="arm-seg-btn" data-bm-type="all" aria-pressed="true" data-i18n="bm2.all">Todos</button>
+    <button type="button" class="arm-seg-btn" data-bm-type="livros" aria-pressed="false" data-i18n="nav.books">Livros</button>
+    <button type="button" class="arm-seg-btn" data-bm-type="revistas" aria-pressed="false" data-i18n="nav.magazines">Revistas</button>
+  </div>
+  <div class="items-filters">
+    <input type="search" id="bm-search" class="items-search-input" placeholder="Buscar..." data-i18n-placeholder="bm2.search" aria-label="Buscar" data-i18n-aria="bm2.search" />
+    <div class="items-stats"><span id="bm-count" data-i18n="site.loading">Carregando...</span></div>
+  </div>
+  <div id="bm-container"></div>
+</section>

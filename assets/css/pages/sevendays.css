@@ -715,3 +715,8 @@ h3 .q-note { display: inline; margin-left: 6px; }
 .sidebar-otherwiki img { width: 18px; height: 18px; border-radius: 50%; }
 .sidebar-otherwiki strong { color: #b6a993; font-weight: 600; }
 .sidebar-otherwiki:hover, .sidebar-otherwiki:hover strong { color: #e07a7d; }
+/* Livros e revistas (#livros-revistas): filtro Todos / Livros / Revistas e títulos das seções */
+.bm2-tabs { margin: 0 0 12px; }
+.bm2-h { margin: 18px 0 10px; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.bm2-h small { color: var(--muted); font-weight: 400; }
+.bm2-grid + .bm2-h { margin-top: 26px; }

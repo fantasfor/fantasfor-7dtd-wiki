@@ -1898,3 +1898,15 @@ body .cm-fav-type.is-active {
 .srv-row.is-steam .srv-icon-empty {
   display: none;
 }
+
+.bm-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.bm-share-row .bm-community-link {
+  margin-top: 0;
+}

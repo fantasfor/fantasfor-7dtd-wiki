@@ -193,6 +193,45 @@ for rid in RESOURCES:
     if rc:
         resources.append({"id": rid, **rc})
 
+# ------------------------------------------------------------------ armadilhas (planejador de base contra horda)
+TRAPS = ["barbedFence", "trapSpikesWoodDmg0", "trapSpikesIronDmg0", "electricfencepost", "bladeTrap", "dartTrap",
+         "shotgunTurret", "autoTurret", "m60Turret"]
+ALL_BLOCKS = {b.get("name"): b for b in blocks_root.findall("block")}
+
+
+def block_props(name, depth=0):
+    b = ALL_BLOCKS.get(name)
+    if b is None or depth > 8:
+        return {}
+    p = {}
+    ext = b.find("property[@name='Extends']")
+    if ext is not None:
+        p.update(block_props(ext.get("value"), depth + 1))
+    p.update(props(b))
+    return p
+
+
+traps = []
+for name in TRAPS:
+    p = block_props(name)
+    if not p:
+        continue
+    mp = MATS.get(p.get("Material"), {})
+    o = {"id": name, "class": p.get("Class"), "hp": num(p.get("MaxDamage")) or num(mp.get("MaxDamage"))}
+    for k, key in (("power", "RequiredPower"), ("dmg", "Damage"), ("edmg", "EntityDamage"), ("burst", "BurstRoundCount"),
+                   ("rate", "BurstFireRate")):
+        if num(p.get(key)) is not None:
+            o[k] = num(p.get(key))
+    if p.get("AmmoItem"):
+        o["ammo"] = p["AmmoItem"].split("+")[0]
+    if p.get("Buff"):
+        o["buff"] = p["Buff"]
+    put(o, "name", name)
+    rc = recipe_of(name)
+    if rc:
+        o["recipe"] = rc
+    traps.append(o)
+
 # ------------------------------------------------------------------ formas com HP reduzido (shapes.xml)
 mult = {}
 for s in xml("shapes.xml").findall("shape"):
@@ -207,6 +246,7 @@ data = {
     "path": path,
     "tools": tools,
     "resources": resources,
+    "traps": traps,
     "shapes": {"total": shapes_total, "reduced": sum(mult.values()), "multipliers": sorted(mult)},
     "labels": {k: tr(k) for k in ("statStabilityGlue", "statStabilitySupport", "xuiDebugMenuStability") if tr(k)},
 }

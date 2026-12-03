@@ -68,6 +68,15 @@ python tools/build_icons.py
 
 Recorta os ícones do `UIAtlas` do jogo (marcadores de mapa como comerciante, cidade e casa, caveira de dificuldade, zumbi, saco de loot...) de `7DaysToDie_Data/data.unity3d` para `assets/img/ui/`. Precisa de UnityPy (`pip install UnityPy`). Para usar outro ícone, acrescente o nome na lista `WANTED` do script.
 
+### Arquivos leves (rode depois de atualizar os dados)
+
+```bash
+python tools/build_stats.py   # números da página inicial (stats.json), depois de build_data.py
+python tools/split_data.py    # divide map-poi-details.json e pois.json em pedaços, depois de build_map.py e build_pois.py
+```
+
+Sem eles o site continua funcionando (usa os arquivos inteiros), só fica mais pesado.
+
 ## Rodar localmente
 
 ```bash

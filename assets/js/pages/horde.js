@@ -102,7 +102,8 @@ export async function initHordePage(root, params) {
         <div class="hd-fact"><strong>${esc(fmtNum(me.gs, 0))}</strong><span>${esc(t('hd.yourGs', { l: me.level, d: me.alive }))}</span></div>
         ${party.n > 1 ? `<div class="hd-fact"><strong>${esc(fmtNum(party.gs, 0))}</strong><span>${esc(t('hd.partyGs', { n: party.n }))}</span></div>` : ''}
         <div class="hd-fact is-key"><strong>${esc(t('hd.stageN', { n: st.gs }))}</strong><span>${esc(t('hd.stageUsed', { gs }))}</span></div>
-      </div>`;
+      </div>
+      <a class="map-btn map-btn-sm hd-plan-link" href="#construcao?tab=horda&gs=${encodeURIComponent(gs)}">${esc(getLang() === 'en' ? 'Plan a base for this gamestage' : 'Planejar a base para este gamestage')}</a>`;
     const comp = composition(st);
     const top = comp.slice(0, 12);
     const rest = comp.slice(12);

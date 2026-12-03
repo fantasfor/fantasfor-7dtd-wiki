@@ -6,7 +6,7 @@ import { t } from '../i18n.js';
 import { esc, escLines, normalize } from '../data.js';
 import { loadFirebase, onUser, getUser, COLL, copyText } from '../cloud.js';
 import { summarize, starsDisplay } from '../ratings.js';
-import { reviewsHtml, bindReviews, cardStats, commentCount, score, docTime, dateLine, bindModal } from '../social.js';
+import { reviewsHtml, bindReviews, cardStats, commentCount, score, docTime, dateLine, bindModal, shareButton } from '../social.js';
 import { buildPreview, loadBuildCatalog, buildTipResolver, buildOpenLink, deleteBuildDoc } from './builds-community.js';
 import { bindInfoTip, hideInfoTip } from '../info-tip.js';
 import { loadTierCatalog, tierCardHtml, tierViewerHtml, tierLink, CATEGORY_LABEL } from '../tier-shared.js';
@@ -157,6 +157,7 @@ export async function initCommunityPage(root, params) {
       <div class="tier-viewer-actions">
         <a class="tier-btn primary" href="${esc(it.link)}" data-follow>${esc(t(it.openLabel))}</a>
         <button type="button" class="tier-btn" data-act="link">${esc(t('social.copyLink'))}</button>
+        ${isBuild ? shareButton(d, `${location.origin}${location.pathname}#comunidade?abrir=${encodeURIComponent(it.key)}`) : ''}
         ${own && isBuild ? `<button type="button" class="tier-btn danger" data-act="delete">${esc(t('tier.delete'))}</button>` : ''}
       </div>
       ${reviewsHtml(d, isBuild

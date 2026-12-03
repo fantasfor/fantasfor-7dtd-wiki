@@ -1,0 +1,239 @@
+/* Bancada de trabalho = calculadora de fabricação (workbench.js), no formato da Bancada da Soulmask:
+   busca, quantidade, resumo, materiais e etapas à esquerda; árvore à direita. No PC a altura é a que sobra
+   na tela (--wb-h, calculada no workbench.js); no celular as colunas empilham. */
+.wb-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+  height: var(--wb-h, 78vh);
+}
+
+.wb-layout > .guide-tool {
+  margin: 0;
+  min-height: 0;
+}
+
+.wb-side {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.wb-side h2,
+.wb-tree-head h2 {
+  margin: 0;
+}
+
+.wb-side-hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.wb-side .wb-pick {
+  max-width: none;
+}
+
+.wb-side .wb-pick .items-search-input {
+  width: 100%;
+}
+
+.wb-layout .wb-qty-label {
+  justify-content: space-between;
+}
+
+.wb-layout .wb-qty-label .wb-qty {
+  width: 90px;
+}
+
+.wb-layout .wb-result {
+  display: grid;
+  gap: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #3a3d40;
+}
+
+.wb-base-title {
+  margin: 0;
+  color: #ecd760;
+  font-family: "Cinzel", serif;
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.wb-tree-box {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+.wb-layout #wb-tree-area {
+  display: grid;
+  min-height: 0;
+}
+
+.wb-layout .wb-tree-scroll {
+  max-height: none;
+  height: 100%;
+  min-height: 0;
+}
+
+/* resumo: tempo e estações */
+.wb-sum-line {
+  margin: 6px 0;
+  font-size: 0.9rem;
+}
+
+.wb-stations {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.wb-station {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border: 1px solid #3a3d40;
+  background: #141515;
+  font-size: 0.8rem;
+}
+
+.wb-station img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.wb-station em {
+  color: var(--muted);
+  font-style: normal;
+}
+
+.wb-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-clear {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+}
+
+/* materiais brutos e etapas: nome | precisa | tenho | falta */
+.wb-raw {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.wb-raw-head,
+.wb-raw-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 52px 70px 52px;
+  align-items: center;
+  gap: 6px;
+}
+
+.wb-raw-head {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.wb-raw-row {
+  padding: 4px 6px;
+  border: 1px solid #2a2c2e;
+  background: #141515;
+}
+
+.wb-raw-row.is-missing {
+  border-left: 3px solid #e5484d;
+}
+
+.wb-raw-row.is-ok {
+  border-left: 3px solid #39d98a;
+}
+
+.wb-raw-row .wb-item {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.wb-raw-row .wb-name {
+  overflow: hidden;
+  font-size: 0.82rem;
+  text-overflow: ellipsis;
+}
+
+.wb-raw-row .wb-name small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.wb-raw-row .wb-n,
+.wb-miss {
+  font-size: 0.85rem;
+  text-align: right;
+}
+
+.wb-raw-row.is-missing .wb-miss {
+  color: #ff8a93;
+  font-weight: 700;
+}
+
+.wb-raw-row.is-ok .wb-miss {
+  color: #39d98a;
+}
+
+.wb-have {
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px !important;
+  text-align: right;
+}
+
+.wb-step-row {
+  grid-template-columns: minmax(0, 1fr) 70px;
+}
+
+/* árvore: tempo da etapa e o que veio do "tenho" */
+.wb-tree .wb-time {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.wb-have-tag {
+  padding: 0 5px;
+  border: 1px solid #39d98a;
+  color: #39d98a;
+  font-size: 0.7rem;
+}
+
+.wb-card-have .wb-frame {
+  border-color: #39d98a;
+}
+
+@media (max-width: 900px) {
+  .wb-layout {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .wb-side {
+    overflow: visible;
+  }
+
+  .wb-layout .wb-tree-scroll {
+    height: auto;
+    max-height: 75vh;
+  }
+}

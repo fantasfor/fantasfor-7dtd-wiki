@@ -36,6 +36,15 @@
 .trd-page .trd-map-btn { padding: 8px 14px; font-size: 0.82rem; color: var(--text); text-decoration: none; white-space: nowrap; }
 .trd-facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 10px; color: var(--muted); font-size: 0.82rem; }
 .trd-facts strong { color: var(--text); font-weight: 600; }
+.trd-place { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.trd-bio { display: inline-block; padding: 1px 8px; border: 1px solid var(--bio, #3a3d40); border-radius: 999px; background: color-mix(in srgb, var(--bio, #3a3d40) 22%, transparent); color: var(--bio-text, #d9d2c5); font-size: 0.76rem; font-weight: 600; white-space: nowrap; }
+.trd-bio-also { font-size: 0.76rem; }
+.trd-bio-pine_forest { --bio: #2f7a3c; --bio-text: #7fd08b; }
+.trd-bio-burnt_forest { --bio: #7a4fa0; --bio-text: #c9a3ef; }
+.trd-bio-desert { --bio: #a68a3a; --bio-text: #ecd78f; }
+.trd-bio-snow { --bio: #7d8f99; --bio-text: #e4eef3; }
+.trd-bio-wasteland { --bio: #a8662a; --bio-text: #f0b070; }
+.trd-bio-none { font-weight: 400; font-style: italic; }
 .trd-sub { margin: 14px 0 6px; color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .trd-entry, .trd-opt { margin-bottom: 10px; }
 .trd-entry-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: 5px; font-size: 0.84rem; }
