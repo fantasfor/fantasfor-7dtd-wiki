@@ -15,7 +15,10 @@
       "changed": [
         "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
         "Livros e Revistas viraram uma página só, \"Livros e revistas\", com filtro Todos / Livros / Revistas, a mesma busca e dica decorada nos ícones; os links antigos de Livros e de Revistas continuam funcionando e já abrem no filtro certo",
-        "Site mais leve, principalmente no celular: cada página baixa só o código dela, a página inicial não baixa mais as listas inteiras de itens e perks, o clique num POI do Mapa baixa só os dados daquele POI e a lista de POIs deixa o detalhe para o \"Mostrar mais\" (a página inicial caiu de 1,9 MB para 0,6 MB)"
+        "Site mais leve, principalmente no celular: cada página baixa só o código dela, a página inicial não baixa mais as listas inteiras de itens e perks, o clique num POI do Mapa baixa só os dados daquele POI e a lista de POIs deixa o detalhe para o \"Mostrar mais\" (a página inicial caiu de 1,9 MB para 0,6 MB)",
+        "Segurança: proteção extra no site (política de conteúdo) que só deixa carregar scripts e conexões dos serviços que o site usa",
+        "Segurança: notícias de fora (Steam e feeds) só abrem links e imagens seguros (https)",
+        "Segurança: limite de publicações por pessoa (até 20 builds e 5 servidores), o nome e a foto do autor vêm da conta Google e as listas carregam em partes menores"
       ],
       "fixed": []
     },
@@ -32,7 +35,10 @@
       "changed": [
         "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
         "Books and Magazines are now one page, \"Books & Magazines\", with an All / Books / Magazines filter, the same search and styled tooltips on the icons; the old Books and Magazines links still work and open on the right filter",
-        "Lighter site, especially on phones: each page downloads only its own code, the home page no longer downloads the full item and perk lists, clicking a POI on the Map downloads only that POI's data and the POI list leaves details for \"Show more\" (the home page went from 1.9 MB to 0.6 MB)"
+        "Lighter site, especially on phones: each page downloads only its own code, the home page no longer downloads the full item and perk lists, clicking a POI on the Map downloads only that POI's data and the POI list leaves details for \"Show more\" (the home page went from 1.9 MB to 0.6 MB)",
+        "Security: extra site protection (content policy) that only loads scripts and connections from the services the site uses",
+        "Security: outside news (Steam and feeds) only open safe links and images (https)",
+        "Security: posting limit per person (up to 20 builds and 5 servers), the author name and photo come from the Google account and lists load in smaller parts"
       ],
       "fixed": []
     }

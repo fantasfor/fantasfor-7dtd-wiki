@@ -64,7 +64,7 @@ export async function initPlanner(el, { data, items, chip, chips, matIcon, param
 
   el.innerHTML = `<p class="bg-small">${esc(T('intro'))}</p>
     <div class="bp-grid">
-      <form class="bp-form" onsubmit="return false">
+      <form class="bp-form">
         ${num('bp-gs', T('gs'), Number(params.get('gs')) || 60, 1, 5000)}
         <div class="bp-row">${num('bp-lv', T('orLevel'), '', 1, 300)}${num('bp-day', T('day'), '', 1, 9999)}</div>
         <p class="bg-small" id="bp-gs-calc"></p>
@@ -76,6 +76,8 @@ export async function initPlanner(el, { data, items, chip, chips, matIcon, param
       <div class="bp-out" id="bp-out" aria-live="polite"></div>
     </div>`;
   const $ = (s) => el.querySelector(s);
+  // Enter num campo não recarrega a página (antes era onsubmit no HTML, que a CSP bloqueia)
+  $('.bp-form').addEventListener('submit', (e) => e.preventDefault());
 
   const stageFor = (gs) => horde.stages.reduce((best, s) => (s.gs <= gs ? s : best), horde.stages[0]);
   const ent = (i) => horde.entities[Array.isArray(i) ? i[0] : i];

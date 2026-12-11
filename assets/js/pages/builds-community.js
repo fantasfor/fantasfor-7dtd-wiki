@@ -6,7 +6,7 @@
 // - buildPreview() / buildTipResolver(): miniatura, janela e dica decorada (Comunidade e home).
 import { t, pick } from '../i18n.js';
 import { loadData, loadIndex, esc } from '../data.js';
-import { loadFirebase, requireUser, publicName, COLL } from '../cloud.js';
+import { loadFirebase, requireUser, publicName, publicPhoto, freeSlotId, COLL } from '../cloud.js';
 
 export const PUB_KEY = '7dtd-builds-published'; // { nomeDaBuildSalva: idDoDocumento } (acompanha a conta)
 const MAX_PER_USER = 20;
@@ -62,9 +62,11 @@ export async function publishBuild(b, say) {
     }
     const mineSnap = await getDocs(query(collection(fb.db, COLL.builds), where('uid', '==', u.uid))).catch(() => null);
     if (mineSnap && mineSnap.size >= MAX_PER_USER) { say(t('bc.maxReached', { n: MAX_PER_USER })); return false; }
-    const id = `${u.uid}_${Date.now()}`;
+    // id com vaga (uid_1 a uid_20): as regras do banco limitam quantas builds cada conta publica
+    const id = await freeSlotId(COLL.builds, u.uid, MAX_PER_USER);
+    if (!id) { say(t('bc.maxReached', { n: MAX_PER_USER })); return false; }
     await setDoc(doc(fb.db, COLL.builds, id), {
-      uid: u.uid, author: publicName(u), photo: (u.photoURL || '').slice(0, 500), title, note, att, code,
+      uid: u.uid, author: publicName(u), photo: publicPhoto(u), title, note, att, code,
       ratings: {}, createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     });
     setPub(name, id);

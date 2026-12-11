@@ -5,7 +5,7 @@
 // - Comunidade: cards, janela com os ícones e a dica decorada, estrelas, comentários, resposta do autor e datas.
 import { t } from '../i18n.js';
 import { esc, normalize } from '../data.js';
-import { loadFirebase, getUser, onUser, requireUser, publicName, COLL, copyText } from '../cloud.js';
+import { loadFirebase, getUser, onUser, requireUser, publicName, publicPhoto, COLL, copyText } from '../cloud.js';
 import { summarize } from '../ratings.js';
 import { bindReviews, score, docTime, bindModal } from '../social.js';
 import { bindInfoTip, hideInfoTip } from '../info-tip.js';
@@ -165,7 +165,7 @@ export async function initTierListPage(root, params) {
       const { doc, getDoc, setDoc, updateDoc, serverTimestamp } = fb.store;
       const ref = doc(fb.db, COLL.tierlists, `${u.uid}_${category}`);
       const fields = {
-        uid: u.uid, author: publicName(u), photo: (u.photoURL || '').slice(0, 500), title,
+        uid: u.uid, author: publicName(u), photo: publicPhoto(u), title,
         note: pubNote.value.trim().slice(0, 1000), category, ranks, updatedAt: serverTimestamp()
       };
       const snap = await getDoc(ref);
