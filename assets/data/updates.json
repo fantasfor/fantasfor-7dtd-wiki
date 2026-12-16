@@ -10,7 +10,8 @@
         "Bancada de trabalho virou calculadora de fabricação, no formato da Bancada do Soulmask: busca e quantidade à esquerda e a árvore à direita, cabendo na tela; resumo com tempo total (tempo base do jogo) e as bancadas/estações usadas; materiais brutos com \"Tenho\" e \"Falta\"; etapas intermediárias, e o que você já tem não é fabricado de novo",
         "Botão \"Compartilhar\" nas builds e tier lists publicadas (janela de detalhe) e no Builder Maker: copia uma mensagem pronta para o Discord com título, autor, estrelas e o link direto; no celular abre o compartilhar do aparelho",
         "Modo comparar em Armas, Mods e Comidas e remédios: botão \"Comparar\" nos cartões, barra fixa embaixo com os escolhidos (até 4) e tabela lado a lado por qualidade, com o melhor valor em verde e o pior em vermelho",
-        "Guia de construção: nova aba \"Planejador contra horda\": informe o gamestage (ou nível e dia) e o tamanho da base e veja a horda desse estágio, o material sugerido para paredes e pilares, quantos blocos, o custo e as armadilhas (dano, energia e HP do jogo); o que é opinião vem marcado como Dica. A página Horda tem um botão para abrir o planejador no mesmo gamestage"
+        "Guia de construção: nova aba \"Planejador contra horda\": informe o gamestage (ou nível e dia) e o tamanho da base e veja a horda desse estágio, o material sugerido para paredes e pilares, quantos blocos, o custo e as armadilhas (dano, energia e HP do jogo); o que é opinião vem marcado como Dica. A página Horda tem um botão para abrir o planejador no mesmo gamestage",
+        "Link para a nova wiki do Guild Wars 2"
       ],
       "changed": [
         "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
@@ -30,7 +31,8 @@
         "The Workbench became a crafting calculator, laid out like the Soulmask Workbench: search and amount on the left, tree on the right, fitting the screen; summary with total time (base game time) and the stations used; raw materials with \"Have\" and \"Missing\"; intermediate steps, and what you already have is not crafted again",
         "\"Share\" button on published builds and tier lists (detail window) and in the Builder Maker: copies a ready Discord message with title, author, stars and the direct link; on phones it opens the device share sheet",
         "Compare mode in Weapons, Mods and Food & medicine: \"Compare\" button on the cards, a fixed bar at the bottom with the picks (up to 4) and a side-by-side table by quality, best value in green and worst in red",
-        "Building guide: new \"Horde base planner\" tab: enter the gamestage (or level and day) and the base size to see that stage's horde, the suggested wall and pillar material, block count, cost and traps (game damage, power and HP); opinions are marked as Tip. The Horde page has a button to open the planner at the same gamestage"
+        "Building guide: new \"Horde base planner\" tab: enter the gamestage (or level and day) and the base size to see that stage's horde, the suggested wall and pillar material, block count, cost and traps (game damage, power and HP); opinions are marked as Tip. The Horde page has a button to open the planner at the same gamestage",
+        "Link to the new Guild Wars 2 wiki"
       ],
       "changed": [
         "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
