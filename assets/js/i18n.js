@@ -707,7 +707,7 @@ const STRINGS = {
 
     'wb.title': 'Bancada de trabalho',
     'wb.subtitle': 'Escolha um item e veja tudo o que precisa para fabricá-lo: cada etapa, a estação de cada uma e o total de materiais básicos.',
-    'wb.pickTitle': 'Qual item você quer fabricar?',
+    'wb.pickTitle': 'Nome do item',
     'wb.pickHint': 'Digite o nome do item.',
     'wb.searchPh': 'Ex.: Pistola',
     'wb.qty': 'Quantidade',
@@ -1437,7 +1437,7 @@ const STRINGS = {
 
     'wb.title': 'Workbench',
     'wb.subtitle': 'Pick an item and see everything you need to craft it: each step, the station for each one and the total of basic materials.',
-    'wb.pickTitle': 'Which item do you want to craft?',
+    'wb.pickTitle': 'Item name',
     'wb.pickHint': 'Type the item name.',
     'wb.searchPh': 'E.g.: Pistol',
     'wb.qty': 'Quantity',

@@ -14,6 +14,7 @@
         "Link para a nova wiki do Guild Wars 2"
       ],
       "changed": [
+        "Bancada de trabalho: abre no último item que você viu, o campo de busca se chama \"Nome do item\" e dá para arrastar a árvore um pouco além das bordas",
         "Bancada de trabalho: a roda do mouse sobre a árvore agora aproxima e afasta (zoom) no ponto do cursor; arrastar continua movendo",
         "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
         "Livros e Revistas viraram uma página só, \"Livros e revistas\", com filtro Todos / Livros / Revistas, a mesma busca e dica decorada nos ícones; os links antigos de Livros e de Revistas continuam funcionando e já abrem no filtro certo",
@@ -39,6 +40,7 @@
         "Link to the new Guild Wars 2 wiki"
       ],
       "changed": [
+        "Workbench: opens on the last item you viewed, the search field is called \"Item name\" and the tree can be dragged a bit past its edges",
         "Workbench: the mouse wheel over the tree now zooms in and out at the cursor; dragging still moves it",
         "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
         "Books and Magazines are now one page, \"Books & Magazines\", with an All / Books / Magazines filter, the same search and styled tooltips on the icons; the old Books and Magazines links still work and open on the right filter",

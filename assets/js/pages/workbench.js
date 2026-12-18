@@ -210,7 +210,8 @@ export async function initWorkbenchPage(root, params) {
     treeArea.innerHTML = `<div class="wb-tree-scroll"><div class="wb-tree">${tree}</div></div>`;
     const sc = treeArea.querySelector('.wb-tree-scroll');
     applyTreeZoom(sc);
-    if (keep) { sc.scrollLeft = keep.l; sc.scrollTop = keep.t; window.scrollTo(window.scrollX, keep.y); } else sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+    if (keep) { sc.scrollLeft = keep.l; sc.scrollTop = keep.t; window.scrollTo(window.scrollX, keep.y); } else { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; const rt = sc.querySelector('.wb-root'); if (rt) sc.scrollTop += rt.getBoundingClientRect().top - sc.getBoundingClientRect().top - 16;   // começa no topo da árvore, não na margem
+    }
     followAnchor(sc);
 
     // resumo: tempo total e estações usadas
@@ -268,6 +269,7 @@ export async function initWorkbenchPage(root, params) {
     search.value = name(id);
     suggest.hidden = true;
     history.replaceState(null, '', `#bancada?item=${encodeURIComponent(id)}${Number(qtyEl.value) > 1 ? `&qtd=${Number(qtyEl.value)}` : ''}`);
+    try { localStorage.setItem('7dtd-wb-last', id); } catch (e) { /* modo privado */ }   // abre nele na próxima visita
     treeArea.innerHTML = '';
     render();
     fitHeight();
@@ -386,5 +388,9 @@ export async function initWorkbenchPage(root, params) {
   });
 
   if (params.get('qtd')) qtyEl.value = Math.max(1, Math.min(999, Number(params.get('qtd')) || 1));
-  if (params.get('item')) pickItem(params.get('item'));
+  // item da URL > último item visto (salvo no navegador)
+  let lastItem = null;
+  try { lastItem = localStorage.getItem('7dtd-wb-last'); } catch (e) { /* modo privado */ }
+  const startItem = [params.get('item'), lastItem].find((x) => x && recipesOf.has(x));
+  if (startItem) pickItem(startItem);
 }
