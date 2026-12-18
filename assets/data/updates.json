@@ -16,6 +16,7 @@
       "changed": [
         "Bancada de trabalho: abre no último item que você viu, o campo de busca se chama \"Nome do item\" e dá para arrastar a árvore um pouco além das bordas",
         "Bancada de trabalho: a roda do mouse sobre a árvore agora aproxima e afasta (zoom) no ponto do cursor; arrastar continua movendo",
+        "Bancada de trabalho: nova caixa \"Árvore recolhida\" (fica salva): marcada, todo item abre mostrando só o item final e os materiais diretos; cada item com materiais tem um botão + e − para abrir ou fechar aquele ramo, e o botão \"Expandir árvore\" / \"Recolher árvore\" abre ou fecha tudo de uma vez",
         "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
         "Livros e Revistas viraram uma página só, \"Livros e revistas\", com filtro Todos / Livros / Revistas, a mesma busca e dica decorada nos ícones; os links antigos de Livros e de Revistas continuam funcionando e já abrem no filtro certo",
         "Site mais leve, principalmente no celular: cada página baixa só o código dela, a página inicial não baixa mais as listas inteiras de itens e perks, o clique num POI do Mapa baixa só os dados daquele POI e a lista de POIs deixa o detalhe para o \"Mostrar mais\" (a página inicial caiu de 1,9 MB para 0,6 MB)",
@@ -42,6 +43,7 @@
       "changed": [
         "Workbench: opens on the last item you viewed, the search field is called \"Item name\" and the tree can be dragged a bit past its edges",
         "Workbench: the mouse wheel over the tree now zooms in and out at the cursor; dragging still moves it",
+        "Workbench: new \"Collapsed tree\" box (saved): when checked, every item opens showing only the final item and its direct materials; each item with materials has a + and − button to open or close that branch, and the \"Expand tree\" / \"Collapse tree\" button opens or closes everything at once",
         "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
         "Books and Magazines are now one page, \"Books & Magazines\", with an All / Books / Magazines filter, the same search and styled tooltips on the icons; the old Books and Magazines links still work and open on the right filter",
         "Lighter site, especially on phones: each page downloads only its own code, the home page no longer downloads the full item and perk lists, clicking a POI on the Map downloads only that POI's data and the POI list leaves details for \"Show more\" (the home page went from 1.9 MB to 0.6 MB)",

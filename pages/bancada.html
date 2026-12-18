@@ -22,6 +22,12 @@
       <div class="wb-tree-head">
         <h2 id="wb-tree-title"></h2>
         <button type="button" class="help-tip" id="wb-hint" data-i18n-aria="site.help" hidden>?</button>
+        <!-- árvore recolhida: preferência salva no navegador; o botão abre ou fecha todos os ramos de uma vez -->
+        <div class="wb-tree-tools">
+          <label class="items-check wb-fold-pref"><input type="checkbox" id="wb-collapsed" /> <span data-i18n="wb.collapsed">Árvore recolhida</span></label>
+          <button type="button" class="help-tip" data-i18n-help="wb.collapsedHint" data-i18n-aria="site.help">?</button>
+          <button type="button" class="wb-fold-all" id="wb-fold-all" hidden></button>
+        </div>
       </div>
       <div id="wb-tree-area" aria-live="polite">
         <p class="wb-empty" data-i18n="wb.empty">Escolha um item acima para ver a árvore de fabricação.</p>
