@@ -178,11 +178,11 @@ export async function initWorkbenchPage(root, params) {
     titleEl.textContent = `${name(current)} ×${qty}`;
     hintEl.textContent = t('wb.treeHint');
     const sc0 = treeArea.querySelector('.wb-tree-scroll');
-    const keep = sc0 ? { l: sc0.scrollLeft, t: sc0.scrollTop } : null;
+    const keep = sc0 ? { l: sc0.scrollLeft, t: sc0.scrollTop, y: window.scrollY } : null;
     treeArea.innerHTML = `<div class="wb-tree-scroll"><div class="wb-tree">${tree}</div></div>`;
     const sc = treeArea.querySelector('.wb-tree-scroll');
     applyTreeZoom(sc);
-    if (keep) { sc.scrollLeft = keep.l; sc.scrollTop = keep.t; } else sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+    if (keep) { sc.scrollLeft = keep.l; sc.scrollTop = keep.t; window.scrollTo(window.scrollX, keep.y); } else sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
 
     // resumo: tempo total e estações usadas
     const secs = [...steps.values()].reduce((s, x) => s + x.secs, 0);
