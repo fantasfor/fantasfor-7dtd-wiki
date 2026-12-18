@@ -173,6 +173,30 @@ export async function initWorkbenchPage(root, params) {
 
   const haveInput = (id) => `<input type="number" class="items-search-input wb-have" min="0" max="999999" inputmode="numeric" value="${have[id] ? esc(have[id]) : ''}" placeholder="0" data-have="${esc(id)}" aria-label="${esc(t('wbc.have'))}: ${esc(name(id))}" />`;
 
+  // a árvore segue o item que a pessoa mexeu: depois de redesenhar, esse controle volta ao mesmo lugar da tela
+  // (guardado no próprio treeArea para não depender da ordem em que o código roda)
+  function setAnchor(el) {
+    treeArea.wbAnchor = null;
+    if (!el || !treeArea.contains(el)) return;
+    const sel = el.dataset.alt != null
+      ? `[data-alt="${CSS.escape(el.dataset.alt)}"]`
+      : `[data-group="${CSS.escape(el.dataset.group)}"][data-idx="${el.dataset.idx}"]`;
+    const r = el.getBoundingClientRect();
+    treeArea.wbAnchor = { sel, i: [...treeArea.querySelectorAll(sel)].indexOf(el), x: r.left, y: r.top };
+  }
+  function followAnchor(sc) {
+    const a = treeArea.wbAnchor;
+    treeArea.wbAnchor = null;
+    if (!a || !sc) return;
+    const list = treeArea.querySelectorAll(a.sel);
+    const el = list[Math.min(Math.max(a.i, 0), list.length - 1)];
+    if (!el) return;
+    let r = el.getBoundingClientRect();
+    sc.scrollLeft += r.left - a.x;
+    sc.scrollTop += r.top - a.y;
+    r = el.getBoundingClientRect();
+    if (Math.abs(r.top - a.y) > 1) window.scrollBy(0, r.top - a.y);   // árvore ficou baixa: a página acompanha
+  }
   function render() {
     if (!current) return;
     raw = new Map(); steps = new Map(); usedHave = new Map();
@@ -187,6 +211,7 @@ export async function initWorkbenchPage(root, params) {
     const sc = treeArea.querySelector('.wb-tree-scroll');
     applyTreeZoom(sc);
     if (keep) { sc.scrollLeft = keep.l; sc.scrollTop = keep.t; window.scrollTo(window.scrollX, keep.y); } else sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2;
+    followAnchor(sc);
 
     // resumo: tempo total e estações usadas
     const secs = [...steps.values()].reduce((s, x) => s + x.secs, 0);
@@ -289,7 +314,7 @@ export async function initWorkbenchPage(root, params) {
   });
   main.addEventListener('change', (e) => {
     const s = e.target.closest('[data-alt]');
-    if (s) { choice[s.dataset.alt] = Number(s.value); render(); }
+    if (s) { setAnchor(s); choice[s.dataset.alt] = Number(s.value); render(); }
   });
 
   // arrastar a árvore com o mouse, como num mapa (no celular o dedo já rola a área sozinho)
@@ -355,7 +380,7 @@ export async function initWorkbenchPage(root, params) {
   treeArea.addEventListener('dragstart', (e) => { if (e.target.closest('.wb-tree-scroll')) e.preventDefault(); });
   treeArea.addEventListener('click', (e) => {
     const opt = e.target.closest('[data-group]');
-    if (opt) { groupPick[opt.dataset.group] = Number(opt.dataset.idx); render(); return; }
+    if (opt) { setAnchor(opt); groupPick[opt.dataset.group] = Number(opt.dataset.idx); render(); return; }
     const link = e.target.closest('[data-item-link]');
     if (link && window.openItemModal) { e.preventDefault(); window.openItemModal(link.dataset.itemLink); }
   });
