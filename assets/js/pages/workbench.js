@@ -4,7 +4,7 @@
 //   (um intermediário que você já tem não precisa ser fabricado, nem os materiais dele). Fica no navegador.
 // - Tempo: "time" da receita; sem ele, o jogo soma CraftingIngredientTime x quantidade de cada ingrediente
 //   (padrão 1 s; craft-times.json, gerado por tools/build_craft_times.py). Tempo base, sem bônus de perks/livros.
-import { t, pick, addStrings } from '../i18n.js';
+import { t, pick, addStrings, applyI18n } from '../i18n.js';
 import { loadData, loadIndex, esc, normalize, iconImg, fmtNum, tierBadge } from '../data.js';
 import { helpTip, setHelp } from '../help-tip.js';
 
@@ -64,6 +64,9 @@ function fmtTime(s) {
 }
 
 export async function initWorkbenchPage(root, params) {
+  // os textos "wbc.*" só existem depois que este arquivo carrega; a página já foi traduzida antes,
+  // então traduz de novo aqui (senão o subtítulo aparece como a chave crua "wbc.subtitle")
+  applyI18n(root);
   const search = root.querySelector('#wb-search');
   const suggest = root.querySelector('#wb-suggest');
   const qtyEl = root.querySelector('#wb-qty');
