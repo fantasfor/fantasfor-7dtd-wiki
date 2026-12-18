@@ -26,6 +26,18 @@
   margin: 0;
 }
 
+/* título da árvore + "?" de ajuda na mesma linha */
+.wb-tree-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.wb-sec-head .wb-base-title {
+  display: flex;
+  align-items: center;
+}
+
 .wb-side-hint {
   margin: 4px 0 0;
   color: var(--muted);

@@ -1,7 +1,7 @@
 <section class="map-page">
   <header class="map-header">
     <div>
-      <h1 data-i18n="map.title">Mapa interativo</h1>
+      <h1 class="help-row"><span data-i18n="map.title">Mapa interativo</span><button type="button" class="help-tip" data-i18n-help="map.subtitleHelp">?</button></h1>
       <p class="map-subtitle" data-i18n="map.subtitle"></p>
     </div>
   </header>
@@ -16,13 +16,12 @@
       <h2 class="map-side-title" data-i18n="map.places">Locais (POIs)</h2>
       <div class="map-filters" id="map-kinds" role="group"></div>
 
-      <h2 class="map-side-title" data-i18n="map.tiers">Dificuldade</h2>
+      <h2 class="map-side-title help-row"><span data-i18n="map.tiers">Dificuldade</span><button type="button" class="help-tip" data-i18n-help="map.tierHint">?</button></h2>
       <div class="map-filters" id="map-tiers" role="group"></div>
-      <p class="map-hint" data-i18n="map.tierHint"></p>
 
-      <h2 class="map-side-title" data-i18n="map.myMarkers">Meus marcadores</h2>
+      <h2 class="map-side-title help-row"><span data-i18n="map.myMarkers">Meus marcadores</span><button type="button" class="help-tip" data-i18n-help="map.hint">?</button></h2>
       <button type="button" class="map-btn primary" id="map-add" aria-pressed="false" data-i18n="map.add">+ Adicionar marcador</button>
-      <p class="map-hint" id="map-hint" data-i18n="map.hint"></p>
+      <p class="map-hint" id="map-hint" data-i18n="map.hintAdding" hidden></p>
       <ul class="map-markers" id="map-markers"></ul>
 
       <p class="map-hint map-coords" id="map-coords"></p>

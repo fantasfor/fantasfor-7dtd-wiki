@@ -377,7 +377,9 @@ export async function initMapPage(root, params) {
     adding = on;
     addBtn.setAttribute('aria-pressed', String(on));
     canvas.classList.toggle('is-adding', on);
-    hint.textContent = t(on ? 'map.hintAdding' : 'map.hint');
+    // a instrução fica no "?" ao lado de "Meus marcadores"; aqui só o aviso enquanto está adicionando
+    hint.textContent = t('map.hintAdding');
+    hint.hidden = !on;
   };
   addBtn.addEventListener('click', () => setAdding(!adding));
   map.on('click', (e) => {

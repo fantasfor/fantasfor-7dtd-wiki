@@ -6,6 +6,7 @@ import { initFavorites, initHomeFavGrid } from './favorites.js';
 // conta (login Google), Comunidade, Tier List e Servidores (coleções 7dtd_* no Firebase)
 import { initCloud, mountAccountWidget } from './cloud.js';
 import { setupSidebarSearch } from './search.js';
+import { initHelpTips } from './help-tip.js';
 
 const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 
@@ -384,6 +385,7 @@ async function init() {
   sortSidebar();
   renderFooter();
   initUI();
+  initHelpTips(); // ícones "?" de ajuda em todas as páginas
   setupLangSwitch();
   setupSidebarSearch();
   initFavorites(); // estrela nos botões da barra lateral + categoria Favoritos

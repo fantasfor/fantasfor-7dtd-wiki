@@ -1,19 +1,8 @@
 <section class="items-page db-page commands-page">
   <div class="items-header">
-    <h1 data-i18n="cmd.title">Comandos de console</h1>
+    <h1 class="help-row"><span data-i18n="cmd.title">Comandos de console</span><button type="button" class="help-tip" data-i18n-help-html="cmd.how1|cmd.how2|cmd.how3|cmd.how4">?</button></h1>
     <p class="items-subtitle" data-i18n="cmd.subtitle">Todos os comandos de console e de admin do jogo, lidos dos arquivos do jogo.</p>
   </div>
-
-  <section class="cmd-how">
-    <h2 data-i18n="cmd.howTitle">Como usar</h2>
-    <ol>
-      <li data-i18n-html="cmd.how1">Aperte <strong>F1</strong> no jogo para abrir o console.</li>
-      <li data-i18n-html="cmd.how2">Digite o comando e os valores separados por espaço e aperte Enter. Ex.: <code>settime day</code>.</li>
-      <li data-i18n-html="cmd.how3">Jogando sozinho você pode usar todos. No servidor, os marcados <strong>Só admin</strong> precisam de permissão de admin (comando <code>admin</code> ou arquivo serveradmin.xml).</li>
-      <li data-i18n-html="cmd.how4"><code>help comando</code> mostra a ajuda do próprio jogo. Nomes de itens e criaturas: <code>listitems</code> e <code>se</code>.</li>
-    </ol>
-  </section>
-
   <div class="cmd-search">
     <input type="search" id="cmd-search" class="items-search-input" placeholder="Buscar comando..." data-i18n-placeholder="cmd.search" aria-label="Buscar comando" data-i18n-aria="cmd.search" autocomplete="off" />
     <div class="cmd-examples" id="cmd-examples"></div>

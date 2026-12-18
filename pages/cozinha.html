@@ -6,17 +6,15 @@
 
   <div class="cook-kitchen">
     <section class="cook-panel" aria-labelledby="ckToolsTitle">
-      <h2 id="ckToolsTitle" data-ck="toolsTitle"></h2>
-      <p class="cook-hint" data-ck="toolsHint"></p>
+      <h2 id="ckToolsTitle" class="help-row"><span data-ck="toolsTitle"></span><button type="button" class="help-tip" data-ck-help="toolsHint">?</button></h2>
       <div class="cook-toggle-list" id="ckTools"></div>
     </section>
 
     <section class="cook-panel" aria-labelledby="ckHaveTitle">
       <div class="cook-panel-head">
-        <h2 id="ckHaveTitle" data-ck="haveTitle"></h2>
+        <h2 id="ckHaveTitle" class="help-row"><span data-ck="haveTitle"></span><button type="button" class="help-tip" data-ck-help="haveHint">?</button></h2>
         <span class="cook-panel-count" id="ckHaveCount"></span>
       </div>
-      <p class="cook-hint" data-ck="haveHint"></p>
       <input type="search" id="ckHaveSearch" class="items-search-input cook-mini-search" autocomplete="off" />
       <div id="ckHave"></div>
       <div class="cook-panel-actions">
@@ -27,10 +25,9 @@
 
     <section class="cook-panel" aria-labelledby="ckLearnTitle">
       <div class="cook-panel-head">
-        <h2 id="ckLearnTitle" data-ck="learnTitle"></h2>
+        <h2 id="ckLearnTitle" class="help-row"><span data-ck="learnTitle"></span><button type="button" class="help-tip" data-ck-help="learnHint">?</button></h2>
         <span class="cook-panel-count" id="ckLearnCount"></span>
       </div>
-      <p class="cook-hint" data-ck="learnHint"></p>
       <label class="cook-mag">
         <img src="assets/img/ui/fork.webp" alt="" width="28" height="28" />
         <span data-ck="magLabel"></span>

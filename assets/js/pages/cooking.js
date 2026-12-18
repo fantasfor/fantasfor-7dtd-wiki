@@ -193,6 +193,8 @@ export async function initCookingPage(root, params) {
 
   // textos fixos da página
   root.querySelectorAll('[data-ck]').forEach((el) => { el.textContent = ck(el.dataset.ck); });
+  // "?" de ajuda ao lado de cada painel (help-tip.js)
+  root.querySelectorAll('[data-ck-help]').forEach((el) => { el.dataset.help = ck(el.dataset.ckHelp); el.setAttribute('aria-label', t('site.help')); });
   $('#ckSearch').placeholder = ck('search');
   $('#ckSearch').setAttribute('aria-label', ck('search'));
   $('#ckHaveSearch').placeholder = ck('haveSearch');

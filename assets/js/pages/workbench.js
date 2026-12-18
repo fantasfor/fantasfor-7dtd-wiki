@@ -6,6 +6,7 @@
 //   (padrão 1 s; craft-times.json, gerado por tools/build_craft_times.py). Tempo base, sem bônus de perks/livros.
 import { t, pick, addStrings } from '../i18n.js';
 import { loadData, loadIndex, esc, normalize, iconImg, fmtNum, tierBadge } from '../data.js';
+import { helpTip, setHelp } from '../help-tip.js';
 
 addStrings({
   pt: {
@@ -176,7 +177,7 @@ export async function initWorkbenchPage(root, params) {
     const qty = Math.max(1, Math.min(999, Number(qtyEl.value) || 1));
     const tree = `<ul class="wb-branch wb-root"><li class="wb-node">${itemNode(current, qty, 0, new Set())}</li></ul>`;
     titleEl.textContent = `${name(current)} ×${qty}`;
-    hintEl.textContent = t('wb.treeHint');
+    setHelp(hintEl, t('wb.treeHint'));
     const sc0 = treeArea.querySelector('.wb-tree-scroll');
     const keep = sc0 ? { l: sc0.scrollLeft, t: sc0.scrollTop, y: window.scrollY } : null;
     treeArea.innerHTML = `<div class="wb-tree-scroll"><div class="wb-tree">${tree}</div></div>`;
@@ -205,9 +206,9 @@ export async function initWorkbenchPage(root, params) {
           : `<p class="wb-sum-line">${esc(t('wbc.nothing'))}</p>`}
       </section>
       <section>
-        <div class="wb-sec-head"><h3 class="wb-base-title">${esc(t('wbc.raw'))}</h3>
+        <div class="wb-sec-head"><h3 class="wb-base-title">${esc(t('wbc.raw'))}${missingAny ? helpTip(t('wbc.rawHint')) : ''}</h3>
           ${Object.keys(have).length ? `<button type="button" class="tier-btn wb-clear" data-clear-have>${esc(t('wbc.clearHave'))}</button>` : ''}</div>
-        <p class="wb-side-hint">${esc(missingAny ? t('wbc.rawHint') : t('wbc.allSet'))}</p>
+        ${missingAny ? '' : `<p class="wb-side-hint">${esc(t('wbc.allSet'))}</p>`}
         <div class="wb-raw">
           <div class="wb-raw-head"><span></span><span>${esc(t('wbc.need'))}</span><span>${esc(t('wbc.have'))}</span><span>${esc(t('wbc.missing'))}</span></div>
           ${rawList.map((x) => `<div class="wb-raw-row${x.n > x.h ? ' is-missing' : ' is-ok'}">
@@ -219,8 +220,7 @@ export async function initWorkbenchPage(root, params) {
         </div>
       </section>
       ${stepList.length || haveOnly.length ? `<section>
-        <h3 class="wb-base-title">${esc(t('wbc.steps'))}</h3>
-        <p class="wb-side-hint">${esc(t('wbc.stepsHint'))}</p>
+        <div class="wb-sec-head"><h3 class="wb-base-title">${esc(t('wbc.steps'))}${helpTip(t('wbc.stepsHint'))}</h3></div>
         <div class="wb-raw wb-steps">
           ${stepList.map(([id, x]) => `<div class="wb-raw-row wb-step-row">
             <button type="button" class="wb-item" data-item-link="${esc(id)}">${iconImg(items.get(id), 'wb-icon')}<span class="wb-name">${esc(name(id))}<small>${esc(benchName(x.bench))} · ${esc(t('wbc.stepN', { n: x.crafts, t: fmtTime(x.secs) }))}</small></span></button>

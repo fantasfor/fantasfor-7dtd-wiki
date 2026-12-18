@@ -47,7 +47,7 @@ addStrings({
 
     'tier.eyebrow': '7 Days to Die Fantasfor Wiki',
     'tier.title': 'Tier List',
-    'tier.subtitle': 'Organize armas, armaduras, perks e mods por nível, de A (melhor) a E. Arraste os ícones para as linhas ou toque no ícone e depois na linha.',
+    'tier.subtitle': 'Organize armas, armaduras, perks e mods por nível, de A (melhor) a E.',
     'tier.mine': 'Minha tier list',
     'tier.community': 'Comunidade',
     'tier.weapons': 'Armas',
@@ -295,7 +295,7 @@ addStrings({
 
     'tier.eyebrow': '7 Days to Die Fantasfor Wiki',
     'tier.title': 'Tier List',
-    'tier.subtitle': 'Rank weapons, armor, perks and mods from A (best) to E. Drag the icons into the rows, or tap an icon and then a row.',
+    'tier.subtitle': 'Rank weapons, armor, perks and mods from A (best) to E.',
     'tier.mine': 'My tier list',
     'tier.community': 'Community',
     'tier.weapons': 'Weapons',

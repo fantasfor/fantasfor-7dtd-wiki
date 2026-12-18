@@ -9,6 +9,7 @@ import { loadFirebase, getUser, onUser, requireUser, publicName, publicPhoto, CO
 import { summarize } from '../ratings.js';
 import { bindReviews, score, docTime, bindModal } from '../social.js';
 import { bindInfoTip, hideInfoTip } from '../info-tip.js';
+import { helpTip } from '../help-tip.js';
 import {
   RANKS, RANK_NAMES, CATEGORIES, CATEGORY_LABEL, loadTierCatalog, tierTile, rankHead, tierCardHtml, tierViewerHtml, tierLink
 } from '../tier-shared.js';
@@ -66,8 +67,7 @@ export async function initTierListPage(root, params) {
     const place = placements[category];
     const q = normalize(poolSearch.value.trim());
     const free = list.filter((e) => !place[e.id] && (!q || normalize(e.name).includes(q)));
-    pool.innerHTML = `<h2>${esc(t(`tier.pool.${category}`))} <span class="tier-muted">(${free.length})</span></h2>
-      <p class="tier-muted tier-pool-hint">${esc(t('tier.poolHint'))}</p>
+    pool.innerHTML = `<h2>${esc(t(`tier.pool.${category}`))} <span class="tier-muted">(${free.length})</span>${helpTip(t('tier.poolHint'))}</h2>
       <div class="tier-armor-grid" data-pool="1">${free.map(tile).join('')}</div>`;
     board.innerHTML = RANKS.map(({ name, color }) => `
       <section class="tier-row" data-rank="${name}" style="--tier-color:${color}">

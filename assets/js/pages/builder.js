@@ -12,6 +12,7 @@ import { mountSkills } from '../skills-ui.js';
 import { getUser, publicName, loadFirebase, COLL } from '../cloud.js';
 import { publishBuild, pubMap } from './builds-community.js';
 import { shareButton } from '../social.js';
+import { helpTip } from '../help-tip.js';
 
 const STORAGE = '7dtd-builds';
 const SLOTS = ['Head', 'Chest', 'Hands', 'Feet'];
@@ -175,12 +176,11 @@ export async function initBuilderPage(root, params) {
     const installed = b.mods[key] || [];
     const list = modsFor(id).map((m) => ({ m, c: modCheck(m, id, installed), on: installed.includes(m.id) }))
       .sort((x, y) => (y.on - x.on) || (y.c.ok - x.c.ok) || name(x.m.id).localeCompare(name(y.m.id)));
-    return `<div class="mod-pick-head"><img src="${GEAR_ICON}" alt="" /><strong>${esc(name(id))}</strong><small>${esc(t('bm.modSlots', { a: installed.length, b: modSlots(id) }))}</small></div>
+    return `<div class="mod-pick-head"><img src="${GEAR_ICON}" alt="" /><strong>${esc(name(id))}</strong><small>${esc(t('bm.modSlots', { a: installed.length, b: modSlots(id) }))}</small>${helpTip(t('bm.modHint'))}</div>
       <div class="picker-results" style="display:contents">
         ${list.map(({ m, c, on }) => `<button type="button" class="armor-picker-option${on ? ' is-current' : ''}${!on && !c.ok ? ' is-off' : ''}" data-mod="${esc(m.id)}"
           data-tip="item:${esc(m.id)}" data-tip-note="${esc(on ? t('bm.modRemove') : c.ok ? '' : c.why)}" aria-label="${esc(name(m.id))}">${icon(m.id) ? `<img src="${esc(icon(m.id))}" alt="" />` : esc(name(m.id).slice(0, 3))}</button>`).join('')}
-      </div>
-      <p class="mod-pick-hint">${esc(t('bm.modHint'))}</p>`;
+      </div>`;
   }
   function closePicker() { if (open) { open.el.hidden = true; open = null; } }
   function openPicker(kind, key, anchor) {
@@ -451,9 +451,7 @@ export async function initBuilderPage(root, params) {
       ${consum.length ? `<div class="bm-status-block"><h3>${esc(t('bm.foodEffects'))}</h3><ul class="stat-list">
         ${Object.entries(fsum).filter(([, v]) => v).map(([k, v]) => line(t(`foods.${k}`), `+${esc(v)}`)).join('')}</ul>
         ${buffs.size ? buffBlock([...buffs.values()], { compact: true }) : ''}</div>` : ''}
-      ${setCards ? `<div class="bm-status-block"><h3>${esc(t('bm.setBonus'))}</h3><div class="set-bonus-panel">${setCards}</div></div>` : ''}
-      <p class="bm-status-note">${esc(t('bm.statusNote'))}</p>
-    </div>`;
+      ${setCards ? `<div class="bm-status-block"><h3>${esc(t('bm.setBonus'))}</h3><div class="set-bonus-panel">${setCards}</div></div>` : ''}    </div>`;
   }
 
   function renderHeader() {

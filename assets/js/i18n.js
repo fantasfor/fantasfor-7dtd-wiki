@@ -13,6 +13,7 @@ const STRINGS = {
     'site.noResults': 'Nenhum resultado',
     'site.loading': 'Carregando...',
     'site.lang': 'Idioma',
+    'site.help': 'Ajuda',
 
     'nav.intro': 'Introdução',
     'nav.tools': 'Ferramentas',
@@ -365,7 +366,8 @@ const STRINGS = {
     'nav.map': 'Mapa interativo',
     'search.kind.place': 'Local no mapa',
     'map.title': 'Mapa interativo — Navezgane',
-    'map.subtitle': 'O mapa fixo do jogo, desenhado a partir dos arquivos do mundo, com todos os POIs, comerciantes e a dificuldade de cada lugar. Arraste para mover e use a roda do mouse para dar zoom.',
+    'map.subtitle': 'O mapa fixo do jogo, desenhado a partir dos arquivos do mundo, com todos os POIs, comerciantes e a dificuldade de cada lugar.',
+    'map.subtitleHelp': 'Arraste para mover e use a roda do mouse para dar zoom. No celular, arraste com um dedo e use dois dedos para dar zoom.',
     'map.search': 'Buscar local ou item (ex.: Trader Jen, KV-47)...',
     'map.resPlaces': 'Locais',
     'map.resItems': 'Itens (onde encontrar)',
@@ -741,6 +743,7 @@ const STRINGS = {
     'site.noResults': 'No results',
     'site.loading': 'Loading...',
     'site.lang': 'Language',
+    'site.help': 'Help',
 
     'nav.intro': 'Introduction',
     'nav.tools': 'Tools',
@@ -1093,7 +1096,8 @@ const STRINGS = {
     'nav.map': 'Interactive map',
     'search.kind.place': 'Map location',
     'map.title': 'Interactive map — Navezgane',
-    'map.subtitle': "The game's fixed map, drawn from the world files, with every POI, trader and each location's difficulty. Drag to move and use the mouse wheel to zoom.",
+    'map.subtitle': "The game's fixed map, drawn from the world files, with every POI, trader and each location's difficulty.",
+    'map.subtitleHelp': 'Drag to move and use the mouse wheel to zoom. On phones, drag with one finger and pinch with two fingers to zoom.',
     'map.search': 'Search a location or item (e.g. Trader Jen, KV-47)...',
     'map.resPlaces': 'Locations',
     'map.resItems': 'Items (where to find)',
@@ -1534,6 +1538,10 @@ export function applyI18n(root = document) {
   root.querySelectorAll('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
   root.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
   root.querySelectorAll('[data-i18n-alt]').forEach((el) => { el.alt = t(el.dataset.i18nAlt); });
+  // ícone "?" de ajuda (help-tip.js): uma ou mais chaves separadas por "|" viram parágrafos do balão
+  const keys = (s) => s.split('|').map((k) => t(k.trim())).join('\n');
+  root.querySelectorAll('[data-i18n-help]').forEach((el) => { el.dataset.help = keys(el.dataset.i18nHelp); el.setAttribute('aria-label', t('site.help')); });
+  root.querySelectorAll('[data-i18n-help-html]').forEach((el) => { el.dataset.helpHtml = keys(el.dataset.i18nHelpHtml); el.setAttribute('aria-label', t('site.help')); });
 }
 
 document.documentElement.lang = current === 'pt' ? 'pt-BR' : 'en';

@@ -4,6 +4,7 @@
 // O que é escolha (material sugerido, pilares, armadilhas por fase) aparece com o selo "Dica".
 import { getLang, pick } from '../i18n.js';
 import { loadData, esc, fmtNum } from '../data.js';
+import { helpTip } from '../help-tip.js';
 
 const S = {
   pt: {
@@ -60,12 +61,11 @@ export async function initPlanner(el, { data, items, chip, chips, matIcon, param
   const wallMats = data.path.map((id) => byId.get(id)).filter((m) => m && m.id !== 'frameShapes');
   const res = new Map((data.resources || []).map((r) => [r.id, r]));
   const badge = (tip) => `<span class="bg-badge${tip ? ' is-tip' : ''}">${esc(T(tip ? 'tip' : 'fact'))}</span>`;
-  const num = (id, label, v, min, max) => `<label class="bp-field"><span>${esc(label)}</span><input type="number" id="${id}" value="${v}" min="${min}" max="${max}" inputmode="numeric" class="items-search-input" /></label>`;
+  const num = (id, label, v, min, max, help = '') => `<label class="bp-field"><span>${esc(label)}${help}</span><input type="number" id="${id}" value="${v}" min="${min}" max="${max}" inputmode="numeric" class="items-search-input" /></label>`;
 
-  el.innerHTML = `<p class="bg-small">${esc(T('intro'))}</p>
-    <div class="bp-grid">
+  el.innerHTML = `<div class="bp-grid">
       <form class="bp-form">
-        ${num('bp-gs', T('gs'), Number(params.get('gs')) || 60, 1, 5000)}
+        ${num('bp-gs', T('gs'), Number(params.get('gs')) || 60, 1, 5000, helpTip(T('intro')))}
         <div class="bp-row">${num('bp-lv', T('orLevel'), '', 1, 300)}${num('bp-day', T('day'), '', 1, 9999)}</div>
         <p class="bg-small" id="bp-gs-calc"></p>
         <h3>${esc(T('base'))}</h3>
