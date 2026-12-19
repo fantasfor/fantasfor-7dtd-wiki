@@ -1,7 +1,7 @@
 // Itens e Receitas: todos os itens, com a receita de cada um (materiais e estação) no próprio cartão.
 // A página Mods (#mods) usa esta mesma lista, presa na categoria "mod".
 import { t, tCount, pick, getLang } from '../i18n.js';
-import { loadData, esc, normalize, fmtNum, categoryLabel, iconImg, openItemModal, recipeBlock, tierBadge, ingredientChip } from '../data.js';
+import { loadData, esc, normalize, fmtNum, fmtDuration, categoryLabel, iconImg, openItemModal, recipeBlock, tierBadge, ingredientChip } from '../data.js';
 import { setupCompare } from '../compare.js';
 
 // comparação de mods: atributos em que "menor é melhor" (dispersão, coice, desgaste, gasto de vigor, barulho, recarga do drone)
@@ -93,6 +93,26 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
     });
   }
 
+  // rodapé do cartão: uma linha de dados (Tempo · Pilha · Valor), o que dá ao reciclar e o botão da bancada
+  // (a bancada é a calculadora com a árvore de fabricação, os materiais brutos e o tempo)
+  function foot(it, r, rs) {
+    const stats = [
+      r?.time ? [t('common.craftTime'), fmtDuration(r.time)] : null,
+      it.stack ? [t('common.stack'), it.stack] : null,
+      it.value ? [t('common.value'), fmtNum(it.value, 0)] : null,
+    ].filter(Boolean);
+    const sc = scrap[it.id];
+    // reserva enquanto o navegador ainda guarda um i18n.js antigo, sem a chave nova
+    const benchLabel = t('items.openBench') === 'items.openBench' ? (getLang() === 'en' ? 'Open in the workbench' : 'Abrir na bancada') : t('items.openBench');
+    if (!stats.length && !sc && !rs.length) return '';
+    return `
+        <div class="item-card-foot">
+          ${stats.length ? `<dl class="item-card-stats">${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
+          ${sc ? `<div class="item-card-scrap"><span class="item-card-scrap-label">${esc(t('scrap.short'))}</span>${ingredientChip(byId, sc[0], sc[1])}</div>` : ''}
+          ${rs.length ? `<div class="item-card-actions"><a class="item-card-bench" href="#bancada?item=${encodeURIComponent(it.id)}" title="${esc(t('items.seeTree'))}">${esc(benchLabel)}</a></div>` : ''}
+        </div>`;
+  }
+
   function card(it) {
     const desc = pick(it, 'desc');
     const rs = recipesOf.get(it.id) || [];
@@ -109,12 +129,7 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
         ${r ? recipeBlock(r, byId, benches) : `<div class="item-card-body">${desc ? `<p class="item-card-description">${esc(desc)}</p>` : ''}</div>`}
         ${it.compat?.length ? `<div class="mod-compat"><span class="creature-drops-title">${esc(t('items.installs'))} (${it.compat.length})</span>
           <div class="mod-compat-list">${it.compat.slice(0, 14).map((id) => `<a href="#" class="mod-compat-chip" data-item-link="${esc(id)}" title="${esc(pick(byId.get(id), 'name'))}">${iconImg(byId.get(id), 'ing-icon')}</a>`).join('')}${it.compat.length > 14 ? `<button type="button" class="mod-compat-more" data-item-id="${esc(it.id)}">+${it.compat.length - 14}</button>` : ''}</div></div>` : ''}
-        <div class="item-card-meta item-card-meta-pad">
-          ${it.stack ? `<span>${esc(t('common.stack'))} <strong>${esc(it.stack)}</strong></span>` : ''}
-          ${it.value ? `<span>${esc(t('common.value'))} <strong>${esc(fmtNum(it.value, 0))}</strong></span>` : ''}
-          ${scrap[it.id] ? `<span class="item-card-scrap">${esc(t('scrap.short'))} ${ingredientChip(byId, scrap[it.id][0], scrap[it.id][1])}</span>` : ''}
-          ${rs.length ? `<a class="item-card-tree" href="#bancada?item=${encodeURIComponent(it.id)}">${esc(t('items.seeTree'))}</a>` : ''}
-        </div>
+        ${foot(it, r, rs)}
         ${cmp ? cmp.button(it.id) : ''}
       </article>`;
   }

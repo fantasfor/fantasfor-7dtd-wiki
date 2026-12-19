@@ -23,7 +23,7 @@ const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 // página -> função de inicialização (recebe o elemento raiz e os parâmetros da URL)
 // módulos das páginas: cada um só é baixado quando a página abre (antes vinham todos juntos com o main.js)
 const pageModule = (path, name) => (...args) => import(path).then((m) => m[name](...args));
-const page_initItemsPage = pageModule('./pages/items.js', 'initItemsPage');
+const page_initItemsPage = pageModule('./pages/items.js?v=7d-25', 'initItemsPage');
 const page_initWorkbenchPage = pageModule('./pages/workbench.js', 'initWorkbenchPage');
 const page_initWeaponsPage = pageModule('./pages/weapons.js', 'initWeaponsPage');
 const page_initArmorsPage = pageModule('./pages/armors.js', 'initArmorsPage');
