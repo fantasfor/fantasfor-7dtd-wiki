@@ -35,7 +35,7 @@ const page_initMapPage = pageModule('./pages/map.js', 'initMapPage');
 const page_initGunsmithPage = pageModule('./pages/gunsmith.js', 'initGunsmithPage');
 const page_initSupportPage = pageModule('./pages/support.js?v=7d-25', 'initSupportPage');
 const page_initBuilderPage = pageModule('./pages/builder.js?v=7d-25', 'initBuilderPage');
-const page_initReportPage = pageModule('./pages/report.js', 'initReportPage');
+const page_initReportPage = pageModule('./pages/report.js?v=rf1', 'initReportPage');
 const page_initConstructionPage = pageModule('./pages/construction.js', 'initConstructionPage');
 const page_initCookingPage = pageModule('./pages/cooking.js', 'initCookingPage');
 const page_initTradersPage = pageModule('./pages/traders.js', 'initTradersPage');
