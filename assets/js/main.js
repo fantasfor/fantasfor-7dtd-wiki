@@ -7,6 +7,16 @@ import { initFavorites, initHomeFavGrid } from './favorites.js';
 import { initCloud, mountAccountWidget } from './cloud.js';
 import { setupSidebarSearch } from './search.js';
 import { initHelpTips } from './help-tip.js';
+import { initSidebarCollapse } from './sidebar-collapse.js';
+
+// ícone de cada página na barra recolhida: os mesmos da navegação rápida da página inicial
+// (as páginas sem cartão lá usam o ícone de reserva de sidebar-collapse.js)
+const NAV_ICONS = {
+  itens: 'itens', bancada: 'bancada', mapa: 'mapa', 'builder-maker': 'builder-maker', 'bancada-armas': 'bancada-armas',
+  armas: 'armas', armaduras: 'armaduras', alimentos: 'alimentos', zumbis: 'zumbis', animais: 'animais',
+  habilidades: 'habilidades', 'livros-revistas': 'livros', apoie: 'apoie', mods: 'mods', reportar: 'reportar'
+};
+const navIcon = (p) => (NAV_ICONS[p] ? `assets/img/home-icons/${NAV_ICONS[p]}.webp?v=w1` : '');
 
 const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 
@@ -373,6 +383,7 @@ function initHome(root) {
 
 // ------------------------------------------------------------------ início
 async function init() {
+  initSidebarCollapse({ key: '7dtd-sidebar-collapsed', t, icon: navIcon }); // botão de recolher a barra lateral
   const sidebarTarget = document.querySelector('#site-sidebar');
   if (sidebarTarget) {
     try {
