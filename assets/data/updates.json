@@ -1,5 +1,37 @@
 [
   {
+    "version": "1.0.2",
+    "date": "2026-12-19",
+    "pt": {
+      "added": [
+        "Link para a nova wiki do Guild Wars 2"
+      ],
+      "changed": [
+        "Bancada de trabalho: abre no último item que você viu, o campo de busca se chama \"Nome do item\" e dá para arrastar a árvore um pouco além das bordas",
+        "Bancada de trabalho: a roda do mouse sobre a árvore agora aproxima e afasta (zoom) no ponto do cursor; arrastar continua movendo",
+        "Bancada de trabalho: nova caixa \"Árvore recolhida\" (fica salva): marcada, todo item abre mostrando só o item final e os materiais diretos; cada item com materiais tem um botão + e − para abrir ou fechar aquele ramo, e o botão \"Expandir árvore\" / \"Recolher árvore\" abre ou fecha tudo de uma vez",
+        "Instruções de uso (como \"Digite o nome\", \"Arraste para mover\" e a caixa \"Como usar\" dos Comandos) viraram um ícone \"?\" ao lado do título ou campo: passe o mouse, use o Tab ou toque para ler. Mudou em Bancada de trabalho, Mapa, Armaduras, Comandos, Cozinha, Habilidades, Builder Maker, Tier List, Servidores, Apoie e no Planejador contra horda"
+      ],
+      "fixed": [
+        "Clicar num resultado da busca às vezes abria a página vazia"
+      ]
+    },
+    "en": {
+      "added": [
+        "Link to the new Guild Wars 2 wiki"
+      ],
+      "changed": [
+        "Workbench: opens on the last item you viewed, the search field is called \"Item name\" and the tree can be dragged a bit past its edges",
+        "Workbench: the mouse wheel over the tree now zooms in and out at the cursor; dragging still moves it",
+        "Workbench: new \"Collapsed tree\" box (saved): when checked, every item opens showing only the final item and its direct materials; each item with materials has a + and − button to open or close that branch, and the \"Expand tree\" / \"Collapse tree\" button opens or closes everything at once",
+        "Usage instructions (like \"Type the name\", \"Drag to move\" and the Commands \"How to use\" box) became a \"?\" icon next to the title or field: hover, Tab to it or tap to read. Changed on Workbench, Map, Armor, Commands, Cooking, Perks, Builder Maker, Tier List, Servers, Support and the Horde base planner"
+      ],
+      "fixed": [
+        "Clicking a search result sometimes opened an empty page"
+      ]
+    }
+  },
+  {
     "version": "1.0.1",
     "date": "2026-12-02",
     "pt": {
@@ -10,24 +42,17 @@
         "Bancada de trabalho virou calculadora de fabricação, no formato da Bancada do Soulmask: busca e quantidade à esquerda e a árvore à direita, cabendo na tela; resumo com tempo total (tempo base do jogo) e as bancadas/estações usadas; materiais brutos com \"Tenho\" e \"Falta\"; etapas intermediárias, e o que você já tem não é fabricado de novo",
         "Botão \"Compartilhar\" nas builds e tier lists publicadas (janela de detalhe) e no Builder Maker: copia uma mensagem pronta para o Discord com título, autor, estrelas e o link direto; no celular abre o compartilhar do aparelho",
         "Modo comparar em Armas, Mods e Comidas e remédios: botão \"Comparar\" nos cartões, barra fixa embaixo com os escolhidos (até 4) e tabela lado a lado por qualidade, com o melhor valor em verde e o pior em vermelho",
-        "Guia de construção: nova aba \"Planejador contra horda\": informe o gamestage (ou nível e dia) e o tamanho da base e veja a horda desse estágio, o material sugerido para paredes e pilares, quantos blocos, o custo e as armadilhas (dano, energia e HP do jogo); o que é opinião vem marcado como Dica. A página Horda tem um botão para abrir o planejador no mesmo gamestage",
-        "Link para a nova wiki do Guild Wars 2"
+        "Guia de construção: nova aba \"Planejador contra horda\": informe o gamestage (ou nível e dia) e o tamanho da base e veja a horda desse estágio, o material sugerido para paredes e pilares, quantos blocos, o custo e as armadilhas (dano, energia e HP do jogo); o que é opinião vem marcado como Dica. A página Horda tem um botão para abrir o planejador no mesmo gamestage"
       ],
       "changed": [
-        "Bancada de trabalho: abre no último item que você viu, o campo de busca se chama \"Nome do item\" e dá para arrastar a árvore um pouco além das bordas",
-        "Bancada de trabalho: a roda do mouse sobre a árvore agora aproxima e afasta (zoom) no ponto do cursor; arrastar continua movendo",
-        "Bancada de trabalho: nova caixa \"Árvore recolhida\" (fica salva): marcada, todo item abre mostrando só o item final e os materiais diretos; cada item com materiais tem um botão + e − para abrir ou fechar aquele ramo, e o botão \"Expandir árvore\" / \"Recolher árvore\" abre ou fecha tudo de uma vez",
         "Busca da barra lateral acha qualquer coisa do site: itens, receitas, mods, zumbis, animais, POIs, comerciantes, perks, livros e revistas, comandos e páginas, agrupados por tipo com ícone; aceita palavra sem acento, pedaço da palavra e pequenos erros de digitação",
         "Livros e Revistas viraram uma página só, \"Livros e revistas\", com filtro Todos / Livros / Revistas, a mesma busca e dica decorada nos ícones; os links antigos de Livros e de Revistas continuam funcionando e já abrem no filtro certo",
         "Site mais leve, principalmente no celular: cada página baixa só o código dela, a página inicial não baixa mais as listas inteiras de itens e perks, o clique num POI do Mapa baixa só os dados daquele POI e a lista de POIs deixa o detalhe para o \"Mostrar mais\" (a página inicial caiu de 1,9 MB para 0,6 MB)",
         "Segurança: proteção extra no site (política de conteúdo) que só deixa carregar scripts e conexões dos serviços que o site usa",
         "Segurança: notícias de fora (Steam e feeds) só abrem links e imagens seguros (https)",
-        "Segurança: limite de publicações por pessoa (até 20 builds e 5 servidores), o nome e a foto do autor vêm da conta Google e as listas carregam em partes menores",
-        "Instruções de uso (como \"Digite o nome\", \"Arraste para mover\" e a caixa \"Como usar\" dos Comandos) viraram um ícone \"?\" ao lado do título ou campo: passe o mouse, use o Tab ou toque para ler. Mudou em Bancada de trabalho, Mapa, Armaduras, Comandos, Cozinha, Habilidades, Builder Maker, Tier List, Servidores, Apoie e no Planejador contra horda"
+        "Segurança: limite de publicações por pessoa (até 20 builds e 5 servidores), o nome e a foto do autor vêm da conta Google e as listas carregam em partes menores"
       ],
-      "fixed": [
-        "Clicar num resultado da busca às vezes abria a página vazia"
-      ]
+      "fixed": []
     },
     "en": {
       "added": [
@@ -37,24 +62,17 @@
         "The Workbench became a crafting calculator, laid out like the Soulmask Workbench: search and amount on the left, tree on the right, fitting the screen; summary with total time (base game time) and the stations used; raw materials with \"Have\" and \"Missing\"; intermediate steps, and what you already have is not crafted again",
         "\"Share\" button on published builds and tier lists (detail window) and in the Builder Maker: copies a ready Discord message with title, author, stars and the direct link; on phones it opens the device share sheet",
         "Compare mode in Weapons, Mods and Food & medicine: \"Compare\" button on the cards, a fixed bar at the bottom with the picks (up to 4) and a side-by-side table by quality, best value in green and worst in red",
-        "Building guide: new \"Horde base planner\" tab: enter the gamestage (or level and day) and the base size to see that stage's horde, the suggested wall and pillar material, block count, cost and traps (game damage, power and HP); opinions are marked as Tip. The Horde page has a button to open the planner at the same gamestage",
-        "Link to the new Guild Wars 2 wiki"
+        "Building guide: new \"Horde base planner\" tab: enter the gamestage (or level and day) and the base size to see that stage's horde, the suggested wall and pillar material, block count, cost and traps (game damage, power and HP); opinions are marked as Tip. The Horde page has a button to open the planner at the same gamestage"
       ],
       "changed": [
-        "Workbench: opens on the last item you viewed, the search field is called \"Item name\" and the tree can be dragged a bit past its edges",
-        "Workbench: the mouse wheel over the tree now zooms in and out at the cursor; dragging still moves it",
-        "Workbench: new \"Collapsed tree\" box (saved): when checked, every item opens showing only the final item and its direct materials; each item with materials has a + and − button to open or close that branch, and the \"Expand tree\" / \"Collapse tree\" button opens or closes everything at once",
         "The sidebar search finds anything on the site: items, recipes, mods, zombies, animals, POIs, traders, perks, books and magazines, commands and pages, grouped by type with icons; works without accents, with part of a word and with small typos",
         "Books and Magazines are now one page, \"Books & Magazines\", with an All / Books / Magazines filter, the same search and styled tooltips on the icons; the old Books and Magazines links still work and open on the right filter",
         "Lighter site, especially on phones: each page downloads only its own code, the home page no longer downloads the full item and perk lists, clicking a POI on the Map downloads only that POI's data and the POI list leaves details for \"Show more\" (the home page went from 1.9 MB to 0.6 MB)",
         "Security: extra site protection (content policy) that only loads scripts and connections from the services the site uses",
         "Security: outside news (Steam and feeds) only open safe links and images (https)",
-        "Security: posting limit per person (up to 20 builds and 5 servers), the author name and photo come from the Google account and lists load in smaller parts",
-        "Usage instructions (like \"Type the name\", \"Drag to move\" and the Commands \"How to use\" box) became a \"?\" icon next to the title or field: hover, Tab to it or tap to read. Changed on Workbench, Map, Armor, Commands, Cooking, Perks, Builder Maker, Tier List, Servers, Support and the Horde base planner"
+        "Security: posting limit per person (up to 20 builds and 5 servers), the author name and photo come from the Google account and lists load in smaller parts"
       ],
-      "fixed": [
-        "Clicking a search result sometimes opened an empty page"
-      ]
+      "fixed": []
     }
   },
   {
