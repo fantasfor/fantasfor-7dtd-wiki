@@ -100,10 +100,10 @@ export async function initSupportPage(root, params) {
       const r = await fetch(`${String(config.apiBase).replace(/\/$/, '')}/createDonation`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ amount: value, name: nameEl.value, message: msgEl.value, show: showEl.checked })
+        body: JSON.stringify({ amount: value, name: nameEl.value, message: msgEl.value, show: showEl.checked, site: '7dtd' })
       });
       const data = await r.json().catch(() => ({}));
-      if (!r.ok || !data.url) throw new Error(data.error || t('support.error'));
+      if (!r.ok || !data.url || !/^https:\/\//.test(data.url)) throw new Error(data.error || t('support.error'));
       window.location.href = data.url;
     } catch (err) {
       say(err.message || t('support.error'), 'error');

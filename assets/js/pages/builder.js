@@ -35,6 +35,22 @@ function upgrade(x) {
   if (!Array.isArray(b.seq)) b.seq = [];
   if (!Array.isArray(b.extraFood)) b.extraFood = [];
   if (!b.mods || typeof b.mods !== 'object') b.mods = {};
+  // a build pode vir de um link (#builder-maker?b=...): números viram números de verdade e listas ficam no formato
+  // esperado, para nada do link entrar cru no HTML (segurança: um "q" com aspas quebrava o link da bancada)
+  const int = (v, min, max, def) => { const n = Math.round(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : def; };
+  b.q = int(b.q, 1, 6, 6);
+  b.lvl = int(b.lvl, 1, 300, 50);
+  b.extra = int(b.extra, 0, 300, 0);
+  b.name = String(b.name || '').slice(0, 80);
+  b.desc = String(b.desc || '').slice(0, 2000);
+  ['att', 'perk', 'armor', 'food'].forEach((k) => { if (!b[k] || typeof b[k] !== 'object' || Array.isArray(b[k])) b[k] = {}; });
+  Object.keys(b.att).forEach((k) => { b.att[k] = int(b.att[k], 1, 10, 1); });
+  Object.keys(b.perk).forEach((k) => { b.perk[k] = int(b.perk[k], 0, 5, 0); });
+  b.seq = b.seq.filter((s) => Array.isArray(s) && (s[0] === 'a' || s[0] === 'p') && typeof s[1] === 'string')
+    .map(([k, id, lv]) => [k, id, int(lv, 1, 10, 1)]);
+  b.extraFood = b.extraFood.filter((x) => x && typeof x === 'object')
+    .map((x) => ({ id: String(x.id || ''), kind: String(x.kind || 'medical').replace(/[^a-z]/gi, '') }));
+  Object.keys(b.mods).forEach((k) => { b.mods[k] = Array.isArray(b.mods[k]) ? b.mods[k].map(String) : []; });
   return b;
 }
 
