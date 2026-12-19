@@ -10,6 +10,8 @@ Depois rode tools/build_seo.py: com o banner presente, as páginas passam a usar
 """
 from __future__ import annotations
 
+raise SystemExit("BANNER NOVO: o og-banner.jpg agora usa o logo novo (dez/2026). Este script faria o banner antigo; nao rode.")
+
 import sys
 from pathlib import Path
 
