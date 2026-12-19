@@ -85,7 +85,7 @@ def page(*, url, title, desc, image, crumbs, h1, sub, body, app_href, button):
 <meta property="og:url" content="{e(url)}">
 {f'<meta property="og:image" content="{e(SITE_URL + image)}">' if image else ''}
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/webp" href="../assets/img/game/workbench.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../assets/img/favicon-192.png"><link rel="apple-touch-icon" href="../assets/img/favicon-180.png">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{CSS}</style>
 </head>
