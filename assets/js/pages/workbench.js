@@ -432,7 +432,8 @@ export async function initWorkbenchPage(root, params) {
   // item da URL > último item visto (salvo no navegador)
   let lastItem = null;
   try { lastItem = localStorage.getItem('7dtd-wb-last'); } catch (e) { /* modo privado */ }
-  // item da URL > último item pesquisado > a própria Bancada de trabalho (padrão para quem nunca usou)
-  const startItem = [params.get('item'), lastItem, 'workbench'].find((x) => x && recipesOf.has(x));
+  // item da URL > último item pesquisado (só se tiver receita) > a própria Bancada de trabalho (padrão para quem
+  // nunca usou) > qualquer item fabricável: a página nunca abre vazia
+  const startItem = [params.get('item'), lastItem, 'workbench', craftable[0]?.it.id].find((x) => x && recipesOf.has(x));
   if (startItem) pickItem(startItem);
 }

@@ -24,7 +24,7 @@ const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 // módulos das páginas: cada um só é baixado quando a página abre (antes vinham todos juntos com o main.js)
 const pageModule = (path, name) => (...args) => import(path).then((m) => m[name](...args));
 const page_initItemsPage = pageModule('./pages/items.js?v=7d-25', 'initItemsPage');
-const page_initWorkbenchPage = pageModule('./pages/workbench.js', 'initWorkbenchPage');
+const page_initWorkbenchPage = pageModule('./pages/workbench.js?v=7d-27', 'initWorkbenchPage');
 const page_initWeaponsPage = pageModule('./pages/weapons.js', 'initWeaponsPage');
 const page_initArmorsPage = pageModule('./pages/armors.js', 'initArmorsPage');
 const page_initFoodsPage = pageModule('./pages/foods.js', 'initFoodsPage');
@@ -32,7 +32,7 @@ const page_initCreaturesPage = pageModule('./pages/creatures.js', 'initCreatures
 const page_initPerksPage = pageModule('./pages/perks.js', 'initPerksPage');
 const page_initBooksMagazinesPage = pageModule('./pages/books-magazines.js', 'initBooksMagazinesPage');
 const page_initMapPage = pageModule('./pages/map.js', 'initMapPage');
-const page_initGunsmithPage = pageModule('./pages/gunsmith.js', 'initGunsmithPage');
+const page_initGunsmithPage = pageModule('./pages/gunsmith.js?v=7d-27', 'initGunsmithPage');
 const page_initSupportPage = pageModule('./pages/support.js?v=7d-25', 'initSupportPage');
 const page_initBuilderPage = pageModule('./pages/builder.js?v=7d-25', 'initBuilderPage');
 const page_initReportPage = pageModule('./pages/report.js?v=rf1', 'initReportPage');

@@ -15,6 +15,8 @@ const STATS = [
   ['DegradationMax', 'int'], ['DegradationPerUse', 'low'], ['BurstRoundCount', 'int']
 ];
 const SHOWN = new Set(STATS.map(([s]) => s));
+const LAST_KEY = '7dtd-gs-last';              // última arma escolhida aqui
+const DEFAULT_WEAPON = 'gunHandgunT1Pistol';  // arma que abre para quem nunca usou
 
 export async function initGunsmithPage(root, params) {
   const search = root.querySelector('#gs-search');
@@ -209,6 +211,7 @@ export async function initGunsmithPage(root, params) {
     search.value = name(id);
     suggest.hidden = true;
     msgEl.textContent = '';
+    try { localStorage.setItem(LAST_KEY, id); } catch (e) { /* modo privado */ }   // abre nela na próxima visita
     render();
   }
   function addMod(id) {
@@ -264,5 +267,11 @@ export async function initGunsmithPage(root, params) {
     state.ammo = Math.min(Number(params.get('a')) || 0, (state.w.ammo?.length || 1) - 1);
     (params.get('m') || '').split(',').filter(Boolean).forEach(addMod);
     render();
-  } else render();
+    return;
+  }
+  // sem link: nunca abre vazia. Última arma vista aqui > último item da Bancada de trabalho, se for uma arma
+  // desta bancada > Pistola (padrão para quem nunca usou)
+  const last = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const start = [last(LAST_KEY), last('7dtd-wb-last'), DEFAULT_WEAPON, weapons[0]?.id].find((x) => x && wById.has(x));
+  if (start) setWeapon(start); else render();
 }

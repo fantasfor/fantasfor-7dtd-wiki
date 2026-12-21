@@ -1,5 +1,29 @@
 [
   {
+    "version": "1.0.3",
+    "date": "2026-12-21",
+    "pt": {
+      "added": [
+        "Comunidade: 3 builds feitas pela IA no Builder Maker (Atirador de Elite para armas de fogo, Esmaga-Crânios para corpo a corpo e Construtor Minerador para construção e sobrevivência), cada uma com atributos, perks na ordem, armadura, armas com mods, consumíveis e explicação de como jogar, e 4 tier lists da IA (Armas, Armaduras, Perks e Mods); todas com \"(IA)\" no nome"
+      ],
+      "changed": [
+        "Bancada de armas: nunca abre vazia; abre na última arma que você viu ou, para quem nunca usou, na Pistola",
+        "Bancada de trabalho: se o último item visto não tiver receita, abre na própria Bancada de trabalho em vez de ficar vazia"
+      ],
+      "fixed": []
+    },
+    "en": {
+      "added": [
+        "Community: 3 Builder Maker builds made by the AI (Atirador de Elite for firearms, Esmaga-Crânios for melee and Construtor Minerador for building and survival, published with their Portuguese names), each with attributes, perks in order, armor, weapons with mods, consumables and how to play, plus 4 AI tier lists (Weapons, Armor, Perks and Mods); all marked \"(IA)\""
+      ],
+      "changed": [
+        "Weapon bench: never opens empty; it opens on the last weapon you viewed or, for first-time visitors, on the Pistol",
+        "Workbench: if the last item you viewed has no recipe, it opens on the Workbench itself instead of staying empty"
+      ],
+      "fixed": []
+    }
+  },
+  {
     "version": "1.0.2",
     "date": "2026-12-19",
     "pt": {
