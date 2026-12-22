@@ -13,7 +13,7 @@
         "Horda: calculadora de loot stage (dia, nível, bioma, tipo de baú, conjunto Catador e Eye Candy) e de qual dia vem a próxima Lua de Sangue, com a tabela de bônus de cada bioma",
         "Novas páginas: Eletricidade e armadilhas (fontes, quanto cada aparelho gasta, dano das armadilhas), Agricultura (tempo de crescimento, colheita, receitas das sementes e bônus), Clima e temperatura (tempo e tempestades de cada bioma, efeitos de calor e frio) e Veículos (velocidade, tanque, autonomia, assentos, bagageiro, vida e mods)",
         "Páginas de dados: selo \"Dados da versão V 3.5.0 (b16) do jogo\" com link para as notas de atualização do jogo",
-        "Página inicial: embaixo dos números, de qual versão do jogo são os dados (agora V 3.5.0) e quando foram conferidos, com o link para o que mudou no jogo",
+        "Página inicial: embaixo dos números, a linha \"Atualização V 3.5.0 (b16)\", com a versão do jogo de onde vêm os dados",
         "Página inicial: caixa \"Servidores em destaque\" com os 3 servidores mais cheios agora (cadastrados no site e da Steam); clique para ver os detalhes"
       ],
       "changed": [
@@ -40,7 +40,7 @@
         "Horde: loot stage calculator (day, level, biome, container type, Scavenger set and Eye Candy) and which day the next Blood Moon comes, with each biome's bonus table",
         "New pages: Electricity & traps (sources, what each device uses, trap damage), Farming (growth time, harvest, seed recipes and bonuses), Weather & temperature (weather and storms of each biome, heat and cold effects) and Vehicles (speed, tank, range, seats, storage, health and mods)",
         "Data pages: \"Data from game version V 3.5.0 (b16)\" badge with a link to the game's patch notes",
-        "Home page: below the numbers, which game version the data comes from (now V 3.5.0) and when it was checked, with a link to what changed in the game",
+        "Home page: below the numbers, the \"Update V 3.5.0 (b16)\" line, with the game version the data comes from",
         "Home page: \"Featured servers\" box with the 3 fullest servers right now (listed on the site and from Steam); click to see the details"
       ],
       "changed": [
