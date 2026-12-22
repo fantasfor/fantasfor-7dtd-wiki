@@ -8,6 +8,7 @@ import { initCloud, mountAccountWidget } from './cloud.js';
 import { setupSidebarSearch } from './search.js';
 import { initHelpTips } from './help-tip.js';
 import { initSidebarCollapse } from './sidebar-collapse.js';
+import { addVersionBadge } from './game-version.js?v=7d-28';
 
 // ícone de cada página na barra recolhida: os mesmos da navegação rápida da página inicial
 // (as páginas sem cartão lá usam o ícone de reserva de sidebar-collapse.js)
@@ -23,31 +24,32 @@ const SITE_NAME = '7 Days to Die Fantasfor Wiki';
 // página -> função de inicialização (recebe o elemento raiz e os parâmetros da URL)
 // módulos das páginas: cada um só é baixado quando a página abre (antes vinham todos juntos com o main.js)
 const pageModule = (path, name) => (...args) => import(path).then((m) => m[name](...args));
-const page_initItemsPage = pageModule('./pages/items.js?v=7d-25', 'initItemsPage');
+const page_initItemsPage = pageModule('./pages/items.js?v=7d-28', 'initItemsPage');
 const page_initWorkbenchPage = pageModule('./pages/workbench.js?v=7d-27', 'initWorkbenchPage');
 const page_initWeaponsPage = pageModule('./pages/weapons.js', 'initWeaponsPage');
 const page_initArmorsPage = pageModule('./pages/armors.js', 'initArmorsPage');
 const page_initFoodsPage = pageModule('./pages/foods.js', 'initFoodsPage');
 const page_initCreaturesPage = pageModule('./pages/creatures.js', 'initCreaturesPage');
 const page_initPerksPage = pageModule('./pages/perks.js', 'initPerksPage');
-const page_initBooksMagazinesPage = pageModule('./pages/books-magazines.js', 'initBooksMagazinesPage');
-const page_initMapPage = pageModule('./pages/map.js', 'initMapPage');
+const page_initBooksMagazinesPage = pageModule('./pages/books-magazines.js?v=7d-28', 'initBooksMagazinesPage');
+const page_initMapPage = pageModule('./pages/map.js?v=7d-28', 'initMapPage');
 const page_initGunsmithPage = pageModule('./pages/gunsmith.js?v=7d-27', 'initGunsmithPage');
 const page_initSupportPage = pageModule('./pages/support.js?v=7d-25', 'initSupportPage');
-const page_initBuilderPage = pageModule('./pages/builder.js?v=7d-25', 'initBuilderPage');
+const page_initBuilderPage = pageModule('./pages/builder.js?v=7d-28', 'initBuilderPage');
 const page_initReportPage = pageModule('./pages/report.js?v=rf1', 'initReportPage');
 const page_initConstructionPage = pageModule('./pages/construction.js', 'initConstructionPage');
 const page_initCookingPage = pageModule('./pages/cooking.js', 'initCookingPage');
-const page_initTradersPage = pageModule('./pages/traders.js', 'initTradersPage');
+const page_initTradersPage = pageModule('./pages/traders.js?v=7d-28', 'initTradersPage');
 const page_initResourcesPage = pageModule('./pages/resources.js', 'initResourcesPage');
 const page_initSalvagePage = pageModule('./pages/salvage.js', 'initSalvagePage');
-const page_initPoisPage = pageModule('./pages/pois.js', 'initPoisPage');
+const page_initPoisPage = pageModule('./pages/pois.js?v=7d-28', 'initPoisPage');
 const page_initCommandsPage = pageModule('./pages/commands.js', 'initCommandsPage');
-const page_initHordePage = pageModule('./pages/horde.js', 'initHordePage');
+const page_initHordePage = pageModule('./pages/horde.js?v=7d-28', 'initHordePage');
 const page_initTierListPage = pageModule('./pages/tierlist.js', 'initTierListPage');
 const page_initCommunityPage = pageModule('./pages/community.js', 'initCommunityPage');
 const page_initServersPage = pageModule('./pages/servers.js', 'initServersPage');
 const page_initHomeCommunity = pageModule('./pages/home-community.js', 'initHomeCommunity');
+const page_initMechanicsPage = pageModule('./pages/mechanics.js?v=7d-28', 'initMechanicsPage');
 
 const PAGE_INIT = {
   itens: page_initItemsPage,
@@ -76,6 +78,10 @@ const PAGE_INIT = {
   'tier-list': page_initTierListPage,
   comunidade: page_initCommunityPage,
   servidores: page_initServersPage,
+  eletricidade: (root, params) => page_initMechanicsPage(root, params, 'power'),
+  agricultura: (root, params) => page_initMechanicsPage(root, params, 'farm'),
+  clima: (root, params) => page_initMechanicsPage(root, params, 'weather'),
+  veiculos: (root, params) => page_initMechanicsPage(root, params, 'vehicles'),
   home: (root) => { initHomeFavGrid(); page_initHomeCommunity(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists
 };
 
@@ -217,6 +223,7 @@ async function loadPageFromHash(opts = {}) {
     const root = view.firstElementChild || view;
     try {
       await init(root, hashParams());
+      addVersionBadge(root, page); // selo "Dados da versão X" (game-version.js)
     } catch (e) {
       console.error('init', page, e);
     }

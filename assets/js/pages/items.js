@@ -17,6 +17,7 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
   const catSel = root.querySelector('#items-category-filter');
   const benchSel = root.querySelector('#items-bench-filter');
   const craftEl = root.querySelector('#items-craftable');
+  const reqSel = root.querySelector('#items-req-filter');   // precisa de revista/livro/habilidade x sem requisito
   const count = root.querySelector('#items-count');
   const container = root.querySelector('#items-container');
 
@@ -51,6 +52,7 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
   if (catSel && params.get('cat')) catSel.value = params.get('cat');
   if (params.get('bench')) { benchSel.value = params.get('bench'); craftEl.checked = true; }
   if (params.get('craft') === '1') craftEl.checked = true;
+  if (reqSel && ['need', 'none'].includes(params.get('req'))) reqSel.value = params.get('req');
 
   // texto de busca: nome, descrição e os materiais da receita (para achar "o que usa couro")
   const hay = new Map(items.map((it) => {
@@ -164,12 +166,15 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
     const q = normalize(search.value);
     const cat = catSel ? catSel.value : '';
     const bench = benchSel.value;
-    const onlyCraft = craftEl.checked || Boolean(bench);
+    const req = reqSel ? reqSel.value : '';
+    const onlyCraft = craftEl.checked || Boolean(bench) || Boolean(req);
     const list = items.filter((it) => {
       if (cat && it.cat !== cat) return false;
       const rs = recipesOf.get(it.id);
       if (onlyCraft && !rs) return false;
       if (bench && !rs.some((r) => (r.benches || []).includes(bench))) return false;
+      // receita que precisa ser aprendida (revista, livro, esquema ou perk) = item com "unlockedBy"
+      if (req && (req === 'need') !== Boolean(it.unlockedBy?.length)) return false;
       return !q || hay.get(it.id).includes(q);
     });
     count.textContent = tCount('items.count', list.length);
@@ -184,6 +189,7 @@ export async function initItemsPage(root, params, { fixedCat = '' } = {}) {
   catSel?.addEventListener('change', render);
   benchSel.addEventListener('change', render);
   craftEl.addEventListener('change', render);
+  reqSel?.addEventListener('change', render);
   container.addEventListener('click', (e) => {
     const c = e.target.closest('[data-item-link], [data-item-id]');
     if (c) {

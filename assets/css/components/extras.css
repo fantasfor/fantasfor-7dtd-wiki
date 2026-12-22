@@ -1,0 +1,268 @@
+/* Checklist pessoal (checklist.js), selo de versão do jogo (game-version.js), calculadora de loot stage
+   (pages/horde-loot.js) e páginas de mecânicas (pages/mechanics.js) */
+
+/* ---------------------------------------------------------------- checklist */
+.ck-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid #3a3d40;
+  border-left: 3px solid #39d98a;
+  background: #111212;
+}
+
+.ck-counts {
+  display: flex;
+  flex: 1 1 260px;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.ck-count {
+  display: grid;
+  gap: 4px;
+  min-width: 180px;
+}
+
+.ck-count strong {
+  color: #f3efe8;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ck-meter {
+  display: block;
+  height: 5px;
+  background: #2a2c2e;
+}
+
+.ck-meter i {
+  display: block;
+  height: 100%;
+  background: #39d98a;
+  transition: width 200ms;
+}
+
+.ck-bar .ck-filter {
+  width: auto;
+  min-width: 170px;
+}
+
+.ck-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+  padding: 3px 8px;
+  border: 1px solid #3a3d40;
+  background: #141515;
+  color: #b6a993;
+  font-size: 0.78rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ck-box input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #39d98a;
+  cursor: pointer;
+}
+
+.ck-box.is-on {
+  border-color: #39d98a;
+  color: #39d98a;
+}
+
+.ck-box:focus-within {
+  outline: 2px solid #39d98a;
+  outline-offset: 1px;
+}
+
+.book-list .ck-box {
+  margin-left: 8px;
+}
+
+.trd-card-head .ck-box {
+  display: flex;
+  width: max-content;
+}
+
+/* ---------------------------------------------------------------- selo de versão do jogo */
+.gv-badge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 8px 0 0;
+  font-size: 0.76rem;
+}
+
+.gv-tag {
+  padding: 2px 8px;
+  border: 1px solid #ecd760;
+  color: #ecd760;
+  letter-spacing: 0.02em;
+}
+
+.gv-badge a {
+  color: #e5484d;
+  text-decoration: none;
+}
+
+.gv-badge a:hover,
+.gv-badge a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------- calculadora de loot stage (Horda) */
+.hd-form .lc-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  align-self: end;
+  min-height: 38px;
+  color: #d9d2c5;
+}
+
+.hd-form .lc-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #e5484d;
+}
+
+#hd-loot h2 .help-tip {
+  vertical-align: middle;
+}
+
+/* ---------------------------------------------------------------- páginas de mecânicas */
+.mech-grid {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.mech-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mech-card-head {
+  margin: 0;
+}
+
+.mech-facts,
+.mech-list {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #d9d2c5;
+  font-size: 0.86rem;
+}
+
+.mech-list li {
+  padding-left: 10px;
+  border-left: 3px solid #3a3d40;
+}
+
+.mech-facts li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.mech-table td,
+.mech-table th {
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.mech-table .ing-chip {
+  max-width: none;
+  white-space: normal;
+}
+
+.mech-table .ing-chip .ing-name {
+  max-width: none;
+  overflow: visible;
+  white-space: normal;
+  text-overflow: clip;
+}
+
+.mech-table td:first-child {
+  min-width: 130px;
+}
+
+.mech-weather {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mech-weather li {
+  display: grid;
+  grid-template-columns: minmax(90px, 1fr) 2fr auto;
+  align-items: center;
+  gap: 2px 8px;
+  color: #d9d2c5;
+  font-size: 0.84rem;
+}
+
+.mech-weather small {
+  grid-column: 1 / -1;
+  color: #8f8678;
+  font-size: 0.74rem;
+}
+
+.mech-weather b {
+  color: #ecd760;
+  font-variant-numeric: tabular-nums;
+}
+
+.mech-bar {
+  display: block;
+  height: 6px;
+  background: #2a2c2e;
+}
+
+.mech-bar i {
+  display: block;
+  height: 100%;
+  background: #4aa3ff;
+}
+
+.mech-storm {
+  padding-left: 10px;
+  border-left: 3px solid #e5484d;
+  white-space: pre-line;
+}
+
+.mech-bio-burnt_forest { border-top: 3px solid #ba00ff; }
+.mech-bio-desert { border-top: 3px solid #ffe477; }
+.mech-bio-snow { border-top: 3px solid #ffffff; }
+.mech-bio-wasteland { border-top: 3px solid #ffa800; }
+.mech-bio-pine_forest { border-top: 3px solid #2f8f2f; }
+
+@media (max-width: 600px) {
+  .ck-bar .ck-filter,
+  .ck-bar .ck-clear {
+    flex: 1 1 140px;
+  }
+
+  .ck-count {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .mech-grid {
+    grid-template-columns: 1fr;
+  }
+}

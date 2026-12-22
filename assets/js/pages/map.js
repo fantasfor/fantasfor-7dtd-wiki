@@ -1,7 +1,9 @@
 // Mapa interativo da Navezgane: desenho do mundo (tools/build_map.py) com zoom (Leaflet),
 // todos os POIs com nome oficial e dificuldade, filtros, busca e marcadores do jogador (salvos no navegador).
+// Também abre um mundo gerado (RWG) do próprio jogador: os arquivos são lidos no navegador, nada é enviado.
 import { t, pick } from '../i18n.js';
 import { esc, normalize, loadData, loadIndex, iconImg, fmtNum, openItemModal } from '../data.js';
+import { copyLinkButton } from '../share.js';
 
 const LEAFLET_JS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
 const LEAFLET_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';
@@ -9,6 +11,9 @@ const LEAFLET_CSS = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leafle
 const TILES = 'assets/img/map/tiles/{z}/{x}/{y}.webp';
 const STORAGE_KEY = '7dtd-map-markers';
 const FILTER_KEY = '7dtd-map-filters';
+const POS_KEY = '7dtd-map-pos';
+const NAV = 'nav';
+const RWG_ON = '7dtd-map-rwg-open';
 
 // tipos de POI: cor e se começa ligado
 // ícones: assets/img/ui/<nome>.webp, recortados do UIAtlas do jogo por tools/build_icons.py
@@ -22,6 +27,14 @@ const KINDS = {
   wild: { color: '#39d98a', on: true, icon: 'map_cabin' }
 };
 const TIERS = [0, 1, 2, 3, 4, 5];
+// biomas: cor do biomes.png do jogo (chave) e cor do terreno no desenho (a mesma de tools/build_map.py)
+const BIOMES = {
+  forest: { key: [0, 64, 0], color: [62, 98, 60] },
+  burnt: { key: [186, 0, 255], color: [74, 70, 64] },
+  desert: { key: [255, 228, 119], color: [204, 180, 128] },
+  snow: { key: [255, 255, 255], color: [218, 222, 232] },
+  wasteland: { key: [255, 168, 0], color: [128, 114, 94] }
+};
 const MY_CATS = {
   base: { color: '#e5484d', icon: 'map_bed' },
   loot: { color: '#ecd760', icon: 'loot_sack' },
@@ -30,6 +43,7 @@ const MY_CATS = {
   other: { color: '#f3efe8', icon: 'map_waypoint_set' }
 };
 const skulls = (n) => `<span class="map-skulls">${'<img src="assets/img/ui/skull.webp" alt="" />'.repeat(n)}</span>`;
+const rgb = (c) => `rgb(${c.join(',')})`;
 
 let leafletPromise = null;
 function loadLeaflet() {
@@ -64,52 +78,241 @@ export function gameCoords(x, z) {
   return `${ns}, ${ew}`;
 }
 
+// lê a posição digitada: "1234 N, 567 L", "567 E 1234 S", "-567 1234" (x z) ou "-567 40 1234" (x y z, como no F1)
+export function parseCoords(text) {
+  const s = String(text || '').toUpperCase().replace(/[−–]/g, '-');
+  const re = /(-?\d+(?:\.\d+)?)\s*([NSLEOW])?/g;
+  let m; const nums = []; let x = null; let z = null;
+  while ((m = re.exec(s))) {
+    const v = Number(m[1]);
+    if (!m[2]) nums.push(v);
+    else if (m[2] === 'N') z = Math.abs(v);
+    else if (m[2] === 'S') z = -Math.abs(v);
+    else if (m[2] === 'L' || m[2] === 'E') x = Math.abs(v);
+    else x = -Math.abs(v);
+  }
+  if (x !== null && z !== null) return { x, z };
+  if (x === null && z === null) {
+    if (nums.length === 2) return { x: nums[0], z: nums[1] };
+    if (nums.length === 3) return { x: nums[0], z: nums[2] };
+  }
+  return null;
+}
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* tenta o jeito antigo */ }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+// ---------------------------------------------------------------- mundo gerado salvo neste navegador (IndexedDB)
+const DB_NAME = '7dtd-map';
+const RWG_FILES = ['map_info.xml', 'prefabs.xml', 'biomes.png', 'splat3.png', 'radiation.png'];
+function idb(mode, fn) {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error('indexedDB')); return; }
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('worlds');
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const tx = req.result.transaction('worlds', mode);
+      const r = fn(tx.objectStore('worlds'));
+      tx.oncomplete = () => { resolve(r?.result); req.result.close(); };
+      tx.onerror = () => { reject(tx.error); req.result.close(); };
+    };
+  });
+}
+const saveWorld = (w) => idb('readwrite', (s) => s.put(w, 'last')).catch(() => null);
+const readWorld = () => idb('readonly', (s) => s.get('last')).catch(() => null);
+async function imageData(file, size, quality = 'pixelated') {
+  let src;
+  try { src = await createImageBitmap(file, { resizeWidth: size, resizeHeight: size, resizeQuality: quality }); } catch (e) { src = null; }
+  if (!src) {
+    const url = URL.createObjectURL(file);
+    try {
+      src = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error(file.name)); im.src = url; });
+    } finally { setTimeout(() => URL.revokeObjectURL(url), 1000); }
+  }
+  const c = document.createElement('canvas');
+  c.width = size; c.height = size;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.imageSmoothingEnabled = quality !== 'pixelated';
+  g.drawImage(src, 0, 0, size, size);
+  src.close?.();
+  return g.getImageData(0, 0, size, size);
+}
+
+// lê os arquivos do mundo gerado e devolve { world, pois, towns, image (URL), name }
+async function readRwg(files, name) {
+  const by = {};
+  [...files].forEach((f) => { by[f.name.toLowerCase()] = f; });
+  if (!by['prefabs.xml']) throw new Error(t('map.rwg.noPrefabs'));
+  const parse = async (f) => new DOMParser().parseFromString(await f.text(), 'application/xml');
+  const [catalog, doc] = await Promise.all([loadData('poi-catalog'), parse(by['prefabs.xml'])]);
+  if (doc.querySelector('parsererror')) throw new Error(t('map.rwg.badFile', { f: 'prefabs.xml' }));
+  const decos = [...doc.getElementsByTagName('decoration')];
+  // tamanho do mundo: map_info.xml (HeightMapSize); sem ele, o menor tamanho que cabe todos os prefabs
+  let world = 0;
+  if (by['map_info.xml']) {
+    const info = await parse(by['map_info.xml']);
+    const hm = [...info.getElementsByTagName('property')].find((p) => p.getAttribute('name') === 'HeightMapSize');
+    world = parseInt(hm?.getAttribute('value') || '0', 10) || 0;
+  }
+  const pois = [];
+  const cityTiles = [];   // rwg_tile_*: quadras de cidade de 150 x 150 m (as ruas da cidade ficam dentro delas)
+  let far = 0;
+  decos.forEach((d) => {
+    const id = d.getAttribute('name') || '';
+    const pos = (d.getAttribute('position') || '').split(',').map(Number);
+    if (pos.length < 3 || pos.some(Number.isNaN)) return;
+    far = Math.max(far, Math.abs(pos[0]), Math.abs(pos[2]));
+    if (/^rwg_tile_/i.test(id)) { cityTiles.push([pos[0], pos[2]]); return; }
+    const c = catalog.p[id.toLowerCase()];
+    if (!c) return;
+    const [en, pt, k, tier, sx0, sz0] = c;
+    const rot = parseInt(d.getAttribute('rotation') || '0', 10) || 0;
+    const [sx, sz] = rot % 2 === 0 ? [sx0, sz0] : [sz0, sx0];
+    pois.push({ id, name_en: en, name_pt: pt, k, t: tier, x: Math.round(pos[0] + sx / 2), z: Math.round(pos[2] + sz / 2) });
+  });
+  if (!world) world = Math.max(2048, Math.ceil((far * 2) / 1024) * 1024);
+  if (!pois.length) throw new Error(t('map.rwg.noPois'));
+  // desenho: biomas (cor do terreno), estradas (splat3.png) e radiação (radiation.png), num quadro de até 2048 px
+  const S = Math.min(2048, world);
+  const cv = document.createElement('canvas');
+  cv.width = S; cv.height = S;
+  const g = cv.getContext('2d');
+  const out = g.createImageData(S, S);
+  const px = out.data;
+  const biomeKeys = Object.entries(BIOMES);
+  let bio = null;
+  if (by['biomes.png']) {
+    bio = await imageData(by['biomes.png'], S);
+    for (let i = 0; i < px.length; i += 4) {
+      const hit = biomeKeys.find(([, b]) => b.key[0] === bio.data[i] && b.key[1] === bio.data[i + 1] && b.key[2] === bio.data[i + 2]);
+      const col = hit ? hit[1].color : [96, 104, 92];
+      px[i] = col[0]; px[i + 1] = col[1]; px[i + 2] = col[2]; px[i + 3] = 255;
+    }
+    // bordas dos biomas suaves (o biomes.png é pequeno e fica em degraus quando ampliado)
+    g.putImageData(out, 0, 0);
+    if ('filter' in g) {
+      const tmp = document.createElement('canvas');
+      tmp.width = S; tmp.height = S;
+      const tg = tmp.getContext('2d');
+      tg.filter = `blur(${Math.max(2, Math.round(S / 512))}px)`;
+      tg.drawImage(cv, 0, 0);
+      px.set(tg.getImageData(0, 0, S, S).data);
+      for (let i = 3; i < px.length; i += 4) px[i] = 255;
+    }
+  } else {
+    for (let i = 0; i < px.length; i += 4) { px[i] = 70; px[i + 1] = 84; px[i + 2] = 66; px[i + 3] = 255; }
+  }
+  const blend = (i, col, a) => { px[i] += (col[0] - px[i]) * a; px[i + 1] += (col[1] - px[i + 1]) * a; px[i + 2] += (col[2] - px[i + 2]) * a; };
+  if (by['splat3.png']) {
+    try {
+      const sp = (await imageData(by['splat3.png'], S, 'high')).data;
+      for (let i = 0; i < px.length; i += 4) {
+        if (!sp[i + 3]) continue;
+        if (sp[i]) blend(i, [58, 58, 60], Math.min(1, sp[i] / 160));
+        if (sp[i + 1]) blend(i, [152, 136, 112], Math.min(0.85, sp[i + 1] / 190));
+      }
+    } catch (e) { /* estradas são opcionais */ }
+  }
+  if (by['radiation.png']) {
+    try {
+      const rd = (await imageData(by['radiation.png'], S, 'high')).data;
+      for (let i = 0; i < px.length; i += 4) if (rd[i + 3] && rd[i] > 128) blend(i, [150, 24, 28], 0.4);
+    } catch (e) { /* radiação é opcional */ }
+  }
+  g.putImageData(out, 0, 0);
+  const half = world / 2;
+  // cidades: quadra cinza com a borda escura das ruas
+  const k = S / world;
+  g.fillStyle = 'rgba(132, 128, 120, 0.7)';
+  g.strokeStyle = 'rgba(58, 58, 60, 0.9)';
+  g.lineWidth = Math.max(1, 6 * k);
+  cityTiles.forEach(([x, z]) => {
+    const cx = (x + half) * k; const cy = (half - z - 150) * k; const s = 150 * k;
+    g.fillRect(cx, cy, s, s);
+    g.strokeRect(cx, cy, s, s);
+  });
+  if (bio) {
+    pois.forEach((p) => {
+      const ix = Math.min(S - 1, Math.max(0, Math.floor(((p.x + half) * S) / world)));
+      const iy = Math.min(S - 1, Math.max(0, Math.floor(((half - p.z) * S) / world)));
+      const i = (iy * S + ix) * 4;
+      const hit = biomeKeys.find(([, b]) => b.key[0] === bio.data[i] && b.key[1] === bio.data[i + 1] && b.key[2] === bio.data[i + 2]);
+      if (hit) p.b = hit[0];
+    });
+  }
+  const blob = await new Promise((res) => cv.toBlob(res, 'image/webp', 0.85));
+  pois.sort((a, b) => (a.k !== 'trader') - (b.k !== 'trader') || b.t - a.t || a.name_en.localeCompare(b.name_en));
+  return { world, pois, towns: [], image: URL.createObjectURL(blob), name, hasBiomes: !!bio };
+}
+
 export async function initMapPage(root, params) {
   const canvas = root.querySelector('#map-canvas');
   const search = root.querySelector('#map-search');
   const results = root.querySelector('#map-results');
   const kindsEl = root.querySelector('#map-kinds');
   const tiersEl = root.querySelector('#map-tiers');
+  const biomesEl = root.querySelector('#map-biomes');
   const addBtn = root.querySelector('#map-add');
   const hint = root.querySelector('#map-hint');
   const listEl = root.querySelector('#map-markers');
   const coordsEl = root.querySelector('#map-coords');
   const dialog = root.querySelector('#map-dialog');
+  const titleEl = root.querySelector('#map-title');
 
-  let L; let data;
+  let L; let navData;
   try {
-    [L, data] = await Promise.all([loadLeaflet(), loadData('map-pois')]);
+    [L, navData] = await Promise.all([loadLeaflet(), loadData('map-pois')]);
   } catch (e) {
     canvas.innerHTML = `<div class="items-error">${esc(t('common.errorLoading', { msg: e.message }))}</div>`;
     return;
   }
-  const HALF = data.world / 2;
+  let data = navData;
+  let worldKey = NAV;
+  let HALF = data.world / 2;
+  let bounds = [[0, 0], [data.world, data.world]];
   // unidade do mapa = 1 metro (lat = norte, lng = leste, com 0,0 no canto sudoeste do mundo)
   const toLatLng = (x, z) => [z + HALF, x + HALF];
   const toWorld = (ll) => ({ x: ll.lng - HALF, z: ll.lat - HALF });
   const crs = L.extend({}, L.CRS.Simple, { transformation: new L.Transformation(1 / 32, 0, -1 / 32, 256) });
 
-  const bounds = [[0, 0], [data.world, data.world]];
   const map = L.map(canvas, {
     crs, minZoom: 0, maxZoom: 7, zoomSnap: 0.25, attributionControl: false,
     maxBounds: [[-600, -600], [data.world + 600, data.world + 600]]
   });
-  L.tileLayer(TILES, { minZoom: 0, maxZoom: 7, maxNativeZoom: 5, tileSize: 256, noWrap: true, bounds, keepBuffer: 4 }).addTo(map);
+  const tileLayer = L.tileLayer(TILES, { minZoom: 0, maxZoom: 7, maxNativeZoom: 5, tileSize: 256, noWrap: true, bounds, keepBuffer: 4 }).addTo(map);
+  let rwgOverlay = null;
   map.fitBounds(bounds);
   // nome das cidades (das quadras do prefabs.xml)
   const townLayer = L.layerGroup().addTo(map);
-  const townNames = (data.towns || []).map((tw) => tw.name_en);
-  (data.towns || []).filter((tw) => !townNames.some((o) => o !== tw.name_en && tw.name_en.startsWith(`${o} `))).forEach((tw) => L.marker(toLatLng(tw.x, tw.z), {
-    icon: L.divIcon({ className: 'map-town', html: `<span>${esc(pick(tw, 'name'))}</span>`, iconSize: [160, 24], iconAnchor: [80, 12] }),
-    interactive: false, zIndexOffset: 2000
-  }).addTo(townLayer));
+  function drawTowns() {
+    townLayer.clearLayers();
+    const townNames = (data.towns || []).map((tw) => tw.name_en);
+    (data.towns || []).filter((tw) => !townNames.some((o) => o !== tw.name_en && tw.name_en.startsWith(`${o} `))).forEach((tw) => L.marker(toLatLng(tw.x, tw.z), {
+      icon: L.divIcon({ className: 'map-town', html: `<span>${esc(pick(tw, 'name'))}</span>`, iconSize: [160, 24], iconAnchor: [80, 12] }),
+      interactive: false, zIndexOffset: 2000
+    }).addTo(townLayer));
+  }
+  drawTowns();
   root._map = map;
 
   // ---------------------------------------------------------------- POIs
   const saved = readJSON(FILTER_KEY, {});
   const kindOn = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [k, saved.kinds?.[k] ?? v.on]));
   const tierOn = Object.fromEntries(TIERS.map((n) => [n, saved.tiers?.[n] ?? true]));
-  const saveFilters = () => writeJSON(FILTER_KEY, { kinds: kindOn, tiers: tierOn });
+  const biomeOn = Object.fromEntries(Object.keys(BIOMES).map((b) => [b, saved.biomes?.[b] ?? true]));
+  const saveFilters = () => writeJSON(FILTER_KEY, { kinds: kindOn, tiers: tierOn, biomes: biomeOn });
 
   const layer = L.layerGroup().addTo(map);
   // marcador com o ícone do jogo dentro de um círculo na cor do tipo; tamanho cresce com a dificuldade
@@ -138,12 +341,37 @@ export async function initMapPage(root, params) {
     Promise.all([loadData('map-poi/loot'), loadChunk(poiChunk(id))]).then(([l, c]) => ({ stage: l.stage, loot: l.loot, prefabs: c.prefabs }))
       .catch(() => loadData('map-poi-details')),
     loadIndex('items')]));
+
+  // ---------------------------------------------------------------- posição do jogador e distâncias
+  const allPos = readJSON(POS_KEY, {});
+  let myPos = allPos[worldKey] || null;
+  const posLayer = L.layerGroup().addTo(map);
+  const DIRS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
+  const distTo = (p) => Math.hypot(p.x - myPos.x, p.z - myPos.z);
+  const fmtDist = (m) => (m < 1000 ? `${Math.round(m)} m` : `${fmtNum(m / 1000, 1)} km`);
+  // direção de onde o jogador está até o lugar (norte = +z, leste = +x)
+  const dirTo = (p) => {
+    const a = (Math.atan2(p.x - myPos.x, p.z - myPos.z) * 180) / Math.PI;
+    return t(`map.dir.${DIRS[Math.round(((a + 360) % 360) / 45) % 8]}`);
+  };
+  const distLabel = (p) => (myPos ? `${fmtDist(distTo(p))} ${dirTo(p)}` : '');
+
   const headHtml = (p, d) => `
     ${d?.img ? `<img class="poi-photo" src="${esc(d.img)}" alt="" loading="lazy" />` : ''}
     <strong class="map-popup-title">${esc(pick(p, 'name'))}</strong>
     <p class="map-popup-cat"><span class="map-dot" style="background:${KINDS[p.k].color}"></span> ${esc(t(`map.kind.${p.k}`))}
-      ${p.k !== 'trader' ? ` · ${esc(t('map.tierN', { n: p.t }))} ${skulls(p.t)}` : ''}</p>
-    <p class="map-popup-coords">${esc(gameCoords(p.x, p.z))}</p>`;
+      ${p.k !== 'trader' ? ` · ${esc(t('map.tierN', { n: p.t }))} ${skulls(p.t)}` : ''}
+      ${p.b ? ` · <span class="map-biome-dot" style="background:${rgb(BIOMES[p.b].color)}"></span>${esc(t(`map.biome.${p.b}`))}` : ''}</p>
+    <p class="map-popup-coords">${esc(gameCoords(p.x, p.z))}${myPos ? ` · <span class="map-popup-dist">${esc(t('map.pos.fromYou', { d: distLabel(p) }))}</span>` : ''}</p>
+    ${actionsHtml(p.x, p.z)}`;
+  // comando de teletransporte do jogo (F1) e link direto para o lugar (só na Navezgane: o mundo gerado fica no computador do jogador)
+  function actionsHtml(x, z) {
+    const cmd = `teleport ${Math.round(x)} ${Math.round(z)}`;
+    return `<div class="map-actions">
+      <span class="map-cmd"><code>${esc(cmd)}</code><button type="button" class="map-copy" data-copy="${esc(cmd)}" title="${esc(t('map.tp.help'))}">${esc(t('map.copy'))}</button></span>
+      ${worldKey === NAV ? copyLinkButton(`#mapa?at=${Math.round(x)},${Math.round(z)}`, 'map-copy') : ''}
+    </div>`;
+  }
   const lootRows = (rows, items) => rows.map(([id, pct]) => `<li><a href="#" data-item-link="${esc(id)}">${iconImg(items.get(id), 'ing-icon')}<span>${esc(pick(items.get(id), 'name') || id)}</span></a><b>${esc(fmtNum(pct, pct < 1 ? 1 : 0))}%</b></li>`).join('');
   function detailsHtml(p, d, all, items) {
     if (!d) return `<p class="map-hint">${esc(t('map.noDetails'))}</p>`;
@@ -165,70 +393,94 @@ export async function initMapPage(root, params) {
     return zombies + loot;
   }
   async function fillPopup(popup, p) {
-    const [all, items] = await loadOneDetail(p.id);
-    const d = all.prefabs[p.id];
-    popup.setContent(`<div class="poi-pop">${headHtml(p, d)}${detailsHtml(p, d, all, items)}</div>`);
+    try {
+      const [all, items] = await loadOneDetail(p.id);
+      const d = all.prefabs[p.id];
+      popup.setContent(`<div class="poi-pop">${headHtml(p, d)}${detailsHtml(p, d, all, items)}</div>`);
+    } catch (e) {
+      popup.setContent(`<div class="poi-pop">${headHtml(p)}<p class="map-hint">${esc(t('map.noDetails'))}</p></div>`);
+    }
   }
-  const markers = data.pois.map((p) => {
-    const trader = p.k === 'trader';
-    const m = L.marker(toLatLng(p.x, p.z), {
-      icon: poiIcon(p, baseSize(p)), zIndexOffset: trader ? 1000 : p.t * 50, riseOnHover: true
-    }).bindPopup(`<div class="poi-pop">${headHtml(p)}<p class="map-hint">${esc(t('site.loading'))}</p></div>`, { maxWidth: 380, minWidth: 280, maxHeight: 480, className: 'poi-popup' })
-      .bindTooltip(() => esc(pick(p, 'name')), { direction: 'top', offset: [0, -baseSize(p) / 2] });
-    m.on('popupopen', (e) => fillPopup(e.popup, p));
-    m.poi = p;
-    m.size = baseSize(p);
-    return m;
-  });
+  let markers = [];
+  let hay = [];
+  function buildMarkers() {
+    layer.clearLayers();
+    markers = data.pois.map((p) => {
+      const trader = p.k === 'trader';
+      const m = L.marker(toLatLng(p.x, p.z), {
+        icon: poiIcon(p, baseSize(p)), zIndexOffset: trader ? 1000 : p.t * 50, riseOnHover: true
+      }).bindPopup(() => `<div class="poi-pop">${headHtml(p)}<p class="map-hint">${esc(t('site.loading'))}</p></div>`, { maxWidth: 380, minWidth: 280, maxHeight: 480, className: 'poi-popup' })
+        .bindTooltip(() => esc(pick(p, 'name')), { direction: 'top', offset: [0, -baseSize(p) / 2] });
+      m.on('popupopen', (e) => fillPopup(e.popup, p));
+      m.poi = p;
+      m.size = baseSize(p);
+      return m;
+    });
+    hay = markers.map((m) => normalize(`${m.poi.name_pt} ${m.poi.name_en}`));
+  }
+  buildMarkers();
   const setSize = (m, size) => { if (m.size !== size) { m.size = size; m.setIcon(poiIcon(m.poi, size)); } };
-  canvas.addEventListener('click', (e) => {
+  const flash = (b, text) => {
+    const old = b.textContent;
+    b.textContent = text;
+    b.disabled = true;
+    setTimeout(() => { b.textContent = old; b.disabled = false; }, 1400);
+  };
+  canvas.addEventListener('click', async (e) => {
     const link = e.target.closest('[data-item-link]');
-    if (link) { e.preventDefault(); openItemModal(link.dataset.itemLink); }
+    if (link) { e.preventDefault(); openItemModal(link.dataset.itemLink); return; }
+    const cp = e.target.closest('[data-copy]');
+    // "Copiar link" usa o botão do site todo (share.js)
+    if (cp) { e.preventDefault(); flash(cp, (await copyText(cp.dataset.copy)) ? t('map.copied') : t('map.copyFail')); }
   });
 
   let lootScore = null;   // Procurar loot: prefab -> quantidade esperada do item por visita
   let poiSet = null;      // Mostrar no mapa (Sucatear o mapa): prefab -> quantos do objeto há nele
+  const passFilters = (p) => kindOn[p.k] && (p.k === 'trader' || tierOn[p.t]) && (!p.b || biomeOn[p.b]);
+  const isShown = (p) => {
+    if (poiSet) return poiSet.has(p.id);
+    if (lootScore && !lootScore.get(p.id)) return false;
+    return passFilters(p);
+  };
   // só tira/coloca o que mudou: assim um popup aberto não fecha quando o zoom muda o tamanho dos ícones
   function refresh() {
     markers.forEach((m) => {
       const p = m.poi;
-      let show = kindOn[p.k] && (p.k === 'trader' || tierOn[p.t]);
       // filtro de construções: só os POIs da lista, mesmo com o tipo/dificuldade desligado
-      if (poiSet) show = poiSet.has(p.id);
-      if (lootScore) {
-        const s = lootScore.get(p.id);
-        if (!s) show = false;
-        else setSize(m, Math.round(Math.min(40, 16 + Math.sqrt(s) * 8) * Math.max(0.6, zoomFactor())));
-      } else setSize(m, baseSize(p));
+      const show = isShown(p);
+      if (lootScore && show) setSize(m, Math.round(Math.min(40, 16 + Math.sqrt(lootScore.get(p.id)) * 8) * Math.max(0.6, zoomFactor())));
+      else setSize(m, baseSize(p));
       if (show && !layer.hasLayer(m)) layer.addLayer(m);
       if (!show && layer.hasLayer(m)) layer.removeLayer(m);
     });
+    renderNear();
   }
 
-  const count = (k) => data.pois.filter((p) => p.k === k).length;
-  kindsEl.innerHTML = Object.keys(KINDS).map((k) => `<button type="button" class="map-filter" style="--pin:${KINDS[k].color}" data-kind="${k}" aria-pressed="${kindOn[k]}"><span class="map-filter-ico" style="--c:${KINDS[k].color}"><img src="${UI(KINDS[k].icon)}" alt="" /></span>${esc(t(`map.kind.${k}`))} <small>${count(k)}</small></button>`).join('');
-  tiersEl.innerHTML = TIERS.map((n) => `<button type="button" class="map-filter" style="--pin:#e5484d" data-tier="${n}" aria-pressed="${tierOn[n]}">${n === 0 ? esc(t('map.tier0')) : `${n} ${skulls(n)}`}</button>`).join('');
-  kindsEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-kind]');
+  function renderFilters() {
+    const count = (fn) => data.pois.filter(fn).length;
+    kindsEl.innerHTML = Object.keys(KINDS).map((k) => `<button type="button" class="map-filter" style="--pin:${KINDS[k].color}" data-kind="${k}" aria-pressed="${kindOn[k]}"><span class="map-filter-ico" style="--c:${KINDS[k].color}"><img src="${UI(KINDS[k].icon)}" alt="" /></span>${esc(t(`map.kind.${k}`))} <small>${count((p) => p.k === k)}</small></button>`).join('');
+    tiersEl.innerHTML = TIERS.map((n) => `<button type="button" class="map-filter" style="--pin:#e5484d" data-tier="${n}" aria-pressed="${tierOn[n]}">${n === 0 ? esc(t('map.tier0')) : `${n} ${skulls(n)}`}</button>`).join('');
+    const hasBiomes = data.pois.some((p) => p.b);
+    biomesEl.innerHTML = hasBiomes ? Object.keys(BIOMES).map((b) => `<button type="button" class="map-filter" style="--pin:${rgb(BIOMES[b].color)}" data-biome="${b}" aria-pressed="${biomeOn[b]}"><span class="map-biome-dot" style="background:${rgb(BIOMES[b].color)}"></span>${esc(t(`map.biome.${b}`))} <small>${count((p) => p.b === b)}</small></button>`).join('')
+      : `<p class="map-hint">${esc(t('map.rwg.noBiomes'))}</p>`;
+  }
+  renderFilters();
+  const toggle = (el, attr, state) => el.addEventListener('click', (e) => {
+    const b = e.target.closest(`[data-${attr}]`);
     if (!b) return;
-    kindOn[b.dataset.kind] = !kindOn[b.dataset.kind];
-    b.setAttribute('aria-pressed', kindOn[b.dataset.kind]);
+    const k = b.dataset[attr];
+    state[k] = !state[k];
+    b.setAttribute('aria-pressed', state[k]);
     saveFilters(); refresh();
   });
-  tiersEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-tier]');
-    if (!b) return;
-    tierOn[b.dataset.tier] = !tierOn[b.dataset.tier];
-    b.setAttribute('aria-pressed', tierOn[b.dataset.tier]);
-    saveFilters(); refresh();
-  });
-  refresh();
+  toggle(kindsEl, 'kind', kindOn);
+  toggle(tiersEl, 'tier', tierOn);
+  toggle(biomesEl, 'biome', biomeOn);
   let lastFactor = zoomFactor();
   map.on('zoomend', () => { if (zoomFactor() !== lastFactor) { lastFactor = zoomFactor(); refresh(); } });
 
   // ---------------------------------------------------------------- busca única: locais e itens
   // locais: nome do POI (cada lugar no mapa); itens: tudo que aparece no loot dos containers -> mostra onde achar
-  const hay = markers.map((m) => normalize(`${m.poi.name_pt} ${m.poi.name_en}`));
   const lootInfo = root.querySelector('#map-loot-info');
   let focused = false;
   function focusPoi(m) {
@@ -236,8 +488,10 @@ export async function initMapPage(root, params) {
     const p = m.poi;
     if (!kindOn[p.k]) { kindOn[p.k] = true; kindsEl.querySelector(`[data-kind="${p.k}"]`).setAttribute('aria-pressed', 'true'); }
     if (!tierOn[p.t]) { tierOn[p.t] = true; tiersEl.querySelector(`[data-tier="${p.t}"]`).setAttribute('aria-pressed', 'true'); }
+    if (p.b && !biomeOn[p.b]) { biomeOn[p.b] = true; biomesEl.querySelector(`[data-biome="${p.b}"]`)?.setAttribute('aria-pressed', 'true'); }
+    if (!isShown(p)) { lootScore = null; poiSet = null; lootInfo.innerHTML = ''; }
     refresh();
-    map.setView(m.getLatLng(), 4.5);
+    map.setView(m.getLatLng(), Math.max(4.5, map.getZoom()));
     m.openPopup();
   }
   let lootItems = null;
@@ -250,6 +504,9 @@ export async function initMapPage(root, params) {
   }
   const rank = (h, q) => (h.startsWith(q) ? 0 : 1);
   let searchToken = 0;
+  const placeItem = (m, i, extra) => `<li><button type="button" class="map-marker-item" style="--pin:${KINDS[m.poi.k].color}" data-idx="${i}">
+        <span class="map-res-ico" style="--c:${KINDS[m.poi.k].color}"><img src="${UI(KINDS[m.poi.k].icon)}" alt="" /></span>
+        <span><strong>${esc(pick(m.poi, 'name'))}</strong><small>${extra}</small></span></button></li>`;
   async function renderResults() {
     const token = ++searchToken;
     const q = normalize(search.value.trim());
@@ -262,9 +519,7 @@ export async function initMapPage(root, params) {
         .sort((x, y) => rank(x.hay, q) - rank(y.hay, q) || pick(x.it, 'name').localeCompare(pick(y.it, 'name'))).slice(0, 12);
     } catch (e) { found = []; }
     if (token !== searchToken) return;   // a pessoa já digitou outra coisa
-    const placeHtml = places.map(([m, i]) => `<li><button type="button" class="map-marker-item" style="--pin:${KINDS[m.poi.k].color}" data-idx="${i}">
-        <span class="map-res-ico" style="--c:${KINDS[m.poi.k].color}"><img src="${UI(KINDS[m.poi.k].icon)}" alt="" /></span>
-        <span><strong>${esc(pick(m.poi, 'name'))}</strong><small>${esc(t(`map.kind.${m.poi.k}`))}${m.poi.k !== 'trader' ? ` · ${esc(t('map.tierN', { n: m.poi.t }))}` : ''} · ${esc(gameCoords(m.poi.x, m.poi.z))}</small></span></button></li>`).join('');
+    const placeHtml = places.map(([m, i]) => placeItem(m, i, `${esc(t(`map.kind.${m.poi.k}`))}${m.poi.k !== 'trader' ? ` · ${esc(t('map.tierN', { n: m.poi.t }))}` : ''} · ${esc(myPos ? distLabel(m.poi) : gameCoords(m.poi.x, m.poi.z))}`)).join('');
     const itemHtml = found.map(({ it }) => `<li><button type="button" class="map-marker-item loot-pick" data-loot="${esc(it.id)}">
         ${iconImg(it, 'ing-icon')}<span><strong>${esc(pick(it, 'name'))}</strong><small>${esc(t('map.whereFind'))}</small></span></button></li>`).join('');
     results.innerHTML = placeHtml || itemHtml ? `
@@ -301,13 +556,13 @@ export async function initMapPage(root, params) {
     map.stop();
     refresh();
     map.fitBounds(bounds, { animate: false });
-    const best = markers.filter((m) => lootScore.has(m.poi.id) && kindOn[m.poi.k] && (m.poi.k === 'trader' || tierOn[m.poi.t]))
+    const best = markers.filter((m) => lootScore.has(m.poi.id) && passFilters(m.poi))
       .sort((a, b) => lootScore.get(b.poi.id) - lootScore.get(a.poi.id));
     lootInfo.innerHTML = `<div class="loot-head">${iconImg(items.get(id), 'ing-icon')}<strong>${esc(pick(items.get(id), 'name'))}</strong>
         <button type="button" class="map-marker-del" data-loot-clear aria-label="${esc(t('map.clear'))}" title="${esc(t('map.clear'))}">&times;</button></div>
       <p class="map-hint">${esc(t('map.lootFound', { n: best.length }))}</p>
       <ul class="map-markers">${best.slice(0, 20).map((m) => `<li><button type="button" class="map-marker-item" style="--pin:${KINDS[m.poi.k].color}" data-idx="${markers.indexOf(m)}">
-        <strong>${esc(pick(m.poi, 'name'))}</strong><small>${esc(t('map.lootPerVisit', { n: fmtNum(lootScore.get(m.poi.id), 2) }))}</small></button></li>`).join('')}</ul>`;
+        <strong>${esc(pick(m.poi, 'name'))}</strong><small>${esc(t('map.lootPerVisit', { n: fmtNum(lootScore.get(m.poi.id), 2) }))}${myPos ? ` · ${esc(distLabel(m.poi))}` : ''}</small></button></li>`).join('')}</ul>`;
   }
   // Sucatear o mapa -> "Mostrar no mapa": só os POIs onde aquele objeto aparece (assets/data/salvage-where.json).
   // POI da lista sem marcador no mapa não ganha posição inventada: aparece no aviso como "sem marcador".
@@ -335,8 +590,9 @@ export async function initMapPage(root, params) {
       <ul class="map-markers">${shown.slice(0, 20).map((m) => `<li><button type="button" class="map-marker-item" style="--pin:${KINDS[m.poi.k].color}" data-idx="${markers.indexOf(m)}">
         <strong>${esc(pick(m.poi, 'name'))}</strong><small>×${esc(poiSet.get(m.poi.id))} · ${esc(t(`map.kind.${m.poi.k}`))}</small></button></li>`).join('')}</ul>`;
   }
+  const clearLoot = () => { lootScore = null; poiSet = null; lootInfo.innerHTML = ''; search.value = ''; refresh(); if (params.get('obj')) history.replaceState(null, '', '#mapa'); };
   lootInfo.addEventListener('click', (e) => {
-    if (e.target.closest('[data-loot-clear]')) { lootScore = null; poiSet = null; lootInfo.innerHTML = ''; search.value = ''; refresh(); if (params.get('obj')) history.replaceState(null, '', '#mapa'); return; }
+    if (e.target.closest('[data-loot-clear]')) { clearLoot(); return; }
     const b = e.target.closest('[data-idx]');
     if (b) focusPoi(markers[Number(b.dataset.idx)]);
   });
@@ -347,7 +603,65 @@ export async function initMapPage(root, params) {
     coordsEl.textContent = Math.abs(w.x) <= HALF && Math.abs(w.z) <= HALF ? gameCoords(w.x, w.z) : '';
   });
 
-  // ---------------------------------------------------------------- meus marcadores
+  // ---------------------------------------------------------------- minha posição: comerciante mais perto e lugares por distância
+  const posInput = root.querySelector('#map-pos');
+  const posForm = root.querySelector('#map-pos-form');
+  const posPick = root.querySelector('#map-pos-pick');
+  const posClear = root.querySelector('#map-pos-clear');
+  const posMsg = root.querySelector('#map-pos-msg');
+  const nearEl = root.querySelector('#map-near');
+  const youIcon = () => L.divIcon({ className: 'map-you', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] });
+  function drawPos() {
+    posLayer.clearLayers();
+    posClear.hidden = !myPos;
+    if (!myPos) return;
+    L.marker(toLatLng(myPos.x, myPos.z), { icon: youIcon(), zIndexOffset: 3000, keyboard: false })
+      .bindTooltip(() => `${esc(t('map.pos.you'))} · ${esc(gameCoords(myPos.x, myPos.z))}`, { direction: 'top', offset: [0, -10] })
+      .addTo(posLayer);
+  }
+  function renderNear() {
+    if (!myPos) { nearEl.innerHTML = ''; return; }
+    const withIdx = markers.map((m, i) => [m, i, distTo(m.poi)]);
+    const traders = withIdx.filter(([m]) => m.poi.k === 'trader').sort((a, b) => a[2] - b[2]);
+    const places = withIdx.filter(([m]) => m.poi.k !== 'trader' && isShown(m.poi)).sort((a, b) => a[2] - b[2]).slice(0, 15);
+    const tr = traders[0];
+    nearEl.innerHTML = `
+      ${tr ? `<h3 class="map-res-title">${esc(t('map.pos.trader'))}</h3><ul class="map-markers map-near-trader">${placeItem(tr[0], tr[1], esc(distLabel(tr[0].poi)))}</ul>` : ''}
+      ${places.length ? `<h3 class="map-res-title">${esc(t('map.pos.nearest'))} <small>${places.length}</small></h3>
+        <ul class="map-markers map-near-list">${places.map(([m, i]) => placeItem(m, i, `${m.poi.k !== 'trader' ? `${esc(t('map.tierN', { n: m.poi.t }))} · ` : ''}${esc(distLabel(m.poi))}`)).join('')}</ul>` : ''}`;
+  }
+  nearEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-idx]');
+    if (b) focusPoi(markers[Number(b.dataset.idx)]);
+  });
+  function setPos(p, center) {
+    myPos = p ? { x: Math.round(p.x), z: Math.round(p.z) } : null;
+    if (myPos) allPos[worldKey] = myPos; else delete allPos[worldKey];
+    writeJSON(POS_KEY, allPos);
+    posInput.value = myPos ? gameCoords(myPos.x, myPos.z) : '';
+    posMsg.hidden = true;
+    drawPos();
+    renderNear();
+    if (myPos && center) { focused = true; map.setView(toLatLng(myPos.x, myPos.z), Math.max(3, map.getZoom())); }
+  }
+  posForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const p = parseCoords(posInput.value);
+    if (!p || Math.abs(p.x) > HALF || Math.abs(p.z) > HALF) { posMsg.textContent = t('map.pos.bad'); posMsg.hidden = false; return; }
+    setPos(p, true);
+  });
+  let picking = false;
+  const setPicking = (on) => {
+    picking = on;
+    posPick.setAttribute('aria-pressed', String(on));
+    canvas.classList.toggle('is-adding', on || adding);
+    posMsg.textContent = t('map.pos.pickHint');
+    posMsg.hidden = !on;
+  };
+  posPick.addEventListener('click', () => { setAdding(false); setPicking(!picking); });
+  posClear.addEventListener('click', () => setPos(null));
+
+  // ---------------------------------------------------------------- meus marcadores (cada mundo tem os seus)
   let mine = readJSON(STORAGE_KEY, []);
   if (!Array.isArray(mine)) mine = [];
   const myLayer = L.layerGroup().addTo(map);
@@ -358,14 +672,16 @@ export async function initMapPage(root, params) {
     className: 'poi-ico my-pin', html: `<span style="--c:${myCat(c).color}"><img src="${UI(myCat(c).icon)}" alt="" style="width:18px;height:18px" /></span>`,
     iconSize: [30, 30], iconAnchor: [15, 15]
   });
+  const inWorld = (m) => (m.w || NAV) === worldKey;
 
   function renderMine() {
     myLayer.clearLayers();
-    mine.forEach((m) => {
+    const list = mine.map((m, i) => [m, i]).filter(([m]) => inWorld(m));
+    list.forEach(([m]) => {
       L.marker(toLatLng(m.x, m.z), { icon: pinIcon(m.cat) }).addTo(myLayer)
-        .bindPopup(`<strong>${esc(m.name)}</strong><p class="map-popup-cat">${esc(t(`map.cat.${m.cat}`))}</p>${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="map-popup-coords">${esc(gameCoords(m.x, m.z))}</p>`);
+        .bindPopup(() => `<strong>${esc(m.name)}</strong><p class="map-popup-cat">${esc(t(`map.cat.${m.cat}`))}</p>${m.note ? `<p>${esc(m.note)}</p>` : ''}<p class="map-popup-coords">${esc(gameCoords(m.x, m.z))}${myPos ? ` · ${esc(t('map.pos.fromYou', { d: distLabel(m) }))}` : ''}</p>${actionsHtml(m.x, m.z)}`, { minWidth: 220 });
     });
-    listEl.innerHTML = mine.map((m, i) => `<li><button type="button" class="map-marker-item" style="--pin:${myCat(m.cat).color}" data-go="${i}">
+    listEl.innerHTML = list.map(([m, i]) => `<li><button type="button" class="map-marker-item" style="--pin:${myCat(m.cat).color}" data-go="${i}">
       <strong>${esc(m.name)}</strong><small>${esc(gameCoords(m.x, m.z))}</small></button>
       <button type="button" class="map-marker-del" data-del="${i}" aria-label="${esc(t('map.delete'))}" title="${esc(t('map.delete'))}">&times;</button></li>`).join('');
   }
@@ -373,16 +689,17 @@ export async function initMapPage(root, params) {
 
   let adding = false;
   let pending = null;
-  const setAdding = (on) => {
+  function setAdding(on) {
     adding = on;
     addBtn.setAttribute('aria-pressed', String(on));
-    canvas.classList.toggle('is-adding', on);
+    canvas.classList.toggle('is-adding', on || picking);
     // a instrução fica no "?" ao lado de "Meus marcadores"; aqui só o aviso enquanto está adicionando
     hint.textContent = t('map.hintAdding');
     hint.hidden = !on;
-  };
-  addBtn.addEventListener('click', () => setAdding(!adding));
+  }
+  addBtn.addEventListener('click', () => { setPicking(false); setAdding(!adding); });
   map.on('click', (e) => {
+    if (picking) { setPicking(false); setPos(toWorld(e.latlng)); return; }
     if (!adding) return;
     pending = toWorld(e.latlng);
     dialog.reset();
@@ -393,7 +710,9 @@ export async function initMapPage(root, params) {
     e.preventDefault();
     if (!pending) return;
     const f = new FormData(dialog);
-    mine.push({ name: String(f.get('name') || '').trim().slice(0, 60), cat: f.get('cat'), note: String(f.get('note') || '').trim().slice(0, 300), x: Math.round(pending.x), z: Math.round(pending.z) });
+    const m = { name: String(f.get('name') || '').trim().slice(0, 60), cat: f.get('cat'), note: String(f.get('note') || '').trim().slice(0, 300), x: Math.round(pending.x), z: Math.round(pending.z) };
+    if (worldKey !== NAV) m.w = worldKey;
+    mine.push(m);
     writeJSON(STORAGE_KEY, mine);
     dialog.hidden = true;
     pending = null;
@@ -417,7 +736,100 @@ export async function initMapPage(root, params) {
     }
   });
 
-  // ---------------------------------------------------------------- links diretos: #mapa?q=Nome  /  #mapa?loot=itemId
+  // ---------------------------------------------------------------- mundo gerado (RWG)
+  const rwgFiles = root.querySelector('#map-rwg-files');
+  const rwgFolder = root.querySelector('#map-rwg-folder');
+  const rwgAgain = root.querySelector('#map-rwg-again');
+  const rwgBack = root.querySelector('#map-rwg-back');
+  const rwgStatus = root.querySelector('#map-rwg-status');
+  const worldName = root.querySelector('#map-world-name');
+  const status = (msg, err) => { rwgStatus.textContent = msg || ''; rwgStatus.hidden = !msg; rwgStatus.classList.toggle('is-error', !!err); };
+  // pasta escolhida no celular nem sempre funciona: o botão de pasta só aparece onde o navegador aceita
+  if (!('webkitdirectory' in rwgFolder) || matchMedia('(pointer: coarse)').matches) rwgFolder.closest('label').hidden = true;
+
+  const wName = (w) => w.name || t('map.rwg.defaultName');
+  function switchWorld(next) {
+    map.closePopup();
+    clearLoot();
+    results.hidden = true;
+    setAdding(false); setPicking(false);
+    if (rwgOverlay) { map.removeLayer(rwgOverlay); URL.revokeObjectURL(rwgOverlay._url); rwgOverlay = null; }
+    data = next || navData;
+    worldKey = next ? `rwg:${next.name}` : NAV;
+    HALF = data.world / 2;
+    bounds = [[0, 0], [data.world, data.world]];
+    if (next) {
+      map.removeLayer(tileLayer);
+      rwgOverlay = L.imageOverlay(next.image, bounds, { className: 'map-rwg-img' }).addTo(map);
+      map.setMinZoom(-1.5);
+    } else {
+      tileLayer.addTo(map);
+      map.setMinZoom(0);
+    }
+    map.setMaxBounds([[-600, -600], [data.world + 600, data.world + 600]]);
+    drawTowns();
+    buildMarkers();
+    renderFilters();
+    myPos = allPos[worldKey] || null;
+    posInput.value = myPos ? gameCoords(myPos.x, myPos.z) : '';
+    drawPos();
+    renderMine();
+    refresh();
+    focused = false;
+    map.fitBounds(bounds, { animate: false });
+    titleEl.textContent = next ? t('map.rwg.pageTitle', { name: wName(next) }) : t('map.title');
+    root.querySelector('#map-subtitle').textContent = next ? t('map.rwg.subtitle') : t('map.subtitle');
+    // a troca de idioma recarrega a página: lembra (nesta aba) que o mundo gerado estava aberto
+    try { if (next) sessionStorage.setItem(RWG_ON, '1'); else sessionStorage.removeItem(RWG_ON); } catch (e) { /* ignora */ }
+    worldName.hidden = !next;
+    worldName.textContent = next ? t('map.rwg.loaded', { name: wName(next), size: fmtNum(next.world, 0), n: next.pois.length }) : '';
+    rwgBack.hidden = !next;
+    rwgAgain.hidden = true;
+    if (!next) offerSaved();
+  }
+  async function openWorld(files, name, remember) {
+    status(t('map.rwg.reading'));
+    try {
+      const w = await readRwg(files, name);
+      switchWorld(w);
+      status(w.hasBiomes ? '' : t('map.rwg.noBiomes'));
+      if (remember) {
+        const keep = {};
+        [...files].forEach((f) => { if (RWG_FILES.includes(f.name.toLowerCase())) keep[f.name.toLowerCase()] = f; });
+        saveWorld({ name, files: keep });
+      }
+    } catch (e) {
+      status(e.message || String(e), true);
+    }
+  }
+  const worldNameOf = (files) => {
+    const rel = files[0]?.webkitRelativePath || '';
+    return rel.split('/').filter(Boolean).slice(-2, -1)[0] || '';
+  };
+  rwgFiles.addEventListener('change', () => { if (rwgFiles.files.length) openWorld([...rwgFiles.files], '', true); rwgFiles.value = ''; });
+  rwgFolder.addEventListener('change', () => {
+    const files = [...rwgFolder.files].filter((f) => RWG_FILES.includes(f.name.toLowerCase()));
+    if (rwgFolder.files.length) openWorld(files, worldNameOf([...rwgFolder.files]), true);
+    rwgFolder.value = '';
+  });
+  rwgBack.addEventListener('click', () => { status(''); switchWorld(null); });
+  let savedWorld = null;
+  async function offerSaved() {
+    savedWorld = await readWorld();
+    rwgAgain.hidden = !savedWorld || worldKey !== NAV;
+    if (savedWorld) rwgAgain.textContent = t('map.rwg.again', { name: wName(savedWorld) });
+  }
+  rwgAgain.addEventListener('click', () => { if (savedWorld) openWorld(Object.values(savedWorld.files), savedWorld.name, false); });
+  let reopen = false;
+  try { reopen = sessionStorage.getItem(RWG_ON) === '1' && !params.get('at') && !params.get('q') && !params.get('loot') && !params.get('obj'); } catch (e) { reopen = false; }
+  if (reopen) readWorld().then((w) => (w ? openWorld(Object.values(w.files), w.name, false) : offerSaved()));
+  else {
+    // link direto (lugar, busca, item) é sempre da Navezgane
+    try { sessionStorage.removeItem(RWG_ON); } catch (e) { /* ignora */ }
+    offerSaved();
+  }
+
+  // ---------------------------------------------------------------- links diretos: #mapa?q=Nome  /  #mapa?loot=itemId  /  #mapa?at=x,z
   if (params.get('loot')) pickLoot(params.get('loot'));
   if (params.get('obj')) pickObject(params.get('obj'));
   // o tamanho da área só fica certo depois da animação de troca de página: reenquadra quando ela muda
@@ -428,16 +840,39 @@ export async function initMapPage(root, params) {
   });
   ro.observe(canvas);
   ['pointerdown', 'wheel', 'touchstart'].forEach((ev) => canvas.addEventListener(ev, () => { focused = true; }, { passive: true }));
-  if (params.get('q')) {
+  drawPos();
+  renderNear();
+  if (myPos) posInput.value = gameCoords(myPos.x, myPos.z);
+  const later = (fn) => {
+    const timer = setTimeout(fn, 350);
+    results.addEventListener('click', () => clearTimeout(timer), { once: true });
+    search.addEventListener('input', () => clearTimeout(timer), { once: true });
+  };
+  if (params.get('at')) {
+    const [ax, az] = params.get('at').split(',').map(Number);
+    if (Number.isFinite(ax) && Number.isFinite(az)) {
+      focused = true;
+      let best = null; let bd = 40;
+      markers.forEach((m) => { const d = Math.hypot(m.poi.x - ax, m.poi.z - az); if (d < bd) { bd = d; best = m; } });
+      const mk = mine.map((m, i) => [m, i]).find(([m]) => inWorld(m) && Math.hypot(m.x - ax, m.z - az) < 3);
+      if (best) later(() => focusPoi(best));
+      else {
+        // ponto sem POI (ex.: um marcador de outra pessoa): mostra um alfinete com as coordenadas
+        later(() => {
+          map.setView(toLatLng(ax, az), 4.5);
+          if (!mk) {
+            L.marker(toLatLng(ax, az), { icon: pinIcon('other') }).addTo(myLayer)
+              .bindPopup(() => `<p class="map-popup-coords">${esc(gameCoords(ax, az))}</p>${actionsHtml(ax, az)}`, { minWidth: 220 }).openPopup();
+          }
+        });
+      }
+    }
+  } else if (params.get('q')) {
     search.value = params.get('q');
     renderResults();
     const q = normalize(params.get('q'));
     const i = hay.findIndex((h) => h === q || h.includes(q));
     // foco do link; cancelado se a pessoa já escolheu outra coisa antes de ele acontecer
-    if (i >= 0) {
-      const timer = setTimeout(() => focusPoi(markers[i]), 350);
-      results.addEventListener('click', () => clearTimeout(timer), { once: true });
-      search.addEventListener('input', () => clearTimeout(timer), { once: true });
-    }
+    if (i >= 0) later(() => focusPoi(markers[i]));
   }
 }

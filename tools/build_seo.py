@@ -92,6 +92,18 @@ PAGES: dict[str, tuple[str, str, str]] = {
     'horda': ('Horda / Lua de Sangue', '7 Days to Die Lua de Sangue e horda',
               'Lua de Sangue de 7 Days to Die: quando vem, quantos zumbis e quais por gamestage, zumbis especiais '
               'e dicas de base.'),
+    'eletricidade': ('Eletricidade e armadilhas', '7 Days to Die eletricidade, geradores e armadilhas',
+                     'Eletricidade em 7 Days to Die: gerador, bateria e painel solar, quanto cada aparelho gasta, '
+                     'sensores, relés e o dano das armadilhas, com dados do jogo.'),
+    'agricultura': ('Agricultura', '7 Days to Die agricultura: plantar e colher',
+                    'Como plantar em 7 Days to Die: canteiro, tempo de crescimento, quanto cada planta rende e os '
+                    'bônus do perk e da armadura de fazendeiro.'),
+    'clima': ('Clima e temperatura', '7 Days to Die clima, tempestades e temperatura',
+              'Clima de 7 Days to Die por bioma: chance de chuva, neblina e neve, temperaturas, tempestades e os '
+              'efeitos de calor e frio.'),
+    'veiculos': ('Veículos', '7 Days to Die veículos: velocidade e combustível',
+                 'Todos os veículos de 7 Days to Die: velocidade, combustível, assentos, bagageiro, vida e encaixes '
+                 'de mod.'),
     'tier-list': ('Tier List', '7 Days to Die tier list de armas e perks',
                   'Monte e publique sua tier list de 7 Days to Die: armas, armaduras, perks e mods de A a E, com '
                   'avaliações e comentários da comunidade.'),
@@ -160,6 +172,15 @@ OG_EN: dict[str, tuple[str, str]] = {
     'horda': ('7 Days to Die Blood Moon — Horde Size by Game Stage',
               'When the 7 Days to Die Blood Moon comes, how many zombies and which ones by game stage, special '
               'zombies and base tips.'),
+    'eletricidade': ('7 Days to Die Electricity & Traps — Power, Generators, Damage',
+                     'How power works in 7 Days to Die: generator, battery and solar banks, what each device uses, '
+                     'sensors, relays and trap damage.'),
+    'agricultura': ('7 Days to Die Farming — Growth Time & Harvest',
+                    'How to farm in 7 Days to Die: farm plots, growth time, harvest per crop and perk and farmer armor bonuses.'),
+    'clima': ('7 Days to Die Weather, Storms & Temperature by Biome',
+              'Weather chances, temperatures and storms for every 7 Days to Die biome, plus hot and cold effects.'),
+    'veiculos': ('7 Days to Die Vehicles — Speed, Fuel, Storage',
+                 'Every 7 Days to Die vehicle: speed, fuel, seats, storage, health and mod slots.'),
     'tier-list': ('7 Days to Die Tier List Maker — Weapons, Armor, Perks, Mods',
                   'Rank 7 Days to Die weapons, armor sets, perks and mods from A to E, publish your list and rate others.'),
     'comunidade': ('7 Days to Die Community Builds & Tier Lists',

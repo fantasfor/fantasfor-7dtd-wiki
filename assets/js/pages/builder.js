@@ -8,7 +8,7 @@
 // perk custa 1 por nível e exige nível do atributo.
 import { t, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, escLines, fmtNum, normalize, openItemModal, buffBlock } from '../data.js';
-import { mountSkills } from '../skills-ui.js';
+import { mountSkills } from '../skills-ui.js?v=7d-28';
 import { getUser, publicName, loadFirebase, COLL } from '../cloud.js';
 import { publishBuild, pubMap } from './builds-community.js';
 import { shareButton } from '../social.js';

@@ -148,4 +148,6 @@ export async function initHordePage(root, params) {
 
   if (params.get('gs')) gsIn.value = params.get('gs');
   renderStage();
+  // calculadora de loot stage e da próxima Lua de Sangue (assets/js/pages/horde-loot.js)
+  import('./horde-loot.js?v=7d-28').then((m) => m.initLootCalc(el('#hd-loot'), data)).catch((e) => console.warn('loot calc', e));
 }

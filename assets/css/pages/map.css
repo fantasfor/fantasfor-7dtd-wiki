@@ -1474,3 +1474,157 @@
 .map-toast[hidden] {
   display: none;
 }
+
+/* ---------- ajudas: mundo gerado, minha posição, bioma, teletransporte e link ---------- */
+.map-world {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.map-world .map-side-title {
+  margin: 0;
+}
+
+.map-world-btns,
+.map-pos-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+label.map-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-world-btns .map-btn,
+.map-pos-btns .map-btn {
+  flex: 1 1 auto;
+  min-height: 34px;
+  padding: 0 10px;
+  font-size: 0.82rem;
+}
+
+.map-world-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+#map-rwg-status.is-error {
+  color: #ff8a8a;
+}
+
+.map-pos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+
+.map-pos .map-btn {
+  min-height: 0;
+}
+
+#map-near .map-res-title {
+  margin: 4px 0 0;
+}
+
+#map-near .map-near-list {
+  max-height: 32vh;
+}
+
+.map-biome-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  border-radius: 2px;
+  vertical-align: -1px;
+}
+
+.map-popup-dist {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0 4px;
+}
+
+.map-cmd {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.map-cmd code {
+  overflow: hidden;
+  padding: 4px 8px;
+  color: #ecd760;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  user-select: all;
+}
+
+.map-copy {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid #686e73;
+  background: #191a1a;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.map-cmd .map-copy {
+  border-width: 0 0 0 1px;
+}
+
+.map-copy:hover,
+.map-copy:focus-visible {
+  border-color: var(--accent);
+}
+
+.map-copy:disabled {
+  color: #8fe3a7;
+  cursor: default;
+}
+
+/* "você está aqui": ponto azul com anel, como um GPS */
+.map-you span {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #3b8cff;
+  box-shadow: 0 0 0 4px rgba(59, 140, 255, 0.35), 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.map-rwg-img {
+  image-rendering: auto;
+}
+
+@media (max-width: 860px) {
+  .map-world-btns .map-btn,
+  .map-pos-btns .map-btn {
+    min-height: 40px;
+  }
+}
+
+.map-world-btns [hidden],
+.map-pos-btns [hidden] {
+  display: none;
+}

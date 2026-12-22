@@ -5,6 +5,7 @@
 import { t, tCount, pick } from '../i18n.js';
 import { loadData, loadIndex, esc, escLines, normalize, iconImg, ingredientChip, openItemModal } from '../data.js';
 import { bindInfoTip, itemTip } from '../info-tip.js';
+import { checkBox, mountChecklistBar, bindCheckboxes, isDone } from '../checklist.js';
 
 const TYPES = ['all', 'livros', 'revistas'];
 
@@ -27,6 +28,7 @@ export async function initBooksMagazinesPage(root, params) {
   const itemName = (id) => { const x = items.get(id); return x ? `${x.name_pt} ${x.name_en}` : ''; };
   const tipChip = (id) => ingredientChip(items, id, 0).replace('class="ing-chip"', `class="ing-chip" data-tip="item:${esc(id)}"`);
 
+  const volId = (b) => b.item || b.id;
   function bookCard(s) {
     return `
       <article class="item-card book-card">
@@ -34,7 +36,7 @@ export async function initBooksMagazinesPage(root, params) {
         <span class="item-card-category">${esc(t('bm2.book'))} · ${esc(t('books.volumes', { n: s.books.length }))}</span>
         ${pick(s, 'desc') ? `<p class="item-card-description">${escLines(pick(s, 'desc'))}</p>` : ''}
         <ol class="perk-levels book-list">${s.books.map((b) => `<li>
-          <button type="button" class="book-vol"${b.item ? ` data-item-id="${esc(b.item)}" data-tip="item:${esc(b.item)}"` : ''}>${iconImg(items.get(b.item), 'ing-icon')}<strong>${esc(pick(b, 'name'))}</strong></button>
+          <button type="button" class="book-vol"${b.item ? ` data-item-id="${esc(b.item)}" data-tip="item:${esc(b.item)}"` : ''}>${iconImg(items.get(b.item), 'ing-icon')}<strong>${esc(pick(b, 'name'))}</strong></button>${checkBox('books', volId(b))}
           ${pick(b, 'desc') ? `<p>${escLines(pick(b, 'desc'))}</p>` : ''}
         </li>`).join('')}</ol>
         ${pick(s, 'complete') ? `<div class="armor-bonus"><strong>${esc(t('books.complete'))}</strong><p>${escLines(pick(s, 'complete'))}</p></div>` : ''}
@@ -46,7 +48,7 @@ export async function initBooksMagazinesPage(root, params) {
     return `
       <article class="item-card magazine-card">
         <h3 class="item-card-title">${esc(pick(m, 'name'))}</h3>
-        <span class="item-card-category">${esc(t('bm2.magazine'))}</span>
+        <span class="item-card-category">${esc(t('bm2.magazine'))}</span>${checkBox('mags', m.id)}
         ${pick(m, 'desc') ? `<p class="item-card-description">${escLines(pick(m, 'desc'))}</p>` : ''}
         ${rows.length ? `<ul class="mag-unlocks">${rows.map((u) => `<li>
           <div class="mag-items">${u.items.filter((id) => items.has(id)).map(tipChip).join('')}</div>
@@ -55,13 +57,23 @@ export async function initBooksMagazinesPage(root, params) {
       </article>`;
   }
 
+  // filtro da checklist: 'todo' mostra quem ainda tem algo sem marcar; 'done' quem tem algo marcado
+  const ckOk = (ids, kind) => { const f = ck.filter(); return f === 'all' || ids.some((id) => isDone(kind, id) === (f === 'done')); };
+  const ck = mountChecklistBar(root.querySelector('#bm-check'), {
+    groups: [{ kind: 'books', ids: () => series.flatMap((s) => s.books.map(volId)) }, { kind: 'mags', ids: () => mags.filter((m) => m.unlocks.length).map((m) => m.id) }],
+    what: 'books', onChange: () => render()
+  });
+  bindCheckboxes(container, () => { ck.refresh(); if (ck.filter() !== 'all') render(); });
+
   function render() {
     tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.bmType === type)));
     const q = normalize(search.value);
     const books = type === 'revistas' ? [] : series
+      .filter((s) => ckOk(s.books.map(volId), 'books'))
       .filter((s) => !q || normalize(`${s.name_pt} ${s.name_en} ${s.books.map((b) => `${b.name_pt} ${b.name_en} ${b.desc_pt || ''} ${b.desc_en || ''}`).join(' ')}`).includes(q))
       .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
     const magList = type === 'livros' ? [] : mags
+      .filter((m) => ckOk([m.id], 'mags'))
       .filter((m) => m.unlocks.length && (!q || normalize(`${m.name_pt} ${m.name_en} ${m.unlocks.flatMap((u) => u.items).map(itemName).join(' ')}`).includes(q)))
       .sort((a, b) => pick(a, 'name').localeCompare(pick(b, 'name')));
     count.textContent = type === 'all'

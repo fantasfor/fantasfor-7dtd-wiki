@@ -425,6 +425,38 @@ def sleepers(p):
 
 
 # ------------------------------------------------------------------ POIs
+def poi_kind(name, p):
+    """tipo do POI no mapa (cor e filtro); usado também por tools/build_poi_catalog.py"""
+    if (p.get("TraderArea") or "").lower() == "true":
+        return "trader"
+    z = (p.get("Zoning") or "").lower()
+    g = (p.get("EditorGroups") or "").lower()
+    n = name.lower()
+    if "downtown" in z or n.startswith("skyscraper"):
+        return "downtown"
+    if "industrial" in z or "industrial" in g or n.startswith(("factory", "utility", "warehouse")):
+        return "industrial"
+    if "commercial" in z or "commercial" in g or n.startswith(("store", "shop")):
+        return "commercial"
+    if "residential" in z or "house" in g or n.startswith(("house", "apartment")):
+        return "residential"
+    return "wild"
+
+
+def biome_reader(path, world=WORLD_SIZE):
+    """bioma (forest, burnt, desert, snow, wasteland) num ponto x,z do mundo, lido do biomes.png (norte em cima)"""
+    bio = np.array(Image.open(path).convert("RGB"))
+    hgt, wid = bio.shape[:2]
+    names = {k: v[0] for k, v in BIOMES.items()}
+    half = world / 2
+
+    def at(x, z):
+        px = min(wid - 1, max(0, int((x + half) * wid / world)))
+        py = min(hgt - 1, max(0, int((half - z) * hgt / world)))
+        return names.get(tuple(int(c) for c in bio[py, px]), "forest")
+    return at
+
+
 def pois():
     loc = {}
     with open(os.path.join(DATA, "Config", "Localization.csv"), encoding="utf-8") as f:
@@ -442,21 +474,8 @@ def pois():
                 out[e.get("name")] = e.get("value") or ""
         return out
 
-    def kind(name, p):
-        if (p.get("TraderArea") or "").lower() == "true":
-            return "trader"
-        z = (p.get("Zoning") or "").lower()
-        g = (p.get("EditorGroups") or "").lower()
-        n = name.lower()
-        if "downtown" in z or n.startswith("skyscraper"):
-            return "downtown"
-        if "industrial" in z or "industrial" in g or n.startswith(("factory", "utility", "warehouse")):
-            return "industrial"
-        if "commercial" in z or "commercial" in g or n.startswith(("store", "shop")):
-            return "commercial"
-        if "residential" in z or "house" in g or n.startswith(("house", "apartment")):
-            return "residential"
-        return "wild"
+    kind = poi_kind
+    biome_at = biome_reader(os.path.join(WORLD, "biomes.png"))
 
     import re
     TOWN_PART = re.compile(r"_city_blk|_street_|_median_", re.I)
@@ -495,6 +514,7 @@ def pois():
             "t": tier,
             "x": round(cx),
             "z": round(cz),
+            "b": biome_at(cx, cz),
         })
     out.sort(key=lambda p: (p["k"] != "trader", -p["t"], p["name_en"]))
     with open(os.path.join(OUT_DATA, "map-pois.json"), "w", encoding="utf-8") as f:

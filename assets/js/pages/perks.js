@@ -1,7 +1,7 @@
 // Habilidades: a mesma tela do jogo (lista de atributos/perks à esquerda, níveis à direita), em modo consulta.
 import { t } from '../i18n.js';
 import { loadData, esc } from '../data.js';
-import { mountSkills } from '../skills-ui.js';
+import { mountSkills } from '../skills-ui.js?v=7d-28';
 
 export async function initPerksPage(root, params) {
   const box = root.querySelector('#skills');

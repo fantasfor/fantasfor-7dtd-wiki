@@ -2,10 +2,28 @@
 // Usada na página Habilidades (modo consulta) e no Builder Maker (modo build: comprar/vender níveis).
 //   mountSkills(el, atts, { mode: 'wiki' | 'build', state, onChange, onSelect, selected })
 //   state (modo build): { att: {id: nível}, perk: {id: nível}, available: () => pontos livres }
-import { t, pick } from './i18n.js';
+import { t, pick, addStrings } from './i18n.js';
 import { esc, escLines, normalize } from './data.js';
 
 const UI = (n) => `assets/img/ui/${n}.webp`;
+
+// textos do botão "Max" e dos avisos do modo build (ficam aqui para não mexer no i18n.js inteiro)
+addStrings({
+  pt: {
+    'perks.max': 'Max',
+    'perks.maxTip': 'Compra todos os níveis que der com os pontos livres',
+    'perks.needAtt': 'Falta atributo: o nível {lv} pede {att} {need} (você tem {now}).',
+    'perks.needPoints': 'Faltam {n} ponto(s) para o próximo nível.',
+    'perks.maxed': 'Nível máximo.'
+  },
+  en: {
+    'perks.max': 'Max',
+    'perks.maxTip': 'Buys every level you can with the free points',
+    'perks.needAtt': 'Missing attribute: level {lv} needs {att} {need} (you have {now}).',
+    'perks.needPoints': 'You need {n} more point(s) for the next level.',
+    'perks.maxed': 'Max level.'
+  }
+});
 
 export function mountSkills(el, atts, opts = {}) {
   const mode = opts.mode || 'wiki';
@@ -70,6 +88,43 @@ export function mountSkills(el, atts, opts = {}) {
     return `<span class="sk-buy is-lock"><img src="${UI('lock')}" alt="" /></span>`;
   }
 
+  // modo build: o que impede comprar o próximo nível (atributo baixo ou pontos), ou '' se dá para comprar
+  function blocker(isAtt, a, item, cur, max) {
+    if (cur >= max) return t('perks.maxed');
+    const lv = cur + 1;
+    if (!isAtt) {
+      const q = reqOf(item, lv);
+      if (q && q.att === a.id && attLv(a.id) < q.lv) {
+        return t('perks.needAtt', { lv, att: attName(a), need: q.lv, now: attLv(a.id) });
+      }
+    }
+    const cost = isAtt ? a.costs[lv - 1] : 1;
+    return free() < cost ? t('perks.needPoints', { n: cost - Math.max(0, free()) }) : '';
+  }
+  // botão "Max" + aviso, logo abaixo da descrição
+  function buildActions(isAtt, a, item, cur, max) {
+    if (mode !== 'build') return '';
+    const why = blocker(isAtt, a, item, cur, max);
+    return `<div class="sk-actions">
+        <button type="button" class="map-btn map-btn-sm sk-max" data-max ${why ? 'disabled' : ''} title="${esc(t('perks.maxTip'))}">${esc(t('perks.max'))}</button>
+        ${why ? `<span class="sk-warn${cur >= max ? ' is-done' : ''}" role="status">${esc(why)}</span>` : ''}
+      </div>`;
+  }
+  // compra nível por nível até travar (pontos, requisito ou máximo); cada compra entra na ordem do Builder
+  function maxOut() {
+    const isAtt = attById.has(sel);
+    const a = isAtt ? attById.get(sel) : perkInfo.get(sel).a;
+    const item = isAtt ? a : perkInfo.get(sel).p;
+    const max = isAtt ? 10 : item.levels.length;
+    for (let guard = 0; guard < 12; guard++) {
+      const cur = isAtt ? attLv(a.id) : rank(item.id);
+      if (blocker(isAtt, a, item, cur, max)) break;
+      if (isAtt) st.att[a.id] = cur + 1; else st.perk[item.id] = cur + 1;
+      opts.onChange?.({ action: 'buy', kind: isAtt ? 'att' : 'perk', id: sel, lv: cur + 1 });
+    }
+    render();
+  }
+
   function rightHtml() {
     const isAtt = attById.has(sel);
     const info = isAtt ? null : perkInfo.get(sel);
@@ -100,6 +155,7 @@ export function mountSkills(el, atts, opts = {}) {
       <header class="sk-bar"><span class="sk-title"><img class="sk-hat" src="${UI('skills')}" alt="" />${esc(title)}</span>
         <span class="sk-points">${esc(t('perks.levelOf', { a: mode === 'build' ? cur : (isAtt ? 1 : 0), b: max }))}</span></header>
       <div class="sk-desc">${icon(item, 'sk-big')}<p>${desc}</p></div>
+      ${buildActions(isAtt, a, item, cur, max)}
       <div class="sk-head sk-head-r"><span>${esc(t('perks.colLevel'))}</span><span>${esc(t('perks.colUnlocks'))}</span><span>${mode === 'build' ? esc(t('perks.colBuy')) : ''}</span></div>
       <ul class="sk-levels">${rows}</ul>
     </div>`;
@@ -116,6 +172,7 @@ export function mountSkills(el, atts, opts = {}) {
   el.addEventListener('click', (e) => {
     const tb = e.target.closest('[data-tab]');
     if (tb) { tab = tb.dataset.tab; sel = tab; shownLevel = null; render(); opts.onSelect?.(sel); return; }
+    if (mode === 'build' && e.target.closest('[data-max]')) { maxOut(); return; }
     const buy = e.target.closest('[data-buy]');
     const sell = e.target.closest('[data-sell]');
     if (mode === 'build' && (buy || sell)) {

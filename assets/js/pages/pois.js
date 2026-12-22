@@ -6,6 +6,7 @@ import { t, getLang, pick } from '../i18n.js';
 import { loadData, esc, normalize, fmtNum, moreBlock } from '../data.js';
 import { bindInfoTip } from '../info-tip.js';
 import { copyLinkButton } from '../share.js';
+import { checkBox, mountChecklistBar, bindCheckboxes, passes } from '../checklist.js';
 
 const S = {
   pt: {
@@ -125,6 +126,7 @@ export async function initPoisPage(root, params) {
       ${p.img ? `<img class="poi-img" src="${esc(p.img)}" alt="" loading="lazy" width="360" height="203" data-tip="poi:${esc(p.id)}" />` : ''}
       <div class="poi-body">
         <div class="poi-head"><h3 class="item-card-title">${esc(name)}</h3>${tierBadge(p.t)}</div>
+        ${checkBox('pois', p.id)}
         <span class="item-card-category">${esc(t(`map.kind.${p.k}`))}</span>
         <p class="poi-facts">${esc(T('size', { x: p.size[0], z: p.size[2], y: p.size[1] }))}${p.zmb ? ` · ${esc(T('zombies', { a: p.zmb[0], b: p.zmb[1] }))}` : ''}${p.boss ? ` <span class="poi-boss">${esc(T('boss'))}</span>` : ''}</p>
         ${p.q ? `<div class="poi-quests"><small>${esc(T('quests'))}:</small>${p.q.map((q) => `<span class="poi-q poi-q-${q}">${esc(T(`q_${q}`))}</span>`).join('')}</div>` : ''}
@@ -139,6 +141,7 @@ export async function initPoisPage(root, params) {
   }
 
   let list = [];
+  let listAll = [];
   let shown = 0;
   const moreBtn = document.createElement('button');
   moreBtn.type = 'button';
@@ -169,12 +172,18 @@ export async function initPoisPage(root, params) {
       && (!bio || (bio === 'nav' ? p.nav : bio === 'rwg' ? !p.nav : (p.bio || []).includes(bio)))
       && (!quest || (quest === 'any' ? p.q : quest === 'none' ? !p.q : (p.q || []).includes(quest))))
       .sort((a, b) => (b.nav ? 1 : 0) - (a.nav ? 1 : 0) || b.t - a.t || pick(a, 'name').localeCompare(pick(b, 'name')));
+    listAll = list;
+    list = list.filter((p) => passes('pois', p.id, ck.filter()));
     count.textContent = list.length === 1 ? T('count1') : T('count', { n: fmtNum(list.length, 0) });
     container.innerHTML = list.length ? '' : `<div class="items-no-results">${esc(T('none'))}</div>`;
     shown = 0;
     moreBtn.remove();
     showMore();
+    ck?.refresh();
   }
+  // checklist: POIs visitados (conta sobre a lista filtrada atual)
+  const ck = mountChecklistBar($('#poi-check'), { groups: [{ kind: 'pois', ids: () => listAll.map((p) => p.id) }], what: 'pois', onChange: () => render() });
+  bindCheckboxes(container, () => { ck.refresh(); });
   let focus = params.get('poi') || '';
   [search, tierSel, kindSel, bioSel, questSel].forEach((el) => el.addEventListener(el === search ? 'input' : 'change', () => { focus = ''; render(); }));
   search.addEventListener('input', loadMore, { once: true });

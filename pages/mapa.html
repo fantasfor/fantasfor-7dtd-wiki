@@ -1,23 +1,52 @@
 <section class="map-page">
   <header class="map-header">
     <div>
-      <h1 class="help-row"><span data-i18n="map.title">Mapa interativo</span><button type="button" class="help-tip" data-i18n-help="map.subtitleHelp">?</button></h1>
-      <p class="map-subtitle" data-i18n="map.subtitle"></p>
+      <h1 class="help-row"><span id="map-title" data-i18n="map.title">Mapa interativo</span><button type="button" class="help-tip" data-i18n-help="map.subtitleHelp">?</button></h1>
+      <p class="map-subtitle" id="map-subtitle" data-i18n="map.subtitle"></p>
     </div>
   </header>
 
   <div class="map-layout">
     <aside class="map-side">
+      <!-- mundo: a Navezgane ou um mundo gerado (RWG) que a pessoa abre do próprio computador, sem enviar nada -->
+      <div class="map-world" id="map-world">
+        <h2 class="map-side-title help-row"><span data-i18n="map.rwg.title">Mundo gerado (RWG)</span><button type="button" class="help-tip" data-i18n-help="map.rwg.help|map.rwg.help2">?</button></h2>
+        <p class="map-hint map-world-name" id="map-world-name" hidden></p>
+        <div class="map-world-btns">
+          <label class="map-btn"><input type="file" id="map-rwg-files" multiple accept=".xml,.png" hidden /><span data-i18n="map.rwg.files">Abrir arquivos do mundo</span></label>
+          <label class="map-btn map-rwg-folder"><input type="file" id="map-rwg-folder" webkitdirectory hidden /><span data-i18n="map.rwg.folder">Abrir pasta do mundo</span></label>
+          <button type="button" class="map-btn" id="map-rwg-again" hidden></button>
+          <button type="button" class="map-btn" id="map-rwg-back" data-i18n="map.rwg.back" hidden>Voltar para a Navezgane</button>
+        </div>
+        <p class="map-hint" id="map-rwg-status" role="status" hidden></p>
+      </div>
+
       <!-- uma busca só: locais (POIs) e itens (onde o item aparece no loot) -->
       <input type="search" class="map-input" id="map-search" autocomplete="off" placeholder="Buscar..." data-i18n-placeholder="map.search" aria-label="Buscar" data-i18n-aria="map.search" />
       <div class="map-results" id="map-results" hidden></div>
       <div id="map-loot-info"></div>
+
+      <!-- posição do jogador: comerciante mais perto e lugares ordenados pela distância -->
+      <h2 class="map-side-title help-row"><span data-i18n="map.pos.title">Minha posição</span><button type="button" class="help-tip" data-i18n-help="map.pos.help">?</button></h2>
+      <form class="map-pos" id="map-pos-form" autocomplete="off">
+        <input type="text" class="map-input" id="map-pos" inputmode="text" placeholder="1234 N, 567 L" data-i18n-placeholder="map.pos.placeholder" aria-label="Minha posição" data-i18n-aria="map.pos.title" />
+        <button type="submit" class="map-btn primary" data-i18n="map.pos.go">Ir</button>
+      </form>
+      <div class="map-pos-btns">
+        <button type="button" class="map-btn" id="map-pos-pick" aria-pressed="false" data-i18n="map.pos.pick">Escolher no mapa</button>
+        <button type="button" class="map-btn" id="map-pos-clear" data-i18n="map.clear" hidden>Limpar</button>
+      </div>
+      <p class="map-hint" id="map-pos-msg" role="status" hidden></p>
+      <div id="map-near"></div>
 
       <h2 class="map-side-title" data-i18n="map.places">Locais (POIs)</h2>
       <div class="map-filters" id="map-kinds" role="group"></div>
 
       <h2 class="map-side-title help-row"><span data-i18n="map.tiers">Dificuldade</span><button type="button" class="help-tip" data-i18n-help="map.tierHint">?</button></h2>
       <div class="map-filters" id="map-tiers" role="group"></div>
+
+      <h2 class="map-side-title help-row"><span data-i18n="map.biomes">Bioma</span><button type="button" class="help-tip" data-i18n-help="map.biomeHint">?</button></h2>
+      <div class="map-filters" id="map-biomes" role="group"></div>
 
       <h2 class="map-side-title help-row"><span data-i18n="map.myMarkers">Meus marcadores</span><button type="button" class="help-tip" data-i18n-help="map.hint">?</button></h2>
       <button type="button" class="map-btn primary" id="map-add" aria-pressed="false" data-i18n="map.add">+ Adicionar marcador</button>

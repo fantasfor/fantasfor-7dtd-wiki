@@ -720,3 +720,9 @@ h3 .q-note { display: inline; margin-left: 6px; }
 .bm2-h { margin: 18px 0 10px; color: var(--accent); font-size: 0.8rem; letter-spacing: 0.08em; text-transform: uppercase; }
 .bm2-h small { color: var(--muted); font-weight: 400; }
 .bm2-grid + .bm2-h { margin-top: 26px; }
+/* Builder: botao "Max" e aviso do que falta (atributo ou pontos) */
+.sk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.sk-max { min-width: 64px; }
+.sk-max:disabled { opacity: 0.45; cursor: default; }
+.sk-warn { flex: 1 1 180px; color: #ff9b7a; font-size: 0.84rem; line-height: 1.4; }
+.sk-warn.is-done { color: #39d98a; }

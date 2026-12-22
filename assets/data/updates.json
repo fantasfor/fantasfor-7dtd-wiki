@@ -4,21 +4,41 @@
     "date": "2026-12-21",
     "pt": {
       "added": [
-        "Comunidade: 3 builds feitas pela IA no Builder Maker (Atirador de Elite para armas de fogo, Esmaga-Crânios para corpo a corpo e Construtor Minerador para construção e sobrevivência), cada uma com atributos, perks na ordem, armadura, armas com mods, consumíveis e explicação de como jogar, e 4 tier lists da IA (Armas, Armaduras, Perks e Mods); todas com \"(IA)\" no nome"
+        "Comunidade: 3 builds feitas pela IA no Builder Maker (Atirador de Elite para armas de fogo, Esmaga-Crânios para corpo a corpo e Construtor Minerador para construção e sobrevivência), cada uma com atributos, perks na ordem, armadura, armas com mods, consumíveis e explicação de como jogar, e 4 tier lists da IA (Armas, Armaduras, Perks e Mods); todas com \"(IA)\" no nome",
+        "Mapa: \"Minha posição\": digite as coordenadas do jogo (ou escolha no mapa) e veja o comerciante mais perto e os lugares ordenados pela distância e direção",
+        "Mapa: cada lugar mostra o comando de teletransporte do jogo pronto para copiar e um botão \"Copiar link\" que abre o mapa direto nele",
+        "Mapa: filtro por bioma (pinhal, floresta queimada, deserto, neve e ermo)",
+        "Mapa: abra o seu mundo gerado (RWG) escolhendo a pasta ou os arquivos dele; o mapa mostra biomas, estradas, cidades, radiação e todos os POIs, tudo lido no navegador, sem enviar nada",
+        "Checklist pessoal: marque os livros e revistas que já leu, os POIs que já visitou e os comerciantes que já achou; cada página mostra \"x de y\", tem filtro \"Só os que faltam\" e botão para limpar. Fica salvo só no seu navegador",
+        "Horda: calculadora de loot stage (dia, nível, bioma, tipo de baú, conjunto Catador e Eye Candy) e de qual dia vem a próxima Lua de Sangue, com a tabela de bônus de cada bioma",
+        "Novas páginas: Eletricidade e armadilhas (fontes, quanto cada aparelho gasta, dano das armadilhas), Agricultura (tempo de crescimento, colheita, receitas das sementes e bônus), Clima e temperatura (tempo e tempestades de cada bioma, efeitos de calor e frio) e Veículos (velocidade, tanque, autonomia, assentos, bagageiro, vida e mods)",
+        "Páginas de dados: selo \"Dados da versão V 3.4.0 (b10) do jogo\" com link para as notas de atualização do jogo"
       ],
       "changed": [
         "Bancada de armas: nunca abre vazia; abre na última arma que você viu ou, para quem nunca usou, na Pistola",
-        "Bancada de trabalho: se o último item visto não tiver receita, abre na própria Bancada de trabalho em vez de ficar vazia"
+        "Bancada de trabalho: se o último item visto não tiver receita, abre na própria Bancada de trabalho em vez de ficar vazia",
+        "Itens e Receitas e Mods: novo filtro de requisito, para ver só as receitas que precisam de revista, livro ou habilidade, ou só as que não precisam de nada",
+        "Builder Maker: botão \"Max\" em cada atributo e perk, que compra todos os níveis que der com os pontos livres, e um aviso que mostra o que falta para o próximo nível (qual atributo e em que nível, ou quantos pontos)"
       ],
       "fixed": []
     },
     "en": {
       "added": [
-        "Community: 3 Builder Maker builds made by the AI (Atirador de Elite for firearms, Esmaga-Crânios for melee and Construtor Minerador for building and survival, published with their Portuguese names), each with attributes, perks in order, armor, weapons with mods, consumables and how to play, plus 4 AI tier lists (Weapons, Armor, Perks and Mods); all marked \"(IA)\""
+        "Community: 3 Builder Maker builds made by the AI (Atirador de Elite for firearms, Esmaga-Crânios for melee and Construtor Minerador for building and survival, published with their Portuguese names), each with attributes, perks in order, armor, weapons with mods, consumables and how to play, plus 4 AI tier lists (Weapons, Armor, Perks and Mods); all marked \"(IA)\"",
+        "Map: \"My position\": type your in-game coordinates (or pick them on the map) to see the nearest trader and the locations sorted by distance and direction",
+        "Map: every location shows the game's teleport command ready to copy and a \"Copy link\" button that opens the map right on it",
+        "Map: biome filter (pine forest, burnt forest, desert, snow and wasteland)",
+        "Map: open your own generated world (RWG) by picking its folder or files; the map shows biomes, roads, cities, radiation and every POI, all read in the browser, nothing is uploaded",
+        "Personal checklist: tick the books and magazines you have read, the POIs you have visited and the traders you have found; each page shows \"x of y\", has an \"Only missing ones\" filter and a clear button. Saved only in your browser",
+        "Horde: loot stage calculator (day, level, biome, container type, Scavenger set and Eye Candy) and which day the next Blood Moon comes, with each biome's bonus table",
+        "New pages: Electricity & traps (sources, what each device uses, trap damage), Farming (growth time, harvest, seed recipes and bonuses), Weather & temperature (weather and storms of each biome, heat and cold effects) and Vehicles (speed, tank, range, seats, storage, health and mods)",
+        "Data pages: \"Data from game version V 3.4.0 (b10)\" badge with a link to the game's patch notes"
       ],
       "changed": [
         "Weapon bench: never opens empty; it opens on the last weapon you viewed or, for first-time visitors, on the Pistol",
-        "Workbench: if the last item you viewed has no recipe, it opens on the Workbench itself instead of staying empty"
+        "Workbench: if the last item you viewed has no recipe, it opens on the Workbench itself instead of staying empty",
+        "Items & Recipes and Mods: new requirement filter, to see only the recipes that need a magazine, book or skill, or only the ones that need nothing",
+        "Builder Maker: \"Max\" button on every attribute and perk, buying every level you can with the free points, and a notice showing what is missing for the next level (which attribute and level, or how many points)"
       ],
       "fixed": []
     }

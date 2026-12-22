@@ -3,6 +3,7 @@
 // e as missões (quests.xml): tipos, tiers, como subir de tier e as recompensas.
 import { t, pick, getLang } from '../i18n.js';
 import { loadData, esc, escLines, normalize, fmtNum, openItemModal, moreBlock, categoryLabel } from '../data.js';
+import { checkBox, mountChecklistBar, bindCheckboxes, passes } from '../checklist.js';
 
 // ------------------------------------------------------------------ textos da página (PT / EN)
 const TX = {
@@ -300,7 +301,7 @@ export async function initTradersPage(root, params) {
     const only = $('#trdList').value;
     const bio = $('#trdBio').value;
     const ids = new Set();
-    const cards = data.traders.filter((tr) => (!who || who === tr.id) && (!bio || placesOf(tr).some((p) => p.bio === bio))).map((tr) => {
+    const cards = data.traders.filter((tr) => (!who || who === tr.id) && (!bio || placesOf(tr).some((p) => p.bio === bio)) && passes('traders', tr.id, ck.filter())).map((tr) => {
       const s = stockHtml(tr.stock, q, only, ids);
       if (q && !s.total) return '';
       const m = tr.map;
@@ -311,7 +312,7 @@ export async function initTradersPage(root, params) {
       return `<article class="trd-card">
         <header class="trd-card-head">
           <img src="assets/img/ui/map_trader.webp" alt="" width="40" height="40" />
-          <div><h2>${esc(pick(tr, 'name'))}</h2>${m && m.name !== pick(tr, 'name') ? `<span>${esc(m.name)}</span>` : ''}</div>
+          <div><h2>${esc(pick(tr, 'name'))}</h2>${m && m.name !== pick(tr, 'name') ? `<span>${esc(m.name)}</span>` : ''}${checkBox('traders', tr.id)}</div>
           ${m ? `<a class="build-action-btn trd-map-btn" href="#mapa?q=${encodeURIComponent(m.name)}">${esc(tx('seeMap'))}</a>` : ''}
         </header>
         <div class="trd-facts">
@@ -324,7 +325,7 @@ export async function initTradersPage(root, params) {
       </article>`;
     }).join('');
     let vend = '';
-    if ((!who || who === 'vending') && !bio) {
+    if ((!who || who === 'vending') && !bio && ck.filter() === 'all') {
       const v0 = data.vending[0] || {};
       const parts = data.vending.map((v) => {
         const s = stockHtml(v.stock, q, '', ids);
@@ -340,6 +341,9 @@ export async function initTradersPage(root, params) {
     $('#trdCount').textContent = tx('count', { n: ids.size });
     $('#trdTraders').innerHTML = cards + vend || `<div class="items-no-results">${esc(tx('none'))}</div>`;
   }
+  // checklist: comerciantes que você já achou
+  const ck = mountChecklistBar($('#trdCheck'), { groups: [{ kind: 'traders', ids: () => data.traders.map((tr) => tr.id) }], what: 'traders', onChange: () => renderTraders() });
+  bindCheckboxes($('#trdTraders'), () => { ck.refresh(); if (ck.filter() !== 'all') renderTraders(); });
   $('#trdSearch').addEventListener('input', renderTraders);
   $('#trdWho').addEventListener('change', renderTraders);
   $('#trdList').addEventListener('change', renderTraders);

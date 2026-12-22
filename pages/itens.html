@@ -11,6 +11,11 @@
     <select id="items-bench-filter" class="items-filter-select" aria-label="Estação" data-i18n-aria="recipes.allBenches">
       <option value="" data-i18n="recipes.allBenches">Todas as estações</option>
     </select>
+    <select id="items-req-filter" class="items-filter-select" aria-label="Requisito" data-i18n-aria="recipes.reqLabel">
+      <option value="" data-i18n="recipes.anyReq">Com ou sem requisito</option>
+      <option value="need" data-i18n="recipes.needsUnlock">Precisa de revista, livro ou habilidade</option>
+      <option value="none" data-i18n="recipes.noReq">Sem requisito</option>
+    </select>
     <label class="items-check"><input type="checkbox" id="items-craftable" /> <span data-i18n="items.onlyCraftable">Só fabricáveis</span></label>
     <div class="items-stats"><span id="items-count" data-i18n="site.loading">Carregando...</span></div>
   </div>
