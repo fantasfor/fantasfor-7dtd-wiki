@@ -4,7 +4,9 @@
 //   o dono pode responder (social.js) e confirma que o servidor está ativo a cada 60 dias.
 //   Imagens: ícone estático pequeno no documento; GIF animado e banner em 7dtd_serverMedia/{id}.
 // - Status ao vivo e lista pública da Steam (appid 251570) pelo Worker gdmbot-loja (lib/steam.js), com game=7dtd:
-//   /serverStatus?game=7dtd&addrs=IP:porta  e  /steamServers?game=7dtd (servidores sem senha com jogadores agora).
+//   /serverStatus?game=7dtd&addrs=IP:porta  e  /steamServers?game=7dtd&all=1&part=N (TODOS os servidores, em partes;
+//   a senha vem do "gametype" do jogo, lida no Worker). A região da Steam vem -1 para o 7DTD: o filtro de região
+//   só pega os cadastrados no site. A lista toda fica na memória; só PAGE cartões por vez são desenhados.
 // - Busca tolerante (fuzzy.js) e filtros (origem, modo, região, mapa, vanilla/mods, ordem).
 import { t, locale } from '../i18n.js';
 import { esc, escLines } from '../data.js';
@@ -88,8 +90,8 @@ export async function initServersPage(root, params) {
   const status = $('#srv-status');
   const viewer = $('#srv-viewer');
   const body = $('#srv-viewer-body');
-  const filters = ['#srv-search', '#srv-kind', '#srv-mode', '#srv-region', '#srv-world', '#srv-style', '#srv-sort'].map($);
-  const [qEl, kindEl, modeEl, regionEl, worldEl, styleEl, sortEl] = filters;
+  const filters = ['#srv-search', '#srv-kind', '#srv-mode', '#srv-region', '#srv-world', '#srv-style', '#srv-sort', '#srv-people', '#srv-pass'].map($);
+  const [qEl, kindEl, modeEl, regionEl, worldEl, styleEl, sortEl, peopleEl, passEl] = filters;
   let docs = [];
   let steam = [];
   let openId = null;
@@ -127,18 +129,43 @@ export async function initServersPage(root, params) {
     }
   }
 
-  // lista pública da Steam: entra na mesma lista, marcada "Steam" (sem avaliação; não tem cadastro no site)
+  // lista pública da Steam: entra na mesma lista, marcada "Steam" (sem avaliação; não tem cadastro no site).
+  // all=1&part=N traz TODOS (com senha e vazios) em partes (a 0 = com jogadores; "parts" diz quantas são),
+  // no formato enxuto { fields: [...], servers: [[...], ...] }. A parte 0 aparece logo; as outras vêm juntas depois.
+  // Se o Worker ainda for o antigo, chega a lista de objetos dos 300 mais cheios sem senha (sem "parts").
+  const steamRows = (out) => {
+    const at = out.checkedAt || Date.now();
+    const fields = Array.isArray(out.fields) ? out.fields : null;
+    return (out.servers || []).map((x) => {
+      const s = fields && Array.isArray(x) ? Object.fromEntries(fields.map((f, i) => [f, x[i]])) : x;
+      return {
+        id: `steam:${s.addr || s.name}`, steam: true, name: String(s.name || ''), address: s.addr || '', region: STEAM_REGION[s.steamRegion] || '',
+        password: Boolean(s.password), slots: s.maxPlayers, ratings: {},
+        live: { online: true, players: Number(s.players) || 0, maxPlayers: s.maxPlayers, name: s.name, map: s.map, version: s.version, checkedAt: at }
+      };
+    });
+  };
+  const steamPart = async (p) => {
+    const r = await fetch(`${api}/steamServers?game=7dtd&all=1&part=${p}`);
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  };
+  const setSteam = (lists) => {
+    const seen = new Set();
+    steam = lists.flat().filter((d) => (seen.has(d.id) ? false : seen.add(d.id)));
+  };
   async function loadSteam() {
     if (!api || config.showSteam === false) return;
     try {
-      const r = await fetch(`${api}/steamServers?game=7dtd`);
-      if (!r.ok) return;
-      const out = await r.json();
-      const at = out.checkedAt || Date.now();
-      steam = (out.servers || []).map((s) => ({
-        id: `steam:${s.addr || s.name}`, steam: true, name: s.name, address: s.addr || '', region: STEAM_REGION[s.steamRegion] || '',
-        slots: s.maxPlayers, ratings: {}, live: { online: true, players: s.players, maxPlayers: s.maxPlayers, name: s.name, map: s.map, version: s.version, checkedAt: at }
-      }));
+      const first = await steamPart(0);
+      const lists = [steamRows(first)];
+      // primeira carga: mostra logo os com jogadores; nas atualizações, troca a lista só quando tudo chegou
+      if (!steam.length) { setSteam(lists); render(); }
+      const n = Math.min(Number(first.parts) || 1, 10);
+      const rest = await Promise.all(Array.from({ length: n - 1 }, (_, i) => steamPart(i + 1).then(steamRows).catch((e) => { console.warn('steam part', i + 1, e); return null; })));
+      // parte que falhou numa atualização: mantém a lista anterior
+      if (rest.some((x) => x === null) && steam.length > lists[0].length) return;
+      setSteam([...lists, ...rest.filter(Boolean)]);
       render();
       const want = params?.get('id');
       if (want?.startsWith('steam:') && !openId && steam.some((d) => d.id === want)) openServer(want);
@@ -210,8 +237,9 @@ export async function initServersPage(root, params) {
     }
   }
 
+  const lockTag = (d) => (d.password ? `<span class="srv-chip srv-chip-lock" title="${esc(t('srv.locked.note'))}"><span aria-hidden="true">&#128274;</span> ${esc(t('srv.locked.tag'))}</span>` : '');
   const badges = (d) => (d.steam
-    ? `<span class="srv-chip srv-chip-official">${esc(t('srv.steam.tag'))}</span>${d.region ? `<span class="srv-chip">${esc(t(`srv.reg.${d.region}`))}</span>` : ''}`
+    ? `<span class="srv-chip srv-chip-official">${esc(t('srv.steam.tag'))}</span>${lockTag(d)}${d.region ? `<span class="srv-chip">${esc(t(`srv.reg.${d.region}`))}</span>` : ''}`
     : `<span class="srv-mode srv-mode-${esc(d.mode)}">${esc(t(`srv.modeName.${d.mode}`))}</span>
     <span class="srv-chip">${esc(t(`srv.reg.${d.region}`))}</span>
     ${d.lang ? `<span class="srv-chip">${esc(d.lang)}</span>` : ''}
@@ -233,7 +261,7 @@ export async function initServersPage(root, params) {
     return `<article class="srv-row${d.steam ? ' is-official is-steam' : ''}${!d.steam && !isActive(d) ? ' is-inactive' : ''}" data-open="${esc(d.id)}" tabindex="0" aria-label="${esc(d.name)}">
       <div class="srv-row-id">
         ${icon ? `<img class="srv-icon" src="${esc(icon)}" alt="" loading="lazy" />` : '<span class="srv-icon srv-icon-empty"></span>'}
-        <strong class="srv-row-name">${esc(d.name)}</strong>
+        <strong class="srv-row-name">${d.password ? `<span class="srv-lock" role="img" aria-label="${esc(t('srv.locked.tag'))}" title="${esc(t('srv.locked.note'))}">&#128274;</span> ` : ''}${esc(d.name)}</strong>
         <span class="srv-row-pos">#${pos}</span>
         ${tag}
       </div>
@@ -266,7 +294,7 @@ export async function initServersPage(root, params) {
     const hit = hayCache.get(d);
     if (hit && hit.lang === lang) return hit.hay;
     const text = d.steam
-      ? [d.name, d.address, d.live?.map, d.region, d.region ? t(`srv.reg.${d.region}`) : '', t('srv.steam.tag')]
+      ? [d.name, d.address, d.live?.map, d.region, d.region ? t(`srv.reg.${d.region}`) : '', t('srv.steam.tag'), d.password ? t('srv.locked.tag') : '']
       : [d.name, d.desc, (d.tags || []).join(' '), d.lang, d.author, d.address, live.get(addrKey(d))?.name, d.mode, t(`srv.modeName.${d.mode}`),
         d.region, t(`srv.reg.${d.region}`), d.world ? t(`srv.world.${d.world}`) : '', d.style ? t(`srv.style.${d.style}`) : '', d.style];
     const hay = fuzzyText(text.filter(Boolean).join(' '));
@@ -279,8 +307,14 @@ export async function initServersPage(root, params) {
     const found = new Map();
     const hits = (d) => { if (!query.length) return true; const s = fuzzyScore(query, hayOf(d)); if (s) found.set(d, s); return s > 0; };
     const kind = kindEl.value;
+    // senha: só a lista da Steam sabe; os cadastrados no site contam como "sem senha"
+    // jogadores: "com jogadores" = online com 1 ou mais; "vazios" = online com 0 (offline ou sem status não entra)
+    const people = peopleEl?.value || '';
+    const pass = passEl?.value || '';
     const match = (d) => (!modeEl.value || d.mode === modeEl.value) && (!regionEl.value || d.region === regionEl.value)
-      && (!worldEl.value || d.world === worldEl.value) && (!styleEl.value || d.style === styleEl.value);
+      && (!worldEl.value || d.world === worldEl.value) && (!styleEl.value || d.style === styleEl.value)
+      && (!pass || (pass === 'locked') === Boolean(d.password))
+      && (!people || (people === 'some' ? playersOf(d) > 0 : playersOf(d) === 0));
     // inativos (sem confirmação há 60 dias) só aparecem para o próprio dono
     const community = kind === 'steam' ? [] : docs.filter((d) => (isActive(d) || isOwn(d)) && match(d) && hits(d));
     // servidores da Steam que já estão cadastrados no site não aparecem duas vezes
@@ -305,7 +339,21 @@ export async function initServersPage(root, params) {
     grid.innerHTML = list.length ? `<div class="srv-list">${list.slice(0, shown).map(({ d }, i) => row(d, i + 1)).join('')}</div>
       ${list.length > shown ? `<button type="button" class="tier-btn srv-more" data-more-servers>${esc(t('srv.moreServers', { n: list.length - shown }))}</button>` : ''}`
       : `<p class="tier-muted">${esc(t('srv.empty'))}</p>`;
+    watchMore();
     if (openId) renderViewer();
+  }
+
+  // rolagem infinita: quando o botão "Mostrar mais" chega perto da tela, mostra mais PAGE servidores
+  // (só desenha os que aparecem; a lista toda fica na memória para a busca e os filtros)
+  const moreObs = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+    if (!root.isConnected) { moreObs.disconnect(); return; }
+    if (entries.some((e) => e.isIntersecting)) { shown += PAGE; render(); }
+  }, { rootMargin: '600px 0px' }) : null;
+  function watchMore() {
+    if (!moreObs) return;
+    moreObs.disconnect();
+    const btn = grid.querySelector('[data-more-servers]');
+    if (btn) moreObs.observe(btn);
   }
 
   // ---------------------------------------------------------------- janela do servidor
@@ -319,6 +367,7 @@ export async function initServersPage(root, params) {
       </header>
       <div class="srv-badges">${badges(d)}<span class="srv-chip">${esc(t('srv.slotsN', { n: d.slots }))}</span></div>
       <div class="srv-view-ip">${ipBox(d)}${liveHtml(d, { full: true })}</div>
+      ${d.password ? `<p class="srv-lock-note"><span aria-hidden="true">&#128274;</span> ${esc(t('srv.locked.note'))}</p>` : ''}
       <p class="tier-muted">${esc(t('srv.steam.note'))}</p>
       <p class="tier-muted">${esc(t('srv.steam.claim'))}</p>
       <div class="srv-links"><button type="button" class="tier-btn" data-act="link">${esc(t('social.copyLink'))}</button></div>`;

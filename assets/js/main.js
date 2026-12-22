@@ -8,7 +8,7 @@ import { initCloud, mountAccountWidget } from './cloud.js';
 import { setupSidebarSearch } from './search.js';
 import { initHelpTips } from './help-tip.js';
 import { initSidebarCollapse } from './sidebar-collapse.js';
-import { addVersionBadge, addHomeVersion } from './game-version.js?v=7d-29';
+import { addVersionBadge, addHomeVersion } from './game-version.js?v=7d-30';
 
 // ícone de cada página na barra recolhida: os mesmos da navegação rápida da página inicial
 // (as páginas sem cartão lá usam o ícone de reserva de sidebar-collapse.js)
@@ -47,8 +47,9 @@ const page_initCommandsPage = pageModule('./pages/commands.js', 'initCommandsPag
 const page_initHordePage = pageModule('./pages/horde.js?v=7d-28', 'initHordePage');
 const page_initTierListPage = pageModule('./pages/tierlist.js', 'initTierListPage');
 const page_initCommunityPage = pageModule('./pages/community.js', 'initCommunityPage');
-const page_initServersPage = pageModule('./pages/servers.js', 'initServersPage');
+const page_initServersPage = pageModule('./pages/servers.js?v=7d-29', 'initServersPage');
 const page_initHomeCommunity = pageModule('./pages/home-community.js', 'initHomeCommunity');
+const page_initHomeServers = pageModule('./pages/home-servers.js?v=7d-30', 'initHomeServers');
 const page_initMechanicsPage = pageModule('./pages/mechanics.js?v=7d-28', 'initMechanicsPage');
 
 const PAGE_INIT = {
@@ -82,7 +83,7 @@ const PAGE_INIT = {
   agricultura: (root, params) => page_initMechanicsPage(root, params, 'farm'),
   clima: (root, params) => page_initMechanicsPage(root, params, 'weather'),
   veiculos: (root, params) => page_initMechanicsPage(root, params, 'vehicles'),
-  home: (root) => { initHomeFavGrid(); page_initHomeCommunity(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists
+  home: (root) => { initHomeFavGrid(); page_initHomeCommunity(root); page_initHomeServers(root); return initHome(root); } // favoritas primeiro na grade + builds/tier lists + servidores em destaque
 };
 
 async function fetchHTML(path) {

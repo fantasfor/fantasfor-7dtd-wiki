@@ -27,15 +27,10 @@ const HOME = {
 };
 export function addHomeVersion(after) {
   if (!after || after.parentElement.querySelector('.gv-home')) return;
-  const lang = getLang();
-  const s = TXT[lang] || TXT.pt;
-  const [y, m, d] = GAME_VERSION.date.split('-');
-  const date = lang === 'en' ? `${m}/${d}/${y}` : `${d}/${m}/${y}`;
+  // só "Atualização X", sem cor (pedido do dono em 22/12/2026)
   const el = document.createElement('p');
-  el.className = 'gv-badge gv-home';
-  el.innerHTML = `<span class="gv-tag" title="${s.tip.replace(/"/g, '&quot;')}">${s.data.replace('{v}', GAME_VERSION.label)}</span>
-    <span class="gv-checked">${(HOME[lang] || HOME.pt).checked.replace('{d}', date)}</span>
-    <a href="${NOTES_URL}" target="_blank" rel="noopener noreferrer">${s.notes} ›</a>`;
+  el.className = 'gv-home';
+  el.textContent = (getLang() === 'en' ? 'Update ' : 'Atualização ') + GAME_VERSION.label;
   after.insertAdjacentElement('afterend', el);
 }
 

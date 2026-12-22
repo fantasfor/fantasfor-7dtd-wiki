@@ -13,13 +13,16 @@
         "Horda: calculadora de loot stage (dia, nível, bioma, tipo de baú, conjunto Catador e Eye Candy) e de qual dia vem a próxima Lua de Sangue, com a tabela de bônus de cada bioma",
         "Novas páginas: Eletricidade e armadilhas (fontes, quanto cada aparelho gasta, dano das armadilhas), Agricultura (tempo de crescimento, colheita, receitas das sementes e bônus), Clima e temperatura (tempo e tempestades de cada bioma, efeitos de calor e frio) e Veículos (velocidade, tanque, autonomia, assentos, bagageiro, vida e mods)",
         "Páginas de dados: selo \"Dados da versão V 3.5.0 (b16) do jogo\" com link para as notas de atualização do jogo",
-        "Página inicial: embaixo dos números, de qual versão do jogo são os dados (agora V 3.5.0) e quando foram conferidos, com o link para o que mudou no jogo"
+        "Página inicial: embaixo dos números, de qual versão do jogo são os dados (agora V 3.5.0) e quando foram conferidos, com o link para o que mudou no jogo",
+        "Página inicial: caixa \"Servidores em destaque\" com os 3 servidores mais cheios agora (cadastrados no site e da Steam); clique para ver os detalhes"
       ],
       "changed": [
         "Bancada de armas: nunca abre vazia; abre na última arma que você viu ou, para quem nunca usou, na Pistola",
         "Bancada de trabalho: se o último item visto não tiver receita, abre na própria Bancada de trabalho em vez de ficar vazia",
         "Itens e Receitas e Mods: novo filtro de requisito, para ver só as receitas que precisam de revista, livro ou habilidade, ou só as que não precisam de nada",
+        "Página inicial: no mesmo modelo da wiki do Soulmask, com as builds e tier lists da comunidade logo abaixo do texto de boas-vindas; números e linha da versão (\"Atualização V 3.5.0 (b16)\") sem cor",
         "Builder Maker: botão \"Max\" em cada atributo e perk, que compra todos os níveis que der com os pontos livres, e um aviso que mostra o que falta para o próximo nível (qual atributo e em que nível, ou quantos pontos)",
+        "Servidores: a lista da Steam agora traz todos os servidores do jogo, inclusive os vazios e os com senha (com um cadeado e o aviso de que precisa da senha), carregando aos poucos conforme você rola; filtros novos de jogadores (com jogadores / vazios) e de senha (sem senha / com senha)",
         "Dados conferidos com a versão V 3.5.0 (b16) do jogo: itens, receitas, armas, armaduras, comidas, zumbis, habilidades, livros, revistas, mods, comerciantes, horda e cozinha continuam iguais; nos Comandos de console entrou o \"lcg\" (o antigo \"ftw\" virou \"lcg ftw\")"
       ],
       "fixed": [
@@ -37,13 +40,16 @@
         "Horde: loot stage calculator (day, level, biome, container type, Scavenger set and Eye Candy) and which day the next Blood Moon comes, with each biome's bonus table",
         "New pages: Electricity & traps (sources, what each device uses, trap damage), Farming (growth time, harvest, seed recipes and bonuses), Weather & temperature (weather and storms of each biome, heat and cold effects) and Vehicles (speed, tank, range, seats, storage, health and mods)",
         "Data pages: \"Data from game version V 3.5.0 (b16)\" badge with a link to the game's patch notes",
-        "Home page: below the numbers, which game version the data comes from (now V 3.5.0) and when it was checked, with a link to what changed in the game"
+        "Home page: below the numbers, which game version the data comes from (now V 3.5.0) and when it was checked, with a link to what changed in the game",
+        "Home page: \"Featured servers\" box with the 3 fullest servers right now (listed on the site and from Steam); click to see the details"
       ],
       "changed": [
         "Weapon bench: never opens empty; it opens on the last weapon you viewed or, for first-time visitors, on the Pistol",
         "Workbench: if the last item you viewed has no recipe, it opens on the Workbench itself instead of staying empty",
         "Items & Recipes and Mods: new requirement filter, to see only the recipes that need a magazine, book or skill, or only the ones that need nothing",
+        "Home page: layout like the Soulmask wiki, with community builds and tier lists right below the welcome text; the numbers and the game version line (\"Update V 3.5.0 (b16)\") without colors",
         "Builder Maker: \"Max\" button on every attribute and perk, buying every level you can with the free points, and a notice showing what is missing for the next level (which attribute and level, or how many points)",
+        "Servers: the Steam list now shows every server of the game, including empty and password-protected ones (with a lock and a note that a password is needed), loading bit by bit as you scroll; new filters for players (with players / empty) and password (no password / password protected)",
         "Data checked against game version V 3.5.0 (b16): items, recipes, weapons, armor, food, zombies, perks, books, magazines, mods, traders, horde and cooking are unchanged; Console commands now include \"lcg\" (the old \"ftw\" became \"lcg ftw\")"
       ],
       "fixed": [

@@ -11,6 +11,36 @@
         <p class="home-top-caption" data-i18n-html="home.caption"></p>
         <a class="home-support-btn" href="#apoie" data-i18n="home.supportBtn">Apoie o site</a>
       </div>
+      <!-- igual ao Soulmask: builds e tier lists na coluna da esquerda, logo abaixo do texto,
+           com o "Apoie o site" ocupando as duas linhas à direita; no celular ficam empilhadas -->
+      <div class="home-top-boxes">
+      <!-- builds e tier lists publicadas (home-community.js): 1 card por vez, rolando para cima -->
+      <div class="home-community" id="home-community" hidden>
+        <section class="home-servers home-box" id="home-builds" aria-labelledby="home-builds-title">
+          <div class="home-servers-head">
+            <h2 id="home-builds-title" data-i18n="home.builds.title">Builds da comunidade</h2>
+            <a class="home-servers-all" href="#comunidade?tipo=build" data-i18n="home.builds.all">Ver todas</a>
+          </div>
+          <div class="home-rot" data-list aria-live="polite"></div>
+        </section>
+        <section class="home-servers home-box" id="home-tiers" aria-labelledby="home-tiers-title">
+          <div class="home-servers-head">
+            <h2 id="home-tiers-title" data-i18n="home.tiers.title">Tier lists da comunidade</h2>
+            <a class="home-servers-all" href="#comunidade?tipo=tier" data-i18n="home.builds.all">Ver todas</a>
+          </div>
+          <div class="home-rot" data-list aria-live="polite"></div>
+        </section>
+      </div>
+
+      <!-- 3 servidores em destaque (home-servers.js): cadastrados no site + mais cheios da Steam -->
+      <section class="home-servers" id="home-servers" aria-labelledby="home-servers-title" hidden>
+        <div class="home-servers-head">
+          <h2 id="home-servers-title" data-i18n="home.servers.title">Servidores em destaque</h2>
+          <a class="home-servers-all" href="#servidores" data-i18n="home.servers.all">Ver todos os servidores</a>
+        </div>
+        <div class="home-servers-list" data-list></div>
+      </section>
+      </div>
     </div>
   </div>
 
@@ -31,24 +61,6 @@
     <a class="home-nav-square" href="#mods"><span class="home-nav-box"><img class="home-nav-icon" src="assets/img/home-icons/mods.webp?v=w1" alt="" aria-hidden="true"></span><span class="home-nav-text" data-i18n="nav.mods">Mods</span></a>
     <a class="home-nav-square" href="#reportar"><span class="home-nav-box"><img class="home-nav-icon" src="assets/img/home-icons/reportar.webp?v=w1" alt="" aria-hidden="true"></span><span class="home-nav-text" data-i18n="nav.report">Reportar / Sugestão</span></a>
   </nav>
-
-  <!-- builds e tier lists publicadas (home-community.js): 1 card por vez, rolando para cima -->
-  <div class="home-community" id="home-community" hidden>
-    <section class="home-servers home-box" id="home-builds" aria-labelledby="home-builds-title">
-      <div class="home-servers-head">
-        <h2 id="home-builds-title" data-i18n="home.builds.title">Builds da comunidade</h2>
-        <a class="home-servers-all" href="#comunidade?tipo=build" data-i18n="home.builds.all">Ver todas</a>
-      </div>
-      <div class="home-rot" data-list aria-live="polite"></div>
-    </section>
-    <section class="home-servers home-box" id="home-tiers" aria-labelledby="home-tiers-title">
-      <div class="home-servers-head">
-        <h2 id="home-tiers-title" data-i18n="home.tiers.title">Tier lists da comunidade</h2>
-        <a class="home-servers-all" href="#comunidade?tipo=tier" data-i18n="home.builds.all">Ver todas</a>
-      </div>
-      <div class="home-rot" data-list aria-live="polite"></div>
-    </section>
-  </div>
 
   <div class="home-feed">
     <div class="home-feed-column home-feed-soulmask">

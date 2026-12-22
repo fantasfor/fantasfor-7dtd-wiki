@@ -275,3 +275,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Servidores (pages/servers.js): servidores da Steam com senha */
+.srv-lock {
+  font-size: 0.85em;
+}
+
+.srv-chip-lock {
+  border-color: #e0a85a !important;
+  color: #e0a85a !important;
+}
+
+.srv-lock-note {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(224, 168, 90, 0.45);
+  border-radius: 6px;
+  color: #e0a85a;
+}

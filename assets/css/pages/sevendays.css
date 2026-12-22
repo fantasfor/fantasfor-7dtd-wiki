@@ -726,3 +726,26 @@ h3 .q-note { display: inline; margin-left: 6px; }
 .sk-max:disabled { opacity: 0.45; cursor: default; }
 .sk-warn { flex: 1 1 180px; color: #ff9b7a; font-size: 0.84rem; line-height: 1.4; }
 .sk-warn.is-done { color: #39d98a; }
+/* home igual ao Soulmask: texto + caixas (builds e tier lists) na coluna da esquerda,
+   "Apoie o site" ocupando as duas linhas a direita; no celular: texto, Apoie, caixas */
+.home-page .home-top {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  grid-template-areas: "text side" "boxes side";
+  row-gap: 0;
+}
+.home-page .home-top-text { grid-area: text; }
+.home-page .home-top-image { grid-area: side; align-self: start; }
+.home-page .home-top-boxes { grid-area: boxes; min-width: 0; }
+@media (max-width: 720px) {
+  .home-page .home-top {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas: "text" "side" "boxes";
+    row-gap: 18px;
+  }
+  .home-page .home-top-boxes > :first-child { margin-top: 0; }
+}
+/* pagina inicial: numeros e versao do jogo sem cor (pedido do dono em 22/12/2026) */
+.home-stats { color: #d9d2c5 !important; }
+.gv-home { display: block; margin: 6px 0 0; padding: 0; border: 0; color: #9a9284; font-size: 13px; text-align: left; }
