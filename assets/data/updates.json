@@ -12,16 +12,19 @@
         "Checklist pessoal: marque os livros e revistas que já leu, os POIs que já visitou e os comerciantes que já achou; cada página mostra \"x de y\", tem filtro \"Só os que faltam\" e botão para limpar. Fica salvo só no seu navegador",
         "Horda: calculadora de loot stage (dia, nível, bioma, tipo de baú, conjunto Catador e Eye Candy) e de qual dia vem a próxima Lua de Sangue, com a tabela de bônus de cada bioma",
         "Novas páginas: Eletricidade e armadilhas (fontes, quanto cada aparelho gasta, dano das armadilhas), Agricultura (tempo de crescimento, colheita, receitas das sementes e bônus), Clima e temperatura (tempo e tempestades de cada bioma, efeitos de calor e frio) e Veículos (velocidade, tanque, autonomia, assentos, bagageiro, vida e mods)",
-        "Páginas de dados: selo \"Dados da versão V 3.4.0 (b10) do jogo\" com link para as notas de atualização do jogo",
+        "Páginas de dados: selo \"Dados da versão V 3.5.0 (b16) do jogo\" com link para as notas de atualização do jogo",
         "Página inicial: embaixo dos números, de qual versão do jogo são os dados (agora V 3.5.0) e quando foram conferidos, com o link para o que mudou no jogo"
       ],
       "changed": [
         "Bancada de armas: nunca abre vazia; abre na última arma que você viu ou, para quem nunca usou, na Pistola",
         "Bancada de trabalho: se o último item visto não tiver receita, abre na própria Bancada de trabalho em vez de ficar vazia",
         "Itens e Receitas e Mods: novo filtro de requisito, para ver só as receitas que precisam de revista, livro ou habilidade, ou só as que não precisam de nada",
-        "Builder Maker: botão \"Max\" em cada atributo e perk, que compra todos os níveis que der com os pontos livres, e um aviso que mostra o que falta para o próximo nível (qual atributo e em que nível, ou quantos pontos)"
+        "Builder Maker: botão \"Max\" em cada atributo e perk, que compra todos os níveis que der com os pontos livres, e um aviso que mostra o que falta para o próximo nível (qual atributo e em que nível, ou quantos pontos)",
+        "Dados conferidos com a versão V 3.5.0 (b16) do jogo: itens, receitas, armas, armaduras, comidas, zumbis, habilidades, livros, revistas, mods, comerciantes, horda e cozinha continuam iguais; nos Comandos de console entrou o \"lcg\" (o antigo \"ftw\" virou \"lcg ftw\")"
       ],
-      "fixed": []
+      "fixed": [
+        "Itens: 5 blocos que apareciam sem ícone (portas de garagem com energia e o conjunto de móveis de metal) agora mostram o ícone"
+      ]
     },
     "en": {
       "added": [
@@ -33,16 +36,19 @@
         "Personal checklist: tick the books and magazines you have read, the POIs you have visited and the traders you have found; each page shows \"x of y\", has an \"Only missing ones\" filter and a clear button. Saved only in your browser",
         "Horde: loot stage calculator (day, level, biome, container type, Scavenger set and Eye Candy) and which day the next Blood Moon comes, with each biome's bonus table",
         "New pages: Electricity & traps (sources, what each device uses, trap damage), Farming (growth time, harvest, seed recipes and bonuses), Weather & temperature (weather and storms of each biome, heat and cold effects) and Vehicles (speed, tank, range, seats, storage, health and mods)",
-        "Data pages: \"Data from game version V 3.4.0 (b10)\" badge with a link to the game's patch notes",
+        "Data pages: \"Data from game version V 3.5.0 (b16)\" badge with a link to the game's patch notes",
         "Home page: below the numbers, which game version the data comes from (now V 3.5.0) and when it was checked, with a link to what changed in the game"
       ],
       "changed": [
         "Weapon bench: never opens empty; it opens on the last weapon you viewed or, for first-time visitors, on the Pistol",
         "Workbench: if the last item you viewed has no recipe, it opens on the Workbench itself instead of staying empty",
         "Items & Recipes and Mods: new requirement filter, to see only the recipes that need a magazine, book or skill, or only the ones that need nothing",
-        "Builder Maker: \"Max\" button on every attribute and perk, buying every level you can with the free points, and a notice showing what is missing for the next level (which attribute and level, or how many points)"
+        "Builder Maker: \"Max\" button on every attribute and perk, buying every level you can with the free points, and a notice showing what is missing for the next level (which attribute and level, or how many points)",
+        "Data checked against game version V 3.5.0 (b16): items, recipes, weapons, armor, food, zombies, perks, books, magazines, mods, traders, horde and cooking are unchanged; Console commands now include \"lcg\" (the old \"ftw\" became \"lcg ftw\")"
       ],
-      "fixed": []
+      "fixed": [
+        "Items: 5 blocks that showed no icon (powered garage doors and the metal furniture set) now show their icon"
+      ]
     }
   },
   {

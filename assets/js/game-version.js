@@ -3,8 +3,9 @@
 // (a versão aparece no registro do jogo: %APPDATA%\7DaysToDie\logs\output_log_client_*.txt, linha "INF Version").
 import { getLang } from './i18n.js';
 
-// 2026-12-21: conferido com a V 3.5.0 Stable (b15, 09/12): tools/compare_game_update.py não achou mudança nos dados.
-export const GAME_VERSION = { label: 'V 3.5.0 (b15)', date: '2026-12-21' };
+// 2026-12-21: conferido com a V 3.5.0 Stable (b16, 09/12, arquivos do jogo de 10/12): itens, receitas, armas, armaduras,
+// comidas, zumbis, habilidades, livros, revistas, mods, comerciantes, horda e cozinha iguais; só mudou o comando lcg.
+export const GAME_VERSION = { label: 'V 3.5.0 (b16)', date: '2026-12-21' };
 const NOTES_URL = 'https://store.steampowered.com/news/app/251570';
 
 // páginas que mostram dados tirados dos arquivos do jogo (as de ferramentas pessoais e da comunidade ficam de fora)

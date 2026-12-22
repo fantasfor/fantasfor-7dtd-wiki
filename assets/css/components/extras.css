@@ -109,6 +109,15 @@
   letter-spacing: 0.02em;
 }
 
+.gv-home {
+  justify-content: flex-start;
+  margin: 6px 0 0;
+}
+
+.gv-checked {
+  color: #8f8678;
+}
+
 .gv-badge a {
   color: #e5484d;
   text-decoration: none;
