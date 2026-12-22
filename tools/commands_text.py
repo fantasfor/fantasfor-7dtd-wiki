@@ -181,6 +181,8 @@ T = {
     'listthreads': ('debug', 'Lista todas as threads.', None, 'lt'),
     'logenv': ('debug', 'Grava no log as variáveis de ambiente do processo.', None, None),
     'ftw': ('debug', 'Grava no log informações de quem caiu através do mundo.', None, None),
+    # V3.5: o "ftw" virou parte do "lcg"
+    'lcg': ('debug', 'Grava no log como está a geração do mundo em volta do jogador (para testes); "lcg ftw" testa o registro de quem caiu através do mundo e "lcg rs" / "lcg ws" o de quem ficou preso ao renascer.', None, 'lcg'),
     'loggamestate': ('debug', 'Grava no log o estado atual do jogo.', None, None),
     'loot': ('debug', 'Comandos de loot.', None, None),
     'mem': ('debug', 'Mostra o uso de memória e libera recursos.', None, 'mem'),

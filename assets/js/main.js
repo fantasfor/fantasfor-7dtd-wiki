@@ -8,7 +8,7 @@ import { initCloud, mountAccountWidget } from './cloud.js';
 import { setupSidebarSearch } from './search.js';
 import { initHelpTips } from './help-tip.js';
 import { initSidebarCollapse } from './sidebar-collapse.js';
-import { addVersionBadge } from './game-version.js?v=7d-28';
+import { addVersionBadge, addHomeVersion } from './game-version.js?v=7d-29';
 
 // ícone de cada página na barra recolhida: os mesmos da navegação rápida da página inicial
 // (as páginas sem cartão lá usam o ícone de reserva de sidebar-collapse.js)
@@ -332,6 +332,7 @@ async function renderHomeFeeds(root) {
 async function renderHomeStats(root) {
   const el = root.querySelector('#home-stats');
   if (!el) return;
+  addHomeVersion(el); // versão do jogo embaixo dos números (game-version.js)
   try {
     // stats.json (tools/build_stats.py) tem só as contagens; sem ele, conta pelos arquivos completos
     const s = await loadData('stats').catch(() => null);
